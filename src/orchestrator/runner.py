@@ -1,6 +1,6 @@
 """诊断图的唯一运行入口。
 
-API/CLI 只在这里创建一次 trace_id；节点内部无需设置日志上下文。
+调用方创建 trace_id；这里校验身份并注入日志上下文。
 """
 
 from __future__ import annotations

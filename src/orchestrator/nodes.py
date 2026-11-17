@@ -155,7 +155,7 @@ def data_node(state: DiagnosisState) -> dict:
     if not device_id:
         logger.warning("未检测到设备号，记录为无设备码 (EMPTY)，跳过后续数据分析")
         telemetry_ref = TelemetryRef(
-            source="scada_db.scada_telemetry",
+            source=ctx.telemetry_uri or "sqlite.scada_telemetry",
             trace_id=ctx.trace_id,
             device_id="",
             start_time=start_time,
@@ -190,7 +190,7 @@ def data_node(state: DiagnosisState) -> dict:
     except Exception as exc:
         logger.exception("时序数据分析失败: %s", exc)
         telemetry_ref = TelemetryRef(
-            source="scada_db.scada_telemetry",
+            source=ctx.telemetry_uri or "sqlite.scada_telemetry",
             trace_id=ctx.trace_id,
             device_id=device_id,
             start_time=start_time,

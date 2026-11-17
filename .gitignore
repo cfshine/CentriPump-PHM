@@ -31,6 +31,9 @@ htmlcov/
 *.log
 test_run*.log
 /data/demo_checkpoints.db
+/data/*.db
+/data/*.db-wal
+/data/*.db-shm
 
 # OS
 .DS_Store
@@ -41,5 +44,7 @@ data/manuals/*
 !data/manuals/.gitkeep
 !data/sample_inputs/.gitkeep
 
-# ---- 本地测试（有意不入库，2026-09-20 用户决定）----
-tests/
+# ---- 本地测试默认忽略；本次集成的回归测试随实现提交 ----
+tests/*
+!tests/test_demo_pipeline.py
+!tests/test_sqlite_database.py

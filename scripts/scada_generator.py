@@ -26,7 +26,7 @@ from typing import List, Tuple
 import numpy as np
 from sqlalchemy import delete
 
-from src.utils.database import session_creater
+from src.utils.database import session_creater, initialize_database
 from src.sub_agents.data_agent.repository import OperatingState, ScadaTelemetry
 
 
@@ -761,6 +761,7 @@ SCENARIOS = {
 # ==================== 持久化 ====================
 
 def persist(rows: List[dict], device_id: str, clean: bool = False) -> int:
+    initialize_database()
     db = session_creater()
     try:
         if clean:
@@ -871,7 +872,7 @@ def _summarize(rows: List[dict]) -> None:
 
 def main(argv: List[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="生成工业离心泵 SCADA 时序数据并写入 MySQL",
+        description="生成工业离心泵 SCADA 时序数据并写入 SQLite",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="\n".join([
             "可用场景：",

@@ -51,9 +51,10 @@ def query_scada_telemetry(device_id: str, start_time: str, end_time: str, *, csv
             raise ValueError("CSV 同设备时间戳重复")
         return df.sort_values("timestamp").to_dict("records")
 
-    from src.utils.database import get_db_session
+    from src.utils.database import get_db_session, initialize_database
     from .repository import ScadaTelemetry
 
+    initialize_database()
     with get_db_session() as db:
         records = db.query(ScadaTelemetry).filter(
             ScadaTelemetry.device_id == device_id,

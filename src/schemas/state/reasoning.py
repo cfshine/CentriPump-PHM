@@ -1,6 +1,7 @@
-"""Step 5 故障归因的 LLM 提议状态。
+"""Step 5 故障归因提议状态。
 
-``reasoning`` 只保存 LLM 的**提议**。确定性结论由 Step 6 Safety Guard 产生，
+``reasoning`` 只保存**提议**，当前生产者是规则节点，未来可接 LLM。
+确定性结论由 Step 6 Safety Guard 产生，
 并写入 ``safety.verdict``；Reporter 只能使用 verdict 中已确认的内容。
 """
 
@@ -33,7 +34,7 @@ class Hypothesis(StateModel):
 
 
 class FailureModeProposal(StateModel):
-    """LLM 给出的首选故障模式提议。"""
+    """首选故障模式提议；当前由规则节点生成。"""
 
     failure_mode: FailureMode
     confidence: Confidence = Confidence.UNKNOWN

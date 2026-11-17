@@ -20,14 +20,14 @@ from .workflow import WorkflowState
 class DiagnosisState(StateModel):
     """CentriPump-PHM 的 LangGraph 全局状态。
 
-    九个业务盒子与各自的生产者一一对应：
+    十个顶层区域；human 与 workflow 目前尚无主图写入节点：
 
         context      入口
         engineer_text Step 2 工程师文本
         data         Step 2 时序分析
         vision       Step 3 视觉分析
         manual       Step 4 手册 / RAG
-        reasoning    Step 5 LLM 归因提议
+        reasoning    Step 5 归因提议（当前为规则实现）
         safety       Step 6 确定性裁决
         human        人工审核
         delivery     Step 7 工单交付

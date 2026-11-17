@@ -1,7 +1,7 @@
-"""自制离线案例：原始 CSV → 主图/数据子图 → 本地规程 → 安全裁决 → 报告。
+"""自制案例：CSV → SQLite → 主图/数据子图 → 本地规程 → 安全裁决 → 报告。
 
 从项目根运行：python scripts/run_demo.py
-不需要数据库、API 密钥或下载模型；不预填任何分析结果。
+默认不调用模型；--online 使用本地 DeepSeek 配置。不预填分析结果。
 """
 
 import argparse
@@ -61,22 +61,51 @@ def create_case() -> tuple[Path, Path]:
     return csv_path, manual_path
 
 
+def seed_sqlite(csv_path: Path) -> None:
+    """只替换演示设备在本案例时间窗口内的数据，保留其他设备及窗口。"""
+    from sqlalchemy import delete
+    from src.utils.database import get_db_session, initialize_database
+    from src.sub_agents.data_agent.repository import ScadaTelemetry
+
+    initialize_database()
+    with csv_path.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    with get_db_session() as session:
+        session.execute(delete(ScadaTelemetry).where(
+            ScadaTelemetry.device_id == "PUMP-DEMO-BEARING-01",
+            ScadaTelemetry.timestamp >= datetime(2026, 11, 17, 0, 0),
+            ScadaTelemetry.timestamp <= datetime(2026, 11, 17, 0, 30),
+        ))
+        for row in rows:
+            row["timestamp"] = datetime.fromisoformat(row["timestamp"])
+            for key in ("flow_rate", "press_out", "press_in", "temp_de", "temp_nde",
+                        "vib_rms_de", "vib_rms_nde", "motor_current"):
+                row[key] = float(row[key])
+            session.add(ScadaTelemetry(**row))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", default=str(ROOT / "docs/demo_diagnosis_report.md"))
+    parser.add_argument("--source", choices=["sqlite", "csv"], default="sqlite")
+    parser.add_argument("--online", action="store_true", help="实际调用 DeepSeek 生成数据描述")
     args = parser.parse_args()
     os.environ.setdefault("PHM_CHECKPOINT_DB", str(ROOT / "data/demo_checkpoints.db"))
     from src.orchestrator.runner import run_diagnosis
     from src.schemas.state import DiagnosisState, create_initial_state
 
     csv_path, manual_path = create_case()
+    if args.source == "sqlite":
+        seed_sqlite(csv_path)
     state = create_initial_state(
         trace_id=f"demo-bearing-{uuid4().hex[:12]}", device_id="PUMP-DEMO-BEARING-01",
         start_time="2026-11-17T00:00:00", end_time="2026-11-17T00:30:00",
         user_query="合成演示：驱动端轴承逐渐发热并伴随振动升高，请排查。未提供照片。",
     )
     state = state.model_copy(update={"context": state.context.model_copy(update={
-        "analysis_mode": "offline", "telemetry_uri": str(csv_path), "manual_uri": str(manual_path),
+        "analysis_mode": "online" if args.online else "offline",
+        "telemetry_uri": str(csv_path) if args.source == "csv" else "",
+        "manual_uri": str(manual_path),
     })})
     final = DiagnosisState.model_validate(run_diagnosis(state, report_path=args.output))
     checks = {

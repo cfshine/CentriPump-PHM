@@ -1,7 +1,7 @@
 """Step 6 确定性安全门禁结论。
 
-安全结论只允许由 ``rules/safety_guard.py`` 产生。结论对象一旦构造即冻结，
-上游 LLM 或下游 Reporter 都不能改写它的字段。
+安全结论约定由 ``rules/safety_guard.py`` 产生。冻结配置禁止字段重赋值，
+但内部列表仍可变，并非深层不可变对象。
 """
 
 from __future__ import annotations

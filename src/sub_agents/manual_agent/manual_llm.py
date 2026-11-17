@@ -64,9 +64,9 @@ load_dotenv()
 # 变量名与 `manual_agent/LLM.py` 对齐，方便复用同一份 `.env`：
 #   LLM_MODEL / LLM_API_KEY（或 DEEPSEEK_API_KEY）/ LLM_BASE_URL（或 DEEPSEEK_BASE_URL）
 # 任何 OpenAI 兼容端点都可用（DeepSeek / 通义 / vLLM / OpenAI 官方…）。
-LLM_MODEL = os.getenv("LLM_MODEL", "deepseek-flash")
+LLM_MODEL = os.getenv("LLM_MODEL") or os.getenv("DEEPSEEK_MODEL", "deepseek-flash")
 LLM_API_KEY = os.getenv("LLM_API_KEY") or os.getenv("DEEPSEEK_API_KEY") or ""
-LLM_BASE_URL = os.getenv("LLM_BASE_URL") or os.getenv("DEEPSEEK_BASE_URL") or ""
+LLM_BASE_URL = os.getenv("LLM_BASE_URL") or os.getenv("DEEPSEEK_BASE_URL") or "https://api.deepseek.com"
 
 # 重写是「改写」不是「创作」，要的是稳定而不是发散，温度调低。
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.2"))
@@ -219,6 +219,8 @@ def get_llm() -> ChatOpenAI:
             base_url=LLM_BASE_URL or None,
             temperature=LLM_TEMPERATURE,
             timeout=LLM_TIMEOUT,
+            max_retries=1,
+            extra_body={"thinking": {"type": "disabled"}},
         )
     return _llm
 

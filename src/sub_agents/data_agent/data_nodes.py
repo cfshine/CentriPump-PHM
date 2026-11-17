@@ -299,7 +299,7 @@ def analyze_node(state: DiagnosisState) -> dict:
     """
     ctx = state.context
     telemetry_ref = TelemetryRef(
-        source=ctx.telemetry_uri or "scada_db.scada_telemetry",
+        source=ctx.telemetry_uri or "sqlite.scada_telemetry",
         trace_id=ctx.trace_id,
         device_id=ctx.device_id,
         start_time=ctx.start_time,
@@ -315,9 +315,6 @@ def analyze_node(state: DiagnosisState) -> dict:
                                 reason="未提供时间窗口：本次未做时序分析"),
             threshold_flags=[], alarms=AlarmState(),
         )
-
-    if ctx.analysis_mode == "offline" and not ctx.telemetry_uri:
-        raise ValueError("离线时序分析必须显式提供 telemetry_uri CSV 路径")
 
     print(f"[analyze] 拉取 {ctx.device_id} 在 {ctx.start_time} ~ {ctx.end_time} 的数据")
     raw = query_scada_telemetry(ctx.device_id, ctx.start_time, ctx.end_time,

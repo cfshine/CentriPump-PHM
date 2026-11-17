@@ -1,14 +1,14 @@
 {
   "context": {
-    "trace_id": "demo-bearing-c70ddab28838",
+    "trace_id": "demo-bearing-f2c595872993",
     "device_id": "PUMP-DEMO-BEARING-01",
     "start_time": "2026-11-17T00:00:00",
     "end_time": "2026-11-17T00:30:00",
     "alarm_code": null,
     "user_query": "合成演示：驱动端轴承逐渐发热并伴随振动升高，请排查。未提供照片。",
     "image_refs": [],
-    "analysis_mode": "offline",
-    "telemetry_uri": "E:\\vscode\\CentriPump-PHM\\data\\sample_inputs\\demo_bearing.csv",
+    "analysis_mode": "online",
+    "telemetry_uri": "",
     "manual_uri": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_bearing_manual.json"
   },
   "engineer_text": {
@@ -18,8 +18,8 @@
   },
   "data": {
     "telemetry_ref": {
-      "source": "E:\\vscode\\CentriPump-PHM\\data\\sample_inputs\\demo_bearing.csv",
-      "trace_id": "demo-bearing-c70ddab28838",
+      "source": "sqlite.scada_telemetry",
+      "trace_id": "demo-bearing-f2c595872993",
       "device_id": "PUMP-DEMO-BEARING-01",
       "start_time": "2026-11-17T00:00:00",
       "end_time": "2026-11-17T00:30:00"
@@ -413,31 +413,53 @@
     },
     "descriptions": [
       {
-        "kind": "THRESHOLD",
-        "description": "离线规则计算命中 BEARING_TEMP_DE_TRIP；未调用语言模型。",
+        "kind": "TREND",
+        "description": "00:05:00 起驱动端温度由平稳转为持续爬升，斜率约 1.5 ℃/min，窗口内最高达 85.5 ℃，而此前 NORMAL 段维持在 48.0 ℃ 且斜率为 0。",
         "evidence": [
-          "BEARING_TEMP_DE_TRIP"
+          "slope_temp_de",
+          "max_temp_de"
         ]
       },
       {
         "kind": "THRESHOLD",
-        "description": "离线规则计算命中 BEARING_TEMP_DE_RAMP_SHARP；未调用语言模型。",
+        "description": "驱动端温度在 DEGRADING 段越过停机线，命中 BEARING_TEMP_DE_TRIP；同时段内还命中 BEARING_TEMP_DE_RAMP_SHARP（约自 00:05:55 起）。",
         "evidence": [
-          "BEARING_TEMP_DE_RAMP_SHARP"
+          "BEARING_TEMP_DE_TRIP",
+          "BEARING_TEMP_DE_RAMP_SHARP",
+          "max_temp_de"
         ]
       },
       {
-        "kind": "THRESHOLD",
-        "description": "离线规则计算命中 VIB_DE_TRIP；未调用语言模型。",
+        "kind": "TREND",
+        "description": "驱动端振动同步由 1.5 mm/s 起持续上升，斜率约 0.15 mm/s/min，窗口内最高 5.25 mm/s。",
         "evidence": [
+          "max_vib_de",
           "VIB_DE_TRIP"
         ]
       },
       {
         "kind": "THRESHOLD",
-        "description": "离线规则计算命中 VIB_DE_DOMINANT；未调用语言模型。",
+        "description": "驱动端振动越过国标停机线，命中 VIB_DE_TRIP，并命中 VIB_DE_DOMINANT（驱动端振动显著高于非驱动端）。",
         "evidence": [
-          "VIB_DE_DOMINANT"
+          "VIB_DE_TRIP",
+          "VIB_DE_DOMINANT",
+          "max_vib_de"
+        ]
+      },
+      {
+        "kind": "CORRELATION",
+        "description": "驱动端温度与驱动端振动在 00:05:00 后同向上升，而非驱动端温度（最高 45.0 ℃）与振动（最高 1.4 mm/s）全程保持平稳。",
+        "evidence": [
+          "slope_temp_de",
+          "max_vib_de",
+          "max_temp_nde"
+        ]
+      },
+      {
+        "kind": "ALARM",
+        "description": "窗口内出现过报警码 TAHH-101；流量（均值约 100 m³/h）、出口压力（0.312 MPa）与电机电流（22.5 A）全程基本不变，未发生停机。",
+        "evidence": [
+          "avg_flow"
         ]
       }
     ]
@@ -566,16 +588,16 @@
         "触发紧急停机线/急剧恶化判据【VIB_DE_TRIP】: 驱动端振动超国标停机线 (依据: GB 50275 附录 A)。"
       ],
       "rule_version": "1.0.0",
-      "input_hash": "9c9742a3bfa293181f82bedf5d077d63beb69602ca3f347d9d49b0078f5834ef"
+      "input_hash": "33cbfbd288fabd64ab6a6515f7cdc1524f46a2ab4df2a3934563d6693c210984"
     }
   },
   "human": {
     "reviews": []
   },
   "delivery": {
-    "diagnosed_at": "2026-11-17T11:18:56",
-    "report_sha256": "cfb4b50cb58e9632a5c19db3200cf7a4cff8b509296f3b45b99756ee570059c8",
-    "report_uri": "dispatch://emergency_shutdown/PUMP-DEMO-BEARING-01/demo-bearing-c70ddab28838?sha256=cfb4b50cb58e9632a5c19db3200cf7a4cff8b509296f3b45b99756ee570059c8",
+    "diagnosed_at": "2026-11-17T11:32:22",
+    "report_sha256": "3120a0792f7a206030c55791ecd3d83f5500af8f68489601a24b6ec153a512f9",
+    "report_uri": "dispatch://emergency_shutdown/PUMP-DEMO-BEARING-01/demo-bearing-f2c595872993?sha256=3120a0792f7a206030c55791ecd3d83f5500af8f68489601a24b6ec153a512f9",
     "traceability": [
       {
         "kind": "THRESHOLD",

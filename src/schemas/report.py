@@ -33,8 +33,13 @@ def write_diagnosis_report(state: DiagnosisState, output_path: str | Path) -> Pa
              f"| 综合归因 | {cell(state.reasoning.summary)} |", ""]
     if ctx.analysis_mode == "offline":
         lines += ["本次为合成案例的离线集成验证。时序统计、规则判定和安全门禁真实执行；"
-                  "数据描述采用确定性模板，归因采用现有规则。未调用语言模型、视觉模型、MySQL 或向量检索。"
+                  "数据描述采用确定性模板，归因采用现有规则。未调用语言模型、视觉模型或向量检索。"
                   "未提供现场照片，不构造视觉证据。演示规程是自制测试资料，不能替代正式设备手册或经审核的生产规程。", ""]
+    else:
+        lines += ["时序数据描述由 DeepSeek 在线生成；故障归因与安全裁决仍采用项目现有规则。"
+                  "手册采用本地关键词检索，未调用向量 RAG。自制演示规程不替代正式手册。", ""]
+    lines += [f"时序来源：`{state.data.telemetry_ref.source}`", "", "## 数据现象描述", ""]
+    lines += [f"- [{d.kind}] {d.description}（证据：{', '.join(d.evidence)}）" for d in state.data.descriptions]
     lines += ["## 窗口统计", "", "| 指标 | 数值 | 单位 |", "|---|---:|---|"]
     for m in state.data.measurements:
         if m.segment == "overall":

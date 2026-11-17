@@ -19,6 +19,7 @@ from datetime import datetime
 from langchain_core.tools import tool
 from sqlalchemy import (
     BigInteger,
+    Integer,
     Column,
     DateTime,
     Enum as SAEnum,
@@ -48,7 +49,7 @@ class ScadaTelemetry(Base):
     __tablename__ = "scada_telemetry"
 
     # ---------------- 主键 ----------------
-    id = Column(BigInteger, primary_key=True, autoincrement=True, comment="自增代理主键")
+    id = Column(BigInteger().with_variant(Integer, "sqlite"), primary_key=True, autoincrement=True, comment="自增代理主键")
 
     # ---------------- 时间与设备 ----------------
     timestamp = Column(DateTime, nullable=False, comment="UTC 采集时间戳（5s 采样）")
@@ -92,8 +93,6 @@ class ScadaTelemetry(Base):
         Index("idx_device_time", "device_id", "timestamp"),
         Index("idx_device_alarm", "device_id", "alarm_code"),
         {
-            "mysql_charset": "utf8mb4",
-            "mysql_engine": "InnoDB",
             "comment": "SCADA 动态时序遥测表（5s 采样，动静解耦）",
         },
     )
