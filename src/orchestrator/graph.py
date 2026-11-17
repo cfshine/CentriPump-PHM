@@ -192,7 +192,7 @@ from src.orchestrator.nodes import (
     safety_guard_node,
     vision_node,
 )
-from src.schemas.state import DiagnosisState
+from src.schemas.state import DiagnosisState, get_checkpoint_serde
 
 
 # =============================================================================
@@ -279,7 +279,7 @@ def build_diagnosis_graph():
     )
 
     # 创建 checkpoint saver
-    checkpointer = SqliteSaver(conn)
+    checkpointer = SqliteSaver(conn, serde=get_checkpoint_serde())
 
     return graph.compile(
         checkpointer=checkpointer,

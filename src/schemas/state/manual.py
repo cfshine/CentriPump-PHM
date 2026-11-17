@@ -19,6 +19,8 @@ class ManualEvidence(StateModel):
     quote: str = ""
     score: float = 0.0
     channel: Literal["DENSE", "BM25", "HYBRID", "KEYWORD"] = "HYBRID"
+    locator: str = ""
+    rerank_score: float | None = None
 
 
 class ProcedureRequirement(StateModel):
@@ -39,6 +41,13 @@ class RecommendedAction(StateModel):
     source_ref: EvidenceRef
 
 
+class ManualSynthesis(StateModel):
+    """模型规程提炼输出，不含检索状态或安全裁决。"""
+    mechanism: str
+    requirements: list[ProcedureRequirement] = Field(default_factory=list)
+    actions: list[RecommendedAction] = Field(default_factory=list)
+
+
 class ManualState(StateModel):
     """Step 4 Manual Agent 输出。"""
 
@@ -47,6 +56,19 @@ class ManualState(StateModel):
     mechanism: str = ""
     requirements: list[ProcedureRequirement] = Field(default_factory=list)
     actions: list[RecommendedAction] = Field(default_factory=list)
+    backend: Literal["rag", "keyword"] = "rag"
+    error: str = ""
+    query: str = ""
+    sub_questions: list[str] = Field(default_factory=list)
+    refused_queries: list[str] = Field(default_factory=list)
+    retrieval_rounds: int = 0
+    reranked: bool = False
+    reviewed: bool = False
+    degraded: bool = False
+    generation_status: Literal["PENDING", "OK", "OFFLINE", "FAILED", "SKIPPED"] = "PENDING"
+    embedding_model: str = ""
+    reranker_model: str = ""
+    retrieval_artifact_id: str = ""
 
 
 __all__ = [
@@ -54,4 +76,5 @@ __all__ = [
     "ManualState",
     "ProcedureRequirement",
     "RecommendedAction",
+    "ManualSynthesis",
 ]

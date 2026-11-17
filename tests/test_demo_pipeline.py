@@ -22,6 +22,7 @@ def case_state(tmp_path, monkeypatch):
         user_query="驱动端轴承温振持续升高。",
     )
     state.context.analysis_mode = "offline"
+    state.context.manual_backend = "keyword"
     state.context.telemetry_uri = str(csv_path)
     state.context.manual_uri = str(manual_path)
     return state

@@ -10,13 +10,12 @@
 
 与 ``pytest`` 的分工：
     · 本脚本 → 批量跑真实 API、给人看结果（慢、要花钱，**不进 CI**）
-    · tests/test_vision_agent.py → 只挑 1 张图跑通契约（快）
+    · 受控节点测试见 tests/test_main_nodes.py；真实多模态案例见 scripts/run_demo.py --online --rag --image 图片路径
 
-★ 本脚本对每张图单独 ``try/except``，**这是脚本的体贴，不是生产代码的行为**：
-  生产链路里一张坏图会掀翻整张 LangGraph（属于已知待办）。
+★ 专项节点对单张失败也会隔离，failed_images 和 summary 保留真实失败/限制信息。
 
 用法（在项目根执行）：
-    /home/yali_ai/work_file/.venv/bin/python scripts/run_vision_samples.py
+    python -m scripts.run_vision_samples
     ... --dir data/sample_inputs/vision      # 只跑某个目录
     ... --device-id PUMP-IS100-80-160-01 --alarm-code FAL-104
     ... --limit 2 --json /tmp/vision_report.json --fail-fast
@@ -274,7 +273,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # 延迟导入：没有 Key 时上面就已退出，不会在这里炸出难懂的 ValidationError
     from src.sub_agents.vision_agent.vision_compose import FAILED_PREFIX
-    from src.sub_agents.vision_agent.vision_nodes import vision_node
+    from src.orchestrator.nodes import vision_node
 
     report: list[dict] = []
     failed = 0

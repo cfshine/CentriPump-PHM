@@ -1,6 +1,6 @@
 """Step 5 故障归因提议状态。
 
-``reasoning`` 只保存**提议**，当前生产者是规则节点，未来可接 LLM。
+``reasoning`` 只保存**提议**，在线由模型生成，离线采用规则。
 确定性结论由 Step 6 Safety Guard 产生，
 并写入 ``safety.verdict``；Reporter 只能使用 verdict 中已确认的内容。
 """
@@ -55,6 +55,9 @@ class ReasoningState(StateModel):
     summary: str = ""
     insufficient_evidence: bool = False
     conflicts: list[str] = Field(default_factory=list)
+    limitations: list[str] = Field(default_factory=list)
+    method: Literal["rule", "llm"] = "rule"
+    error: str = ""
 
     @property
     def failure_mode(self) -> FailureMode | None:

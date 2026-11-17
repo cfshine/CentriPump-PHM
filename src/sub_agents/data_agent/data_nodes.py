@@ -22,7 +22,7 @@ from src.schemas.state import (
     DataQuality,
     DataSegment,
     DataState,
-    DiagnosisState,
+    DataAgentState,
     Measurement,
     TelemetryRef,
     node_output,
@@ -59,7 +59,7 @@ def _load_prompt_template() -> ChatPromptTemplate:
     ])
 
 
-def _data_update(state: DiagnosisState, **updates) -> dict:
+def _data_update(state: DataAgentState, **updates) -> dict:
     """把本次要改的字段合并进 ``state.data``，返回**只含 data 一个键**的回写字典。
 
     参数：
@@ -284,12 +284,11 @@ def _evidence_whitelist(overall: dict, phases: list[dict], rule_codes: list[str]
 
 # ==================== 节点 1: 取数 + 确定性计算 ====================
 
-@node_output("analyze")
-def analyze_node(state: DiagnosisState) -> dict:
+def _analyze_impl(state: DataAgentState) -> dict:
     """节点1：取时间窗口内的原始遥测，并做确定性计算（纯 pandas，无大模型）。
 
     参数：
-        state: 全局状态；读 ``state.context`` 的 device_id / start_time / end_time / trace_id。
+        state: 私有 DataAgentState；读 ``state.request`` 的 device_id / start_time / end_time / trace_id。
 
     返回：
         ``{"data": DataState}``，三种出口：
@@ -297,13 +296,14 @@ def analyze_node(state: DiagnosisState) -> dict:
           没有时间窗口 → quality=EMPTY + reason（**不查库**）
           窗口内无数据 → quality=EMPTY + reason
     """
-    ctx = state.context
+    ctx = state.request
     telemetry_ref = TelemetryRef(
         source=ctx.telemetry_uri or "sqlite.scada_telemetry",
         trace_id=ctx.trace_id,
         device_id=ctx.device_id,
         start_time=ctx.start_time,
         end_time=ctx.end_time,
+        artifact_id=state.raw_artifact_id,
     )
 
     if not (ctx.start_time.strip() and ctx.end_time.strip()):
@@ -317,8 +317,8 @@ def analyze_node(state: DiagnosisState) -> dict:
         )
 
     print(f"[analyze] 拉取 {ctx.device_id} 在 {ctx.start_time} ~ {ctx.end_time} 的数据")
-    raw = query_scada_telemetry(ctx.device_id, ctx.start_time, ctx.end_time,
-                               csv_path=ctx.telemetry_uri)
+    from src.utils.execution_store import load_artifact
+    raw = load_artifact(state.raw_artifact_id, trace_id=ctx.trace_id)
     print(f"[analyze] 获取到 {len(raw)} 条记录")
 
     df = pd.DataFrame(raw)
@@ -388,18 +388,17 @@ def analyze_node(state: DiagnosisState) -> dict:
 
 # ==================== 节点 2: LLM 语义化 ====================
 
-@node_output("summarize")
-def summarize_node(state: DiagnosisState) -> dict:
+def _summarize_impl(state: DataAgentState) -> dict:
     """节点2：把 Python 算好的数字交给大模型，产出数据现象描述（写进 ``data.descriptions``）。
 
     参数：
-        state: 全局状态；读 ``state.context``（提示词用）与 ``state.data``（材料）。
+        state: 私有 DataAgentState；读 ``state.request``（提示词用）与 ``state.data``（材料）。
 
     返回：
         正常          → ``{"data": DataState}``，``descriptions`` 里装 1~6 条按 kind 分类的现象描述
         没窗口 / 没数据 → ``{}``（什么都不写，也**不调大模型**）
     """
-    ctx = state.context
+    ctx = state.request
     if not (ctx.start_time.strip() and ctx.end_time.strip()):
         print("[summarize] 未提供时间窗口 → 跳过语义化（不调用大模型）")
         return {}
@@ -417,7 +416,7 @@ def summarize_node(state: DiagnosisState) -> dict:
         ) for code in data.threshold_flags]
         if not descriptions:
             descriptions = [DataDescription(kind="OTHER", description="离线规则计算未命中阈值；未调用语言模型。")]
-        return _data_update(state, descriptions=descriptions)
+        return _data_update(state, descriptions=descriptions, semantic_status="OFFLINE")
 
     phases = _phase_views(data)
     overall = _overall_view(data, ctx)
@@ -427,15 +426,18 @@ def summarize_node(state: DiagnosisState) -> dict:
 
     prompt = _load_prompt_template()
     from src.utils.llm_client import model
-    chain = prompt | model.with_structured_output(SemanticizeOutput)
+    chain = prompt | model.with_structured_output(SemanticizeOutput, include_raw=True)
+    from src.utils.execution_store import invoke_recorded
+    import hashlib
 
-    result: SemanticizeOutput = chain.invoke({
+    result: SemanticizeOutput = invoke_recorded(chain, {
         "device_id": ctx.device_id,
         "time_window": f"{ctx.start_time} ~ {ctx.end_time}",
         "overall_summary": _format_overall(overall),
         "phases_text": _format_phases_for_llm(phases),
         "flags": rule_hits_text,
-    })
+    }, label="data_summary", model_name=model.model_name,
+       prompt_version=hashlib.sha256(PROMPT_PATH.read_bytes()).hexdigest())
 
     if result is None:
         raise RuntimeError(
@@ -468,4 +470,47 @@ def summarize_node(state: DiagnosisState) -> dict:
             f"请检查是否违反'连续同状态段合并'原则"
         )
 
-    return _data_update(state, descriptions=descriptions)
+    return _data_update(state, descriptions=descriptions, semantic_status="OK")
+
+
+@node_output("data_fetch")
+def fetch_node(state: DataAgentState) -> dict:
+    from src.utils.execution_store import save_artifact, stage_record, invocation_id
+    req = state.request.model_copy(update={"invocation_id": invocation_id(state.request.trace_id, "data")})
+    with stage_record(req.trace_id, req.invocation_id, "data", "fetch") as event:
+        raw = query_scada_telemetry(req.device_id, req.start_time, req.end_time,
+                                    csv_path=req.telemetry_uri)
+        ref = save_artifact(req.trace_id, req.invocation_id, "data", "fetch", "telemetry", raw)
+        event.update(artifact_id=ref, records_count=len(raw))
+        return {"request": req, "raw_artifact_id": ref, "records_count": len(raw)}
+
+
+@node_output("analyze")
+def analyze_node(state: DataAgentState) -> dict:
+    from src.utils.execution_store import stage_record
+    req = state.request
+    with stage_record(req.trace_id, req.invocation_id, "data", "analyze") as event:
+        result = _analyze_impl(state)
+        event.update(quality=result["data"].quality.status)
+        return result
+
+
+@node_output("summarize")
+def summarize_node(state: DataAgentState) -> dict:
+    from src.utils.execution_store import stage_record
+    from langgraph.errors import GraphBubbleUp
+    req = state.request
+    with stage_record(req.trace_id, req.invocation_id, "data", "summarize") as event:
+        try:
+            result = _summarize_impl(state)
+            result = result or _data_update(state, semantic_status="SKIPPED")
+            if result["data"].semantic_status in ("OFFLINE", "SKIPPED"):
+                event["status"] = "SKIPPED"
+            return result
+        except GraphBubbleUp:
+            raise
+        except Exception as exc:
+            from src.core.logger import get_logger
+            get_logger(__name__).exception("时序语义化失败，保留确定性统计")
+            event.update(status="FAILED", error_type=type(exc).__name__)
+            return _data_update(state, semantic_status="FAILED", semantic_error=type(exc).__name__)

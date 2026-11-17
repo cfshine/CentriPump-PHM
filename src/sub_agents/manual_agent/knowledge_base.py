@@ -4,14 +4,14 @@
 「拿到待入库的文档块之后」的事情；面向 LLM 的检索入口在 retriever.py。两种用法：
 
     # 用法 1：全链路一条命令（内部按需 import doc_process，串起加载 → 切片 → 入库）
-    from knowledge_base import KnowledgeBase
+    from .knowledge_base import KnowledgeBase
 
     kb = KnowledgeBase()
     kb.build("docs")              # 增量构建，幂等
     kb.build("docs", reset=True)  # 先清空 collection 再重建
 
     # 用法 2：逐阶段自己串（调试预处理规则时用，能单独重跑任意一段）
-    from doc_process import (
+    from .doc_process import (
         load_documents, clean_documents, structure_documents, split_documents,
     )
 
@@ -32,7 +32,7 @@ from typing import TYPE_CHECKING, List, Optional, Union
 from pydantic import BaseModel, Field
 
 if TYPE_CHECKING:  # 只为类型注解：运行时不 import doc_process，保持模块单向依赖
-    from doc_process import Chunk
+    from .doc_process import Chunk
 
 from langchain_core.documents import Document
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -56,7 +56,7 @@ RERANKER_FP16 = os.getenv("RERANKER_FP16", "auto").strip().lower()
 _vector_store = None
 
 # 向量库配置：持久化目录与集合名
-VECTOR_DB_DIR = Path(__file__).resolve().parent / "chroma_db"
+VECTOR_DB_DIR = Path(os.getenv("VECTOR_DB_DIR", str(Path(__file__).resolve().parent / "chroma_db")))
 VECTOR_COLLECTION = "knowledge_base"
 # 单次写入向量库的文档条数上限，避免一次请求过大
 WRITE_BATCH_SIZE = 256
@@ -148,7 +148,8 @@ class KnowledgeBase:
     def __init__(self, embedding: Optional[HuggingFaceEmbeddings] = None):
         self._embedding = embedding
         self._reranker = None
-        self._validate_config()
+        if embedding is None:
+            self._validate_config()
 
     # -------------------- 配置校验 --------------------
     def _validate_config(self):
@@ -478,8 +479,9 @@ class KnowledgeBase:
         if not documents:
             return []
 
+        import torch
         scores = self.reranker.predict(
-            [(query, doc.page_content) for doc in documents]
+            [(query, doc.page_content) for doc in documents], activation_fn=torch.nn.Sigmoid()
         )
 
         ranked = sorted(
@@ -549,7 +551,7 @@ class KnowledgeBase:
 
         # doc_process 只在这里按需 import：模块间保持单向依赖（见文件头），
         # 也让「不装 torch / chromadb」的环境仍能单独跑预处理那一段。
-        from doc_process import (
+        from .doc_process import (
             LoadStats,
             clean_documents,
             load_documents,

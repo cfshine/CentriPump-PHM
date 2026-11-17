@@ -1,6 +1,6 @@
 # Vision Agent：当前接口
 
-核实日期：2026-11-17。专项管道已经接入主图节点；本次合成案例未提供图片，未验证真实图像 API。
+核实日期：2026-11-17。专项管道已经接入主图节点；本次附热像图案例已真实验证视觉 API，并保存缺陷发现及限制项。
 
 ## 调用和分层
 
@@ -35,12 +35,17 @@ image_id 来自输入引用，location 来自 target，缺陷类型、严重度�
 | 至少一张成功且有异常观测 | DEFECT_FOUND |
 | 至少一张成功且无异常观测 | NO_DEFECT |
 
-部分图失败时整体可能仍成功，失败/限制信息位于 summary；当前 workflow.degraded_steps 不会同步维护。
-外层主节点对非 PENDING 状态直接复用。context.analysis_mode=offline 只控制 Data Agent，
-有图片时并不会关闭视觉模型调用。
+部分图失败时整体可能仍成功，失败/限制信息位于 summary；failed_images 记录失败图片，汇聚节点维护 workflow.degraded_steps。
+外层主节点对非 PENDING 状态直接复用。context.analysis_mode=offline 不调用视觉模型；有图时明确记录 FAILED 和失败图片清单。
 
 ## 验证范围
 
 python -m scripts.run_vision_samples 是本地样例批跑入口，会调用真实模型；先核对图片存在和配置。
 仓库当前没有旧文档提到的 test_vision_agent.py，因此不保留该测试或固定通过数量的承诺。
-项目已有门禁测试使用构造的视觉状态，不能代替该管道的真实调用验收。
+门禁单元测试使用构造视觉状态；真实视觉调用记录见 docs/rag_multimodal_report.md。
+
+## 私有输入和逐图归档
+
+主图先构造 VisionRequest / VisionAgentState，仅传图片引用、设备和告警；图片引用深拷贝。
+每图的 VisionImage（包括 normal/unknown 观测和限制）均存为业务 artifact，artifact_ids 回写公共 VisionState。
+这仍是普通函数流水线，不宣称具备逐图 checkpoint 恢复；当前继承持久化的子图为 Data 和 Manual。

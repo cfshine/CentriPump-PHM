@@ -1,6 +1,6 @@
 {
   "_comment": "CentriPump-PHM Step 6 RAM (Reliability, Availability, Maintainability) 风险矩阵与高危资产配置",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "high_risk_devices": [
     "PUMP-A01-HEAVY-OIL",
     "PUMP-MAIN-CIRC-01",

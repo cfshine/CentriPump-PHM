@@ -70,7 +70,7 @@ def _reasoning(
 
 def test_critical_trip_interception(engine: SafetyGuardEngine):
     """停机线告警必须无条件 BLOCK，并压制上游乐观提议。"""
-    state = create_initial_state(
+    state = _offline_state(
         trace_id=f"test-{uuid4().hex[:8]}",
         device_id="PUMP-IS100-80-160-01",
     ).model_copy(
@@ -103,7 +103,7 @@ def test_critical_trip_interception(engine: SafetyGuardEngine):
 
 def test_high_risk_device_blacklist(engine: SafetyGuardEngine):
     """高危设备永远不得 PASS，最高 MANUAL_REVIEW。"""
-    state = create_initial_state(
+    state = _offline_state(
         trace_id=f"test-{uuid4().hex[:8]}",
         device_id="PUMP-A01-HEAVY-OIL",
     ).model_copy(
@@ -129,7 +129,7 @@ def test_high_risk_device_blacklist(engine: SafetyGuardEngine):
 
 def test_empty_input_insufficient_data(engine: SafetyGuardEngine):
     """时序、图片、工程师描述全空时必须 INSUFFICIENT_DATA。"""
-    state = create_initial_state(
+    state = _offline_state(
         trace_id=f"test-{uuid4().hex[:8]}",
         device_id="PUMP-IS100-80-160-01",
     )
@@ -150,7 +150,7 @@ def test_empty_input_insufficient_data(engine: SafetyGuardEngine):
 
 def test_evidence_conflict_arbitration(engine: SafetyGuardEngine):
     """时序超限但视觉完好时，必须命中证据冲突规则。"""
-    state = create_initial_state(
+    state = _offline_state(
         trace_id=f"test-{uuid4().hex[:8]}",
         device_id="PUMP-IS100-80-160-01",
     ).model_copy(
@@ -177,7 +177,7 @@ def test_evidence_conflict_arbitration(engine: SafetyGuardEngine):
 
 def test_input_hallucination_detection(engine: SafetyGuardEngine):
     """Reasoner 声称使用实际不存在的模态时，必须命中输入幻觉规则。"""
-    state = create_initial_state(
+    state = _offline_state(
         trace_id=f"test-{uuid4().hex[:8]}",
         device_id="PUMP-IS100-80-160-01",
     ).model_copy(
@@ -200,7 +200,7 @@ def test_input_hallucination_detection(engine: SafetyGuardEngine):
 
 def test_normal_pass_decision(engine: SafetyGuardEngine):
     """指标正常、证据充分、置信度高时自动放行。"""
-    state = create_initial_state(
+    state = _offline_state(
         trace_id=f"test-{uuid4().hex[:8]}",
         device_id="PUMP-IS100-80-160-NORMAL",
     ).model_copy(
@@ -225,7 +225,7 @@ def test_normal_pass_decision(engine: SafetyGuardEngine):
 
 def test_safety_guard_idempotency_and_replay_hash(engine: SafetyGuardEngine):
     """相同输入重复评估必须完全一致，且 input_hash 可复现。"""
-    state = create_initial_state(
+    state = _offline_state(
         trace_id=f"test-{uuid4().hex[:8]}",
         device_id="PUMP-IS100-80-160-01",
     ).model_copy(
@@ -258,7 +258,7 @@ def test_graph_end_to_end_shunting():
 
     # 停机线拦截场景
     trace_id_block = f"e2e-block-{uuid4().hex[:8]}"
-    state_block = create_initial_state(
+    state_block = _offline_state(
         trace_id=trace_id_block,
         device_id="PUMP-IS100-80-160-01",
         user_query="泵体有剧烈啸叫且表面烫手",
@@ -286,7 +286,7 @@ def test_graph_end_to_end_shunting():
 
     # 空数据拒止场景
     trace_id_empty = f"e2e-empty-{uuid4().hex[:8]}"
-    state_empty = create_initial_state(
+    state_empty = _offline_state(
         trace_id=trace_id_empty,
         device_id="PUMP-IS100-80-160-01",
     ).model_copy(
@@ -305,3 +305,7 @@ def test_graph_end_to_end_shunting():
     assert final_empty.safety.decision == "INSUFFICIENT_DATA"
     assert "resurvey_checklist" in final_empty.delivery.report_uri
     assert any("数据复勘任务" in a.action for a in final_empty.manual.actions)
+
+
+def _offline_state(**kwargs):
+    return create_initial_state(**kwargs, analysis_mode="offline", manual_backend="keyword")

@@ -51,6 +51,7 @@ from .human import HumanState, ReviewRecord
 from .manual import (
     ManualEvidence,
     ManualState,
+    ManualSynthesis,
     ProcedureRequirement,
     RecommendedAction,
 )
@@ -91,6 +92,7 @@ __all__ = [
     "ImageRef",
     "ManualEvidence",
     "ManualState",
+    "ManualSynthesis",
     "ManualStatus",
     "Measurement",
     "NODE_OUTPUT_WHITELIST",
@@ -118,3 +120,10 @@ __all__ = [
     "node_output",
     "validate_node_update",
 ]
+
+from .agents import (DataRequest, DataAgentInput, DataAgentOutput, DataAgentState,
+                     ManualRequest, ManualAgentInput, ManualAgentOutput, ManualAgentState,
+                     VisionRequest, VisionAgentState)
+__all__ += ["DataRequest", "DataAgentInput", "DataAgentOutput", "DataAgentState",
+            "ManualRequest", "ManualAgentInput", "ManualAgentOutput", "ManualAgentState",
+            "VisionRequest", "VisionAgentState"]

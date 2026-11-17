@@ -42,9 +42,14 @@ Thumbs.db
 # ---- 数据资产（排除于 Git 外）----
 data/manuals/*
 !data/manuals/.gitkeep
+!data/manuals/demo_rag_manual.md
 !data/sample_inputs/.gitkeep
 
 # ---- 本地测试默认忽略；本次集成的回归测试随实现提交 ----
 tests/*
 !tests/test_demo_pipeline.py
 !tests/test_sqlite_database.py
+!tests/test_main_nodes.py
+!tests/test_rag_pipeline.py
+!tests/test_state_flow.py
+src/sub_agents/manual_agent/chroma_db/

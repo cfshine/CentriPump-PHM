@@ -38,3 +38,24 @@ vision_model = init_chat_model(
     extra_body={"thinking": {"type": "disabled"}},
 )
 
+
+def invoke_structured(schema, prompt_name: str, payload: dict):
+    """共享 Prompt/结构化调用，不依赖编排节点。"""
+    import json
+    from pathlib import Path
+    import yaml
+    from langchain_core.prompts import ChatPromptTemplate
+    path = Path(__file__).resolve().parents[2] / "configs/prompts" / f"{prompt_name}.yaml"
+    prompt = yaml.safe_load(path.read_text(encoding="utf-8"))
+    chain = ChatPromptTemplate.from_messages([
+        ("system", prompt["system"]), ("human", "{payload}")
+    ]) | model.with_structured_output(schema, include_raw=True)
+    from src.utils.execution_store import invoke_recorded
+    import hashlib
+    result = invoke_recorded(chain, {"payload": json.dumps(payload, ensure_ascii=False, default=str)},
+        label=prompt_name, model_name=model.model_name,
+        prompt_version=hashlib.sha256(path.read_bytes()).hexdigest())
+    if result is None:
+        raise ValueError("模型未返回有效结构化结果")
+    return result if isinstance(result, schema) else schema.model_validate(result)
+

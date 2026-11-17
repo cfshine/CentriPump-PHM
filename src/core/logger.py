@@ -284,7 +284,7 @@ def invoke_graph(graph: Any, state: Any, *, trace_id: str, thread_id: str | None
         trace_id=trace_id, thread_id=final_thread_id, graph_name=graph_name, config=config
     )
     with log_context(trace_id=trace_id, thread_id=final_thread_id, graph_name=graph_name):
-        return graph.invoke(state, config=graph_config)
+        return graph.invoke(state, config=graph_config, durability="sync")
 
 
 async def ainvoke_graph(graph: Any, state: Any, *, trace_id: str, thread_id: str | None = None,
@@ -296,4 +296,4 @@ async def ainvoke_graph(graph: Any, state: Any, *, trace_id: str, thread_id: str
         trace_id=trace_id, thread_id=final_thread_id, graph_name=graph_name, config=config
     )
     with log_context(trace_id=trace_id, thread_id=final_thread_id, graph_name=graph_name):
-        return await graph.ainvoke(state, config=graph_config)
+        return await graph.ainvoke(state, config=graph_config, durability="sync")

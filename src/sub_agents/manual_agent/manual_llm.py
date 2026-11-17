@@ -25,7 +25,7 @@
 
 用法：
 
-    from manual_llm import get_llm, get_rewriter, REWRITE_PROMPT
+    from .manual_llm import get_llm, get_rewriter, REWRITE_PROMPT
 
     # 重写链：提示词 + 结构化输出，一次调用拿到 SubQuestion 列表
     output = get_rewriter().invoke({"query": "报警码有哪些？", "history": ""})
@@ -287,14 +287,24 @@ def _structured(schema: type) -> Runnable:
     LangChain 按 schema 生成参数、走工具调用并做校验，模型返回不合法时框架会重试，
     比手写正则解析稳得多。
     """
-    return get_llm().with_structured_output(schema, method=STRUCTURED_OUTPUT_METHOD)
+    return get_llm().with_structured_output(schema, method=STRUCTURED_OUTPUT_METHOD, include_raw=True)
+
+
+def _record_chain(prompt, schema, label):
+    from langchain_core.runnables import RunnableLambda
+    from src.utils.execution_store import invoke_recorded
+    import hashlib
+    chain = prompt | _structured(schema)
+    version = hashlib.sha256(str(prompt).encode()).hexdigest()
+    return RunnableLambda(lambda payload: invoke_recorded(chain, payload, label=label,
+        model_name=LLM_MODEL, prompt_version=version))
 
 
 def get_rewriter() -> Runnable:
     """重写链（懒加载单例）。输入 `{"query": str, "history": str}`，输出 `RewriteOutput`。"""
     global _rewriter
     if _rewriter is None:
-        _rewriter = REWRITE_PROMPT | _structured(RewriteOutput)
+        _rewriter = _record_chain(REWRITE_PROMPT, RewriteOutput, "rag_rewrite")
     return _rewriter
 
 
@@ -348,7 +358,7 @@ def get_reviewer() -> Runnable:
     """
     global _reviewer
     if _reviewer is None:
-        _reviewer = REVIEW_PROMPT | _structured(ReviewOutput)
+        _reviewer = _record_chain(REVIEW_PROMPT, ReviewOutput, "rag_review")
     return _reviewer
 
 

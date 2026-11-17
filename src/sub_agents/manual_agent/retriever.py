@@ -29,7 +29,7 @@
 
 给 LangChain 智能体用：
 
-    from retriever import KNOWLEDGE_BASE_TOOL
+    from .retriever import KNOWLEDGE_BASE_TOOL
 
     agent = create_agent(llm, tools=[KNOWLEDGE_BASE_TOOL, ...])
 
@@ -56,7 +56,7 @@ from pydantic import BaseModel, Field
 from langchain_core.documents import Document
 from langchain_core.tools import StructuredTool
 
-from knowledge_base import KnowledgeBase, RetrievalReport
+from .knowledge_base import KnowledgeBase, RetrievalReport
 
 # -------------------- 检索参数 --------------------
 DEFAULT_TOP_K = 5          # 与 KnowledgeBase.retrieve 的默认 k 对齐

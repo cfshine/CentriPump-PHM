@@ -22,7 +22,9 @@ verdict 包含 decision、risk_level、failure_mode、rule_hits、reasons、rule
 |---|---|---|
 | 1 | CRITICAL 风险（包括停机线触发） | BLOCK |
 | 2 | 全要素真空，或 data/vision 明确 FAILED | INSUFFICIENT_DATA |
-| 3 | 高危设备名单 | MANUAL_REVIEW |
+| 3 | 手册失败/无命中、归因失败、流程降级 | MANUAL_REVIEW |
+| 3a | 证据不足 | INSUFFICIENT_DATA |
+| 3b | 高危设备名单 | MANUAL_REVIEW |
 | 4 | 证据冲突或声称使用不存在输入 | MANUAL_REVIEW |
 | 5 | PARTIAL 且归因置信度 LOW/UNKNOWN | MANUAL_REVIEW |
 | 6 | HIGH 风险 | MANUAL_REVIEW |
@@ -46,8 +48,8 @@ reporter 始终执行，只根据 decision 选择逻辑 dispatch 类型。这里
 
 ## 当前限制
 
-- manual FAILED/NO_HIT 和检索拒答尚未进入明确的门禁策略。
-- workflow.degraded_steps 有字段和消费者，没有主图生产者。
+- manual FAILED/NO_HIT、归因失败、流程降级已阻止自动放行；红线仍最高优先。
+- workflow.degraded_steps 由汇聚、手册及归因节点维护；规则版本更新为 1.1.0。
 - 归因 proposal 在部分情况下被门禁沿用；“确定性裁决”不等于每类故障都有独立事实判据。
 - 输入哈希覆盖规则版本和所用 State 区域，不是全部源资料/阈值文件的内容哈希。
 - 规则阈值出处来自仓库自身声明，本次没有重新审核其现场适用性。

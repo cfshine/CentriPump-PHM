@@ -12,12 +12,11 @@
 
 from __future__ import annotations
 
-import sqlite3
+from enum import Enum
 from functools import wraps
 from typing import Any, Callable, TypeVar
 
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
-from langgraph.checkpoint.sqlite import SqliteSaver
 from pydantic import BaseModel
 
 
@@ -29,14 +28,21 @@ NODE_OUTPUT_WHITELIST: dict[str, frozenset[str]] = {
     "engineer_text": frozenset({"engineer_text"}),
     "data": frozenset({"data"}),
     "vision": frozenset({"vision"}),
-    "evidence_merge": frozenset(),
-    "manual": frozenset({"manual"}),
-    "reasoner": frozenset({"reasoning"}),
+    "evidence_merge": frozenset({"workflow"}),
+    "manual": frozenset({"manual", "workflow"}),
+    "reasoner": frozenset({"reasoning", "workflow"}),
     "safety_guard": frozenset({"safety", "manual"}),
     "reporter": frozenset({"delivery"}),
     # Step 2 子图
+    "data_fetch": frozenset({"request", "raw_artifact_id", "records_count"}),
     "analyze": frozenset({"data"}),
     "summarize": frozenset({"data"}),
+    "rag_rewrite": frozenset({"request", "rewrite", "error"}),
+    "rag_retrieve": frozenset({"retrieval_ref", "retrieval_rounds", "error"}),
+    "rag_review": frozenset({"review", "review_hits"}),
+    "rag_supplement": frozenset({"retrieval_ref", "retrieval_rounds", "supplement_error"}),
+    "rag_finalize": frozenset({"context"}),
+    "rag_synthesize": frozenset({"manual"}),
 }
 
 
@@ -48,8 +54,13 @@ def get_checkpoint_serde() -> JsonPlusSerializer:
 
     global _serde
     if _serde is None:
-        connection = sqlite3.connect(":memory:", check_same_thread=False)
-        _serde = SqliteSaver(connection).serde
+        import src.schemas.state as contracts
+        allowed = []
+        for name in contracts.__all__:
+            cls = getattr(contracts, name)
+            if isinstance(cls, type) and issubclass(cls, (BaseModel, Enum)):
+                allowed.append((cls.__module__, cls.__name__))
+        _serde = JsonPlusSerializer(allowed_msgpack_modules=allowed)
     return _serde
 
 

@@ -18,7 +18,7 @@ def write_diagnosis_report(state: DiagnosisState, output_path: str | Path) -> Pa
 
     lines = ["# 离心泵诊断报告", "", f"- 诊断编号：`{ctx.trace_id}`",
              f"- 设备：`{ctx.device_id}`",
-             f"- 数据窗口：{ctx.start_time} ～ {ctx.end_time}（案例时间为 UTC）",
+             f"- 数据窗口：{ctx.start_time} ～ {ctx.end_time}（UTC，无偏移输入按 UTC 解释）",
              f"- 报告生成时间：{state.delivery.diagnosed_at}（运行环境本地时间）",
              f"- 运行模式：`{ctx.analysis_mode}`", "",
              "## 结论", "", f"安全裁决：**{verdict.decision.value}**；风险等级：**{verdict.risk_level.value}**。",
@@ -31,16 +31,25 @@ def write_diagnosis_report(state: DiagnosisState, output_path: str | Path) -> Pa
              f"| 视觉分析 | {state.vision.status}；{cell(state.vision.summary)} |",
              f"| 规程检索 | {state.manual.status}，{len(state.manual.evidences)} 条 |",
              f"| 综合归因 | {cell(state.reasoning.summary)} |", ""]
-    if ctx.analysis_mode == "offline":
-        lines += ["本次为合成案例的离线集成验证。时序统计、规则判定和安全门禁真实执行；"
-                  "数据描述采用确定性模板，归因采用现有规则。未调用语言模型、视觉模型或向量检索。"
-                  "未提供现场照片，不构造视觉证据。演示规程是自制测试资料，不能替代正式设备手册或经审核的生产规程。", ""]
+    lines += [f"数据描述状态：{state.data.semantic_status}；归因方式：{state.reasoning.method}。",
+              f"手册通道：{state.manual.backend}；生成状态：{state.manual.generation_status}；"
+              f"检索轮数：{state.manual.retrieval_rounds}；已重排：{state.manual.reranked}；已审阅：{state.manual.reviewed}。", ""]
+    if state.manual.backend == "keyword":
+        lines += ["本次显式使用自制 JSON 规程关键词通道；未验证向量检索。", ""]
     else:
-        lines += ["时序数据描述由 DeepSeek 在线生成；故障归因与安全裁决仍采用项目现有规则。"
-                  "手册采用本地关键词检索，未调用向量 RAG。自制演示规程不替代正式手册。", ""]
+        lines += ["本次使用组员向量 RAG；片段分数为召回余弦分，重排分单独保存。", ""]
+        lines += [f"Embedding：`{state.manual.embedding_model}`；重排模型：`{state.manual.reranker_model}`。", ""]
+    lines += ["本报告不能替代正式设备手册与现场审核；自制案例只用于集成验证。", ""]
+    if state.workflow.issues:
+        lines += ["### 执行问题与降级", ""] + [f"- {issue}" for issue in state.workflow.issues] + [""]
+    if state.manual.refused_queries:
+        lines += ["未覆盖的检索问题：", ""] + [f"- {q}" for q in state.manual.refused_queries] + [""]
+    if state.reasoning.limitations:
+        lines += ["### 待核验项与解释限制", ""] + [f"- {item}" for item in state.reasoning.limitations] + [""]
     lines += [f"时序来源：`{state.data.telemetry_ref.source}`", "", "## 数据现象描述", ""]
+    lines += [f"原始采样快照：`{state.data.telemetry_ref.artifact_id}`；检索快照：`{state.manual.retrieval_artifact_id}`。", ""]
     lines += [f"- [{d.kind}] {d.description}（证据：{', '.join(d.evidence)}）" for d in state.data.descriptions]
-    lines += ["## 窗口统计", "", "| 指标 | 数值 | 单位 |", "|---|---:|---|"]
+    lines += ["", "## 窗口统计", "", "| 指标 | 数值 | 单位 |", "|---|---:|---|"]
     for m in state.data.measurements:
         if m.segment == "overall":
             lines.append(f"| {cell(m.name)} | {m.value:g} | {cell(m.unit)} |")
@@ -51,7 +60,7 @@ def write_diagnosis_report(state: DiagnosisState, output_path: str | Path) -> Pa
     lines += ["", "## 规程证据", ""]
     for ev in state.manual.evidences:
         lines += [f"### {ev.doc_id} / {ev.chunk_id}", "",
-                  f"位置：{ev.section}；检索方式：{ev.channel}；匹配词覆盖率：{ev.score:.2f}。", "", ev.quote, ""]
+                  f"位置：{ev.locator or ev.section}；检索方式：{ev.channel}；{'关键词覆盖率' if ev.channel == 'KEYWORD' else '召回余弦分'}：{ev.score:.3f}；重排分：{ev.rerank_score}。", "", ev.quote, ""]
     if not state.manual.evidences:
         lines += ["未检索到规程证据。", ""]
     lines += ["## 安全处置与后续核验", ""]
@@ -60,7 +69,7 @@ def write_diagnosis_report(state: DiagnosisState, output_path: str | Path) -> Pa
     lines += ["", "上述为诊断建议；本次运行未连接控制系统，也未实际停机或下发工单。", "",
               "## 溯源与完整性", "", f"- 规则版本：`{verdict.rule_version}`",
               f"- 门禁输入 SHA-256：`{verdict.input_hash}`",
-              f"- 裁决与证据链 SHA-256：`{state.delivery.report_sha256}`（不代表整份 Markdown 文件哈希）",
+              f"- 裁决、动作与证据链 SHA-256：`{state.delivery.report_sha256}`（不代表整份 Markdown 文件哈希）",
               f"- 逻辑交付地址：`{state.delivery.report_uri}`",
               f"- 完整状态档案：`{path.with_suffix('.json').name}`", ""]
     for source in [ctx.telemetry_uri, ctx.manual_uri]:

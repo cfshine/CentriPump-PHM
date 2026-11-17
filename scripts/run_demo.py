@@ -89,10 +89,12 @@ def main() -> None:
     parser.add_argument("--output", default=str(ROOT / "docs/demo_diagnosis_report.md"))
     parser.add_argument("--source", choices=["sqlite", "csv"], default="sqlite")
     parser.add_argument("--online", action="store_true", help="实际调用 DeepSeek 生成数据描述")
+    parser.add_argument("--rag", action="store_true", help="调用已建库的组员向量 RAG；离线仅本地召回/重排和原文摘录")
+    parser.add_argument("--image", type=Path, action="append", default=[], help="附加现场演示图片，可重复")
     args = parser.parse_args()
     os.environ.setdefault("PHM_CHECKPOINT_DB", str(ROOT / "data/demo_checkpoints.db"))
     from src.orchestrator.runner import run_diagnosis
-    from src.schemas.state import DiagnosisState, create_initial_state
+    from src.schemas.state import DiagnosisState, ImageRef, create_initial_state
 
     csv_path, manual_path = create_case()
     if args.source == "sqlite":
@@ -100,19 +102,28 @@ def main() -> None:
     state = create_initial_state(
         trace_id=f"demo-bearing-{uuid4().hex[:12]}", device_id="PUMP-DEMO-BEARING-01",
         start_time="2026-11-17T00:00:00", end_time="2026-11-17T00:30:00",
-        user_query="合成演示：驱动端轴承逐渐发热并伴随振动升高，请排查。未提供照片。",
+        user_query="合成演示：驱动端轴承逐渐发热并伴随振动升高，请排查。" +
+                   ("附演示图片，仅供证据分析，不是现场实时测量。" if args.image else "未提供照片。"),
+        image_refs=[ImageRef(image_id=f"demo-image-{i}", uri=str(path.resolve()), source="repository-demo")
+                    for i, path in enumerate(args.image)],
     )
     state = state.model_copy(update={"context": state.context.model_copy(update={
         "analysis_mode": "online" if args.online else "offline",
         "telemetry_uri": str(csv_path) if args.source == "csv" else "",
         "manual_uri": str(manual_path),
+        "manual_backend": "rag" if args.rag else "keyword",
     })})
     final = DiagnosisState.model_validate(run_diagnosis(state, report_path=args.output))
     checks = {
         "时序计算成功": final.data.quality.status == "OK" and final.data.quality.total_points == 361,
         "命中温度和振动停机线": {"BEARING_TEMP_DE_TRIP", "VIB_DE_TRIP"}.issubset(final.data.threshold_flags),
-        "检索命中实际演示条款": [e.chunk_id for e in final.manual.evidences] == ["bearing-01"],
-        "未伪造视觉证据": final.vision.status == "NO_IMAGE" and not final.vision.findings,
+        "检索命中实际演示条款": (final.manual.backend == "rag" and final.manual.status == "HIT" and
+                                   bool(final.manual.evidences) and final.manual.generation_status == ("OK" if args.online else "OFFLINE"))
+                                  if args.rag else [e.chunk_id for e in final.manual.evidences] == ["bearing-01"],
+        ("在线归因成功" if args.online else "离线归因成功"):
+            final.reasoning.method == ("llm" if args.online else "rule") and not final.reasoning.error,
+        "视觉输入状态正确": (final.vision.status in ("DEFECT_FOUND", "NO_DEFECT") and not final.vision.failed_images)
+                              if args.image else final.vision.status == "NO_IMAGE" and not final.vision.findings,
         "安全门禁拦截": final.safety.decision == "BLOCK" and final.safety.risk_level == "CRITICAL",
         "生成交付证据链": bool(final.delivery.report_sha256 and final.delivery.traceability),
     }

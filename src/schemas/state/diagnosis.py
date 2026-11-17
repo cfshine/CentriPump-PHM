@@ -20,14 +20,14 @@ from .workflow import WorkflowState
 class DiagnosisState(StateModel):
     """CentriPump-PHM 的 LangGraph 全局状态。
 
-    十个顶层区域；human 与 workflow 目前尚无主图写入节点：
+    十个顶层区域；human 仍保留为审核接口，workflow 由顺序节点维护：
 
         context      入口
         engineer_text Step 2 工程师文本
         data         Step 2 时序分析
         vision       Step 3 视觉分析
         manual       Step 4 手册 / RAG
-        reasoning    Step 5 归因提议（当前为规则实现）
+        reasoning    Step 5 归因提议（在线模型 / 离线规则）
         safety       Step 6 确定性裁决
         human        人工审核
         delivery     Step 7 工单交付
@@ -56,6 +56,10 @@ def create_initial_state(
     user_query: str = "",
     alarm_code: str | None = None,
     image_refs: list[ImageRef] | None = None,
+    analysis_mode: str = "online",
+    manual_backend: str = "rag",
+    telemetry_uri: str = "",
+    manual_uri: str = "",
 ) -> DiagnosisState:
     """创建一次诊断流程的初始状态。
 
@@ -72,6 +76,10 @@ def create_initial_state(
             user_query=user_query,
             alarm_code=alarm_code,
             image_refs=list(image_refs or []),
+            analysis_mode=analysis_mode,
+            manual_backend=manual_backend,
+            telemetry_uri=telemetry_uri,
+            manual_uri=manual_uri,
         )
     )
 

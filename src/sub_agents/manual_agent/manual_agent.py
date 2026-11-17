@@ -1,70 +1,35 @@
-"""智能体：接收原始查询，完成重写与知识检索，返回检索结果。
+"""组员 RAG 的私有阶段图：重写、检索、审阅、补查、整理和可选规程提炼。
 
-流程是**确定性编排**（不是 tool-calling），至多两轮检索：
-
-    原始查询
-      ├─ query_rewrite.rewrite_query      1 次 LLM 调用 → N 条子问题
-      ├─ retriever.retrieve_multi          N 次向量检索（召回 + 重排）→ 去重合并
-      ├─ manual_review.assess_retrieval    0 次 LLM 调用，规则初筛
-      │    └─ 命中规则才 → review_retrieval  1 次 LLM 调用：够不够用？缺什么？
-      │         └─ 判「不足」且给了新查询 → retrieve_multi + merge_rounds 补查一轮
-      └─ retriever.format_multi_result     → 给 LLM 读的上下文文本
-
-为什么不做成 tool-calling 智能体：每一步的先后关系是确定的（不重写就没得检索、没检索就
-没结果可审阅），交给 ReAct 循环只会换来不确定的调用次数、不确定的耗时和更难复现的问题。
-审阅虽然带条件分支，但**分支条件是代码判的，不是模型决定的**——模型只回答「够不够」，
-不决定「要不要再查」。
-
-本模块**只负责「按什么顺序调用谁」**：不写提示词、不碰向量库、不做格式化、不建模型实例、
-不实现审阅逻辑。逻辑一旦长到超过编排，就该考虑是不是放错了模块（LLM 与提示词回
-manual_llm.py，重写回 query_rewrite.py，审阅回 manual_review.py，检索回 retriever.py）。
-依赖方向固定为：
-
-    manual_agent ─┬─> query_rewrite ──> manual_llm
-                  ├─> manual_review ──> retriever / manual_llm
-                  ├─> retriever ──────> knowledge_base
-                  └─> manual_llm
-
-用法：
-
-    from manual_agent import run, answer_context
-
-    # 结构化结果：重写详情 + 片段（含分数、出处）+ 给 LLM 的文本
-    result = run("HCP-80-50-200A 泵组噪声大还报警，怎么排查？平时维护注意什么？")
-    print(result.summary())
-    for doc in result.documents:
-        print(doc.metadata["section_path"], doc.metadata["retrieval_score"])
-
-    # 只要那段文本（直接塞进生成提示词）
-    context = answer_context("轴承温度超过多少会触发报警？")
-
-直接跑本文件可看完整链路效果（会加载 bge-m3 并读 chroma_db，首次较慢）：
-
-    python manual_agent.py
-
-⚠️ 本模块**不生成答案**：它返回的是检索结果（原文片段 + 出处），「基于片段作答」
-属于下一层（生成模块 / 调用方），不在本模块内。
+复用 query_rewrite / retriever / manual_review 算法。内部仅保存可序列化结果和业务证据引用，
+子图 checkpointer=None 继承主图；回调只放 Runtime context。公开 run/answer_context 接口保留。
 """
 
 import time
+from dataclasses import dataclass
+from uuid import uuid4
+from langgraph.graph import StateGraph, START, END
+from langgraph.runtime import Runtime
+from langgraph.errors import GraphBubbleUp
+from src.schemas.state import (ManualState, ManualRequest, ManualAgentInput, ManualAgentOutput, ManualAgentState, node_output)
+from src.utils.execution_store import save_artifact, load_artifact, stage_record, invocation_id as make_invocation_id
 
 from typing import List, Optional
 
 from pydantic import BaseModel, Field
 
-from manual_llm import DEFAULT_MAX_SUB_QUESTIONS
-from manual_review import (
+from .manual_llm import DEFAULT_MAX_SUB_QUESTIONS
+from .manual_review import (
     ReviewDecision,
     assess_retrieval,
     review_note,
     review_retrieval,
 )
-from query_rewrite import (
+from .query_rewrite import (
     QueryRewriteResult,
     format_sub_questions,
     rewrite_query,
 )
-from retriever import (
+from .retriever import (
     DEFAULT_TOP_K_PER_QUERY,
     MultiRetrievalResult,
     format_multi_result,
@@ -106,6 +71,8 @@ class AgentResult(BaseModel):
     context: str = ""
     error: str = ""
     elapsed_ms: float = 0.0
+    supplement_error: str = ""
+    manual: ManualState | None = None
 
     @property
     def sub_questions(self) -> List[str]:
@@ -151,90 +118,167 @@ def _brief(error: str, limit: int = MAX_ERROR_CHARS) -> str:
     return error if len(error) <= limit else error[:limit] + "…"
 
 
-def run(
-    query: str,
-    history: Optional[str] = None,
-    max_sub_questions: int = DEFAULT_MAX_SUB_QUESTIONS,
-    top_k: int = DEFAULT_TOP_K_PER_QUERY,
-    use_review: bool = True,
-) -> AgentResult:
-    """智能体主入口：原始查询 → 重写 → 检索 → 审阅 →（必要时）二次检索 → 返回。
+@dataclass
+class ManualRuntime:
+    synthesize: object = None
 
-    参数：
-    - `history`：上一轮对话原文 / 摘要（可选），透传给重写器消解指代（「它的阈值是多少」）；
-    - `max_sub_questions`：最多拆几条子问题（也决定了首轮的检索次数）；
-    - `top_k`：每条 query 各取几条片段；
-    - `use_review`：是否启用审阅与二次检索。默认开；置 False 可省掉审阅那次 LLM 调用，
-      用于「只想要一次检索」的调用方或做对照实验。
 
-    **不抛异常**：查询为空直接返回空结果；重写失败由 `rewrite_query` 自行降级成单条查询；
-    检索失败转成 `"检索失败：..."` 文本放进 `context`；审阅失败降级为「审阅不可用」
-    并保留现有结果。理由同前——查询失败该如实告知用户，而不是让整条链路崩掉。
+def _retrieval(state):
+    if not state.retrieval_ref:
+        return MultiRetrievalResult()
+    return MultiRetrievalResult.model_validate(load_artifact(state.retrieval_ref, trace_id=state.request.trace_id))
 
-    返回的 `context` 无论成功失败都非空，可直接交给生成模块使用。
-    """
+
+def _result(state):
+    return AgentResult(query=state.request.query,
+        rewrite=QueryRewriteResult.model_validate(state.rewrite) if state.rewrite else QueryRewriteResult(),
+        retrieval=_retrieval(state),
+        review=ReviewDecision.model_validate(state.review) if state.review else None,
+        retrieval_rounds=state.retrieval_rounds, context=state.context, error=state.error,
+        supplement_error=state.supplement_error, manual=state.manual)
+
+
+@node_output("rag_rewrite")
+def rewrite_node(state: ManualAgentState) -> dict:
+    req = state.request.model_copy(update={"invocation_id": make_invocation_id(state.request.trace_id, "manual")})
+    with stage_record(req.trace_id, req.invocation_id, "manual", "rewrite") as event:
+        if not req.query.strip():
+            event["status"] = "FAILED"
+            return {"request": req, "error": "查询为空"}
+        if req.use_rewrite:
+            rewrite = rewrite_query(req.query, history=req.history, max_sub_questions=req.max_sub_questions)
+        else:
+            from .manual_llm import SubQuestion
+            rewrite = QueryRewriteResult(original_query=req.query,
+                sub_questions=[SubQuestion(question=req.query, intent="显式直接向量检索")])
+            event["status"] = "SKIPPED"
+        if rewrite.degraded:
+            event.update(status="DEGRADED", error=rewrite.error)
+        event["artifact_id"] = save_artifact(req.trace_id, req.invocation_id, "manual", "rewrite", "queries", rewrite.model_dump(mode="json"))
+        return {"request": req, "rewrite": rewrite.model_dump(mode="json")}
+
+
+@node_output("rag_retrieve")
+def retrieve_node(state: ManualAgentState) -> dict:
+    req = state.request
+    with stage_record(req.trace_id, req.invocation_id, "manual", "retrieve") as event:
+        if state.error:
+            event["status"] = "SKIPPED"
+            return {}
+        try:
+            rewrite = QueryRewriteResult.model_validate(state.rewrite)
+            retrieval = retrieve_multi(rewrite.questions, k=req.top_k)
+            ref = save_artifact(req.trace_id, req.invocation_id, "manual", "retrieve", "retrieval", retrieval.model_dump(mode="json"))
+            event.update(artifact_id=ref, refused_queries=retrieval.refused_queries, reranked=retrieval.reranked)
+            if retrieval.refused_queries or not retrieval.reranked:
+                event["status"] = "DEGRADED"
+            return {"retrieval_ref": ref, "retrieval_rounds": 1}
+        except GraphBubbleUp:
+            raise
+        except Exception as exc:
+            event.update(status="FAILED", error_type=type(exc).__name__)
+            return {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+
+
+@node_output("rag_review")
+def review_node(state: ManualAgentState) -> dict:
+    req = state.request
+    with stage_record(req.trace_id, req.invocation_id, "manual", "review") as event:
+        if state.error or not req.use_review:
+            event["status"] = "SKIPPED"
+            return {}
+        hits = assess_retrieval(_retrieval(state))
+        if not hits:
+            event["status"] = "SKIPPED"
+            return {"review_hits": []}
+        review = review_retrieval(req.query, QueryRewriteResult.model_validate(state.rewrite).questions, _retrieval(state), hits)
+        event.update(rule_hits=hits, reviewed=review.reviewed)
+        if review.error:
+            event.update(status="DEGRADED", error=review.error)
+        return {"review": review.model_dump(mode="json"), "review_hits": hits}
+
+
+@node_output("rag_supplement")
+def supplement_node(state: ManualAgentState) -> dict:
+    req = state.request
+    with stage_record(req.trace_id, req.invocation_id, "manual", "supplement") as event:
+        review = ReviewDecision.model_validate(state.review) if state.review else None
+        if state.error or review is None or not review.retry_worthy:
+            event["status"] = "SKIPPED"
+            return {}
+        try:
+            extra = retrieve_multi(review.next_queries, k=req.top_k)
+            merged = merge_rounds(_retrieval(state), extra)
+            ref = save_artifact(req.trace_id, req.invocation_id, "manual", "supplement", "retrieval", merged.model_dump(mode="json"))
+            event["artifact_id"] = ref
+            return {"retrieval_ref": ref, "retrieval_rounds": 2}
+        except GraphBubbleUp:
+            raise
+        except Exception as exc:
+            event.update(status="DEGRADED", error_type=type(exc).__name__)
+            return {"supplement_error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+
+
+@node_output("rag_finalize")
+def finalize_node(state: ManualAgentState) -> dict:
+    req = state.request
+    with stage_record(req.trace_id, req.invocation_id, "manual", "finalize") as event:
+        result = _result(state)
+        text = (f"检索失败：{state.error}" if state.error else format_multi_result(result.retrieval) + review_note(result.review))
+        return {"context": text}
+
+
+@node_output("rag_synthesize")
+def synthesize_node(state: ManualAgentState, runtime: Runtime[ManualRuntime]) -> dict:
+    req = state.request
+    with stage_record(req.trace_id, req.invocation_id, "manual", "synthesize") as event:
+        if not req.include_synthesis:
+            event["status"] = "SKIPPED"
+            return {}
+        from . import adapt_manual_result
+        manual = adapt_manual_result(_result(state), query=req.query, evidence_summary=req.evidence_summary,
+            online=req.analysis_mode == "online", synthesize=runtime.context.synthesize)
+        manual = manual.model_copy(update={"retrieval_artifact_id": state.retrieval_ref})
+        event.update(manual_status=manual.status, generation_status=manual.generation_status)
+        if manual.status == "FAILED" or manual.generation_status == "FAILED":
+            event["status"] = "FAILED"
+        elif manual.degraded:
+            event["status"] = "DEGRADED"
+        return {"manual": manual}
+
+
+def build_manual_agent_graph():
+    builder = StateGraph(ManualAgentState, input_schema=ManualAgentInput,
+                         output_schema=ManualAgentOutput, context_schema=ManualRuntime)
+    phases = [("rewrite", rewrite_node), ("retrieve", retrieve_node), ("review", review_node),
+              ("supplement", supplement_node), ("finalize", finalize_node), ("synthesize", synthesize_node)]
+    previous = START
+    for name, fn in phases:
+        builder.add_node(name, fn)
+        builder.add_edge(previous, name)
+        previous = name
+    builder.add_edge(previous, END)
+    return builder.compile(checkpointer=None)
+
+
+manual_agent_graph = build_manual_agent_graph()
+
+
+def run(query: str, history=None, max_sub_questions=DEFAULT_MAX_SUB_QUESTIONS,
+        top_k=DEFAULT_TOP_K_PER_QUERY, use_review=True, use_rewrite=True, *,
+        trace_id=None, evidence_summary="", analysis_mode="online", include_synthesis=False, synthesize=None) -> AgentResult:
     started = time.perf_counter()
-    query = (query or "").strip()
-    if not query:
-        return AgentResult(
-            query="",
-            context="检索失败：查询为空，请提供要检索的问题。",
-            error="查询为空",
-            elapsed_ms=(time.perf_counter() - started) * 1000,
-        )
-
-    rewrite = rewrite_query(
-        query, history=history, max_sub_questions=max_sub_questions
-    )
-
-    try:
-        retrieval = retrieve_multi(rewrite.questions, k=top_k)
-    except Exception as exc:  # noqa: BLE001 —— 检索失败也要有可读的返回，不能抛
-        error = f"{type(exc).__name__}: {exc}"
-        print(f"[WARN] 知识库检索失败（{error}）")
-        return AgentResult(
-            query=query,
-            rewrite=rewrite,
-            context=f"检索失败：{_brief(error)}。请如实告知用户本次未能检索到资料。",
-            error=error,
-            elapsed_ms=(time.perf_counter() - started) * 1000,
-        )
-
-    review: Optional[ReviewDecision] = None
-    rounds = 1
-
-    if use_review:
-        # ① 规则初筛：0 次 LLM 调用。返回空 = 判定充足，**连审阅都不必发起**
-        hits = assess_retrieval(retrieval)
-        if hits:
-            # ② 可疑才请模型看：够不够？缺什么？该换什么角度补查？
-            review = review_retrieval(query, rewrite.questions, retrieval, hits)
-
-            # ③ 判「不足」且给了新查询，才跑第二轮。补查失败不影响首轮结果——
-            #    `merge_rounds` 的并集性质也保证第二轮只会让候选池变大（见 retriever）。
-            if review.retry_worthy and rounds < MAX_RETRIEVAL_ROUNDS:
-                rounds = 2
-                print(
-                    f"[INFO] 审阅判定不足，用 {len(review.next_queries)} 条新查询补查一轮"
-                )
-                try:
-                    extra = retrieve_multi(review.next_queries, k=top_k)
-                    retrieval = merge_rounds(retrieval, extra)
-                except Exception as exc:  # noqa: BLE001 —— 补查失败就退回首轮
-                    print(
-                        f"[WARN] 二次检索失败（{type(exc).__name__}: {exc}），保留首轮结果"
-                    )
-                    rounds = 1
-
-    return AgentResult(
-        query=query,
-        rewrite=rewrite,
-        retrieval=retrieval,
-        review=review,
-        retrieval_rounds=rounds,
-        context=format_multi_result(retrieval) + review_note(review),
-        elapsed_ms=(time.perf_counter() - started) * 1000,
-    )
+    trace_id = trace_id or f"rag-{uuid4().hex}"
+    request = ManualRequest(trace_id=trace_id, invocation_id=make_invocation_id(trace_id, "manual"),
+        query=query.strip(), history=history or "", max_sub_questions=max(1, min(max_sub_questions, 8)),
+        top_k=max(1, min(top_k, 20)), use_review=use_review, use_rewrite=use_rewrite,
+        evidence_summary=evidence_summary, analysis_mode=analysis_mode, include_synthesis=include_synthesis)
+    out = manual_agent_graph.invoke({"request": request}, context=ManualRuntime(synthesize=synthesize))
+    output = ManualAgentOutput.model_validate(out)
+    private = ManualAgentState(request=request, **output.model_dump())
+    result = _result(private)
+    result.elapsed_ms = (time.perf_counter() - started) * 1000
+    return result
 
 
 def answer_context(
@@ -255,15 +299,8 @@ def answer_context(
 
 
 # =====================================================================
-# 尚未实现（后续迭代方向，写在这里以免被当成已完成）
-# =====================================================================
-# 1. 答案生成：本模块只到「检索结果」为止，没有把 context 交给 LLM 生成答案并标注引用；
-#    （`manual_llm.get_llm()` 已经备好裸模型，缺的是提示词与这一步的编排）
-# 2. 检索充足性判断：不判断召回够不够（例如全部低置信时是否该直接拒答、还是换个说法重试）；
-# 3. 多轮衔接：`history` 靠调用方传，没有会话状态；
-# 4. 路由：没有「简单问题不重写直接检索」的分支——目前任何查询都要花一次 LLM 调用；
-# 5. 并行检索：N 条子问题是顺序检索的（单次 ~25-40ms，条数少时够用，多了该并发）；
-# 6. 重排：`retriever.rerank_documents` 目前是占位实现，检索结果仍按向量相似度排序。
+# 保留的扩展方向：会话历史管理、并行检索与缓存。
+# 查询重写、向量召回、重排、审阅/补查均已实现；答案提炼由主图适配层负责。
 
 
 if __name__ == "__main__":

@@ -359,6 +359,15 @@ class SafetyGuardEngine:
         if data_empty_total:
             return SafetyDecision.INSUFFICIENT_DATA
 
+        if state.manual.status in ("FAILED", "NO_HIT") or state.reasoning.error:
+            return SafetyDecision.MANUAL_REVIEW
+
+        if state.reasoning.insufficient_evidence:
+            return SafetyDecision.INSUFFICIENT_DATA
+
+        if state.workflow.degraded_steps:
+            return SafetyDecision.MANUAL_REVIEW
+
         # 3. 高危设备黑名单 -> 永远不得 PASS，最高只能 MANUAL_REVIEW
         if is_high_risk:
             return SafetyDecision.MANUAL_REVIEW
@@ -366,6 +375,9 @@ class SafetyGuardEngine:
         # 4. 存在证据冲突或大模型幻觉 -> 强制人工复核
         if has_conflicts or has_hallucination:
             return SafetyDecision.MANUAL_REVIEW
+
+        if state.data.quality.status not in ("OK", "PARTIAL") and state.vision.status not in ("NO_DEFECT", "DEFECT_FOUND"):
+            return SafetyDecision.INSUFFICIENT_DATA
 
         # 5. 数据有缺损且置信度低 -> 人工介入
         if state.data.quality.status == "PARTIAL" and state.reasoning.confidence in (
@@ -484,6 +496,16 @@ class SafetyGuardEngine:
         all_reasons.extend(conflict_reasons)
         all_rule_hits.extend(conflict_rules)
 
+        if state.manual.status in ("FAILED", "NO_HIT"):
+            all_rule_hits.append("RULE_MANUAL_EVIDENCE_GUARD")
+            all_reasons.append("手册检索失败或无命中：" + (state.manual.error or state.manual.status))
+        if state.reasoning.error:
+            all_rule_hits.append("RULE_REASONER_FAILURE_GUARD")
+            all_reasons.append("综合归因失败，需人工核验原始证据。")
+        if state.workflow.degraded_steps:
+            all_rule_hits.append("RULE_DEGRADED_WORKFLOW_GUARD")
+            all_reasons.append("流程存在降级步骤：" + ", ".join(state.workflow.degraded_steps))
+
         # 5. 由确定性事实确认最终故障模式
         failure_mode = self._confirm_failure_mode(state)
 
@@ -506,8 +528,16 @@ class SafetyGuardEngine:
             state=state,
         )
 
+        if decision == SafetyDecision.INSUFFICIENT_DATA:
+            failure_mode = FailureMode.INSUFFICIENT_EVIDENCE
+
         if not all_reasons:
-            all_reasons.append("经 100% 确定性规则及 RAM 矩阵评估，所有关键指标均位于安全绿区，无异常红线触碰。")
+            if decision == SafetyDecision.INSUFFICIENT_DATA:
+                all_reasons.append("缺少足以确认故障模式的客观证据，需补充现场测量或图片。")
+            elif decision == SafetyDecision.MANUAL_REVIEW:
+                all_reasons.append("当前风险或证据强度不足以自动放行，需责任工程师复核。")
+            else:
+                all_reasons.append("经确定性规则及 RAM 矩阵评估，未触发禁止放行条件。")
 
         verdict = SafetyVerdict(
             decision=decision,

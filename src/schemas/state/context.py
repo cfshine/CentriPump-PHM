@@ -38,6 +38,7 @@ class ContextState(StateModel):
     analysis_mode: Literal["online", "offline"] = "online"
     telemetry_uri: str = ""
     manual_uri: str = ""
+    manual_backend: Literal["rag", "keyword"] = "rag"
 
 
 __all__ = ["ContextState", "ImageRef"]

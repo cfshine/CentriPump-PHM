@@ -1,95 +1,76 @@
-# 组员 RAG：已有实现、运行前提和主图接入缺口
+# 组员 RAG 已接入主图
 
-核实日期：2026-11-17。Git 记录中 `7f93f33` 添加查询重写与检索 Agent，PR #8 已合入。
-代码已存在，但当前主图未调用；本机尚未验证完整检索运行。
+2026-11-17 更新。本次复用原有文档处理、KnowledgeBase、检索器、重写和审阅实现，
+修复包内导入后通过 run_manual_pipeline 映射到公共 ManualState；未重写成另一套检索算法。
 
-## 1. 已有实现
-
-| 文件 | 入口 / 契约 | 实际职责 |
-|---|---|---|
-| doc_process.py | load_documents / clean_documents / structure_documents / split_documents | 文档加载、清洗、结构化和切片；DocRecord → Chunk；部分格式依赖额外 loader |
-| knowledge_base.py | KnowledgeBase.build / vectorize_documents / retrieve / rerank | HuggingFace embedding、Chroma 存储、按 chunk_id upsert、余弦分换算、CrossEncoder 重排 |
-| query_rewrite.py | rewrite_query → QueryRewriteResult | LLM 重写为子问题，失败保留原问题并标记 degraded；默认最多 4 条子问题 |
-| retriever.py | retrieve_multi → MultiRetrievalResult | 每问题向量召回与可选重排、低置信拒答、跨问题去重和出处格式化 |
-| manual_review.py | assess_retrieval / review_retrieval | 规则初筛，必要时请求 LLM 判断覆盖是否充分、建议新查询 |
-| manual_agent.py | run(query, history=None, max_sub_questions=4, top_k=3, use_review=True) → AgentResult | 至多两轮检索的确定性编排，不负责生成维修答案 |
-| manual_llm.py | get_llm / get_rewriter / get_reviewer | 模型客户端、Prompt 和结构化输出契约 |
-| __init__.py | retrieve_local_manual(state) → ManualState | 后加的演示 JSON 关键词通道，与组员上述向量链独立 |
-
-现有组员实现是 Dense 向量召回 + 可选 CrossEncoder 重排。未找到 BM25 或稀疏召回实现。
-State 枚举允许 BM25/HYBRID，不等于这些算法已经实现。
-
-`KnowledgeBase.build(path, reset=False)` 串起加载到向量化；默认分块大小 500、重叠 80。
-reset=True 清空 collection 再写入，是重建操作，不应作为日常增量接入默认值。
-向量库不存在时 get_vector_store 会创建空集合，不自动读取手册建库。
-
-## 2. 调用与返回值
+## 实际链路
 
 ```text
-run(query)
-  → rewrite_query
-  → retrieve_multi(子问题)
-      → 每问题 Dense 召回 → 余弦分拒答闸门 → 可选重排 → 去重
-  → assess_retrieval
-      → 必要时 review_retrieval
-          → 不足且有新查询，至多补查一轮并合并
-  → AgentResult
+manual_node
+  → run_manual_pipeline
+    → manual_agent.run → 私有阶段子图（继承主图持久化）
+      → 在线可选 rewrite_query
+      → retrieve_multi：Dense 召回 → 余弦拒答闸门 → CrossEncoder 重排 → 去重
+      → 在线按需审阅，至多补查一轮
+    → Document/metadata 转 ManualEvidence
+    → 在线规程结构化提炼 / 离线原文要求摘录
+  → manual + workflow
 ```
 
-- 重写失败会退回原问题，不等于检索整体失败。
-- 默认低置信阈值 0.5；重排分不与余弦阈值混用。
-- 重排不可用时警告并退回向量序；不是关键词检索。
-- 空结果、全部/多数查询被拒答、余弦灰区可触发检索审阅。
-- 检索异常被 run 转为 AgentResult.error 和可读 context；补查失败保留第一轮。
-- “不抛异常”的承诺适用于函数处理到的调用异常，不覆盖模块导入阶段错误。
+manual_backend 默认 rag；只有明确 keyword 才使用演示 JSON。检索失败不回退硬编码规程。
+Dense 分数和 rerank_score 分开保存；显式 Sigmoid 修复新版 CrossEncoder 返回 raw logit 的兼容性。
+重排分不用于余弦拒答阈值。现有拒答规则在“每个查询最高余弦”层面判断，保留的其他片段可低于阈值。
+没有 BM25；HYBRID/BM25 仅是兼容枚举，不代表此链路使用了这些算法。
 
-`AgentResult` 包含 query、rewrite、retrieval、review、retrieval_rounds、context、error、elapsed_ms。
-`documents` 是 retrieval.documents 的便利属性；degraded 表示重写降级，不覆盖全部降级场景。
-`MultiRetrievalResult` 保存 queries、documents、reports、refused_queries、hit_by、reranked、
-rerank_reports、elapsed_ms。每条 Document 使用 page_content 和 metadata 保存正文与出处。
-常见 metadata 包括 source、doc_id、chunk_id、section_path、page/sheet 等 locator，
-以及 retrieval_score、retrieval_rank、可选 rerank_score。不能假设每个格式都有页码。
+## 依赖、模型与语料
 
-## 3. 本机验证到的阻塞
+本机使用 BAAI/bge-small-zh-v1.5 作为 embedding，
+cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 作为重排模型。
+[重排模型来源与使用方式](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1)。
+均可通过 .env 替换为组员交付的本地目录；改变 embedding 后应使用独立索引或重建对应集合。
+模型缓存位于现有 .venv/cache/huggingface，Chroma 沿用组员目录；全部是本地计算。
 
-| 检查 | 当前结果 |
+依赖已补入 pyproject.toml / requirements.txt / uv.lock。
+PDF/Excel 是额外格式依赖，可选 documents extra；本次只验证自制 Markdown 语料。
+
+```powershell
+.venv/Scripts/python.exe -m scripts.build_knowledge_base --source data/manuals/demo_rag_manual.md
+.venv/Scripts/python.exe scripts/run_demo.py --rag --output docs/rag_local_report.md
+.venv/Scripts/python.exe scripts/run_demo.py --online --rag --output docs/rag_diagnosis_report.md
+```
+
+建库默认增量 upsert，不清空已有集合；本次一份自制手册形成 4 个片段。
+此资料已随源码提供，明确不是正式厂家手册。生产语料和模型质量仍需领域人员验收。
+
+## State 映射与降级
+
+| 输入 | 公共 State |
 |---|---|
-| 从项目根 import src.sub_agents.manual_agent.manual_agent | ModuleNotFoundError: manual_llm |
-| 原因 | 包内仍使用 from manual_llm / retriever / knowledge_base 等顶层导入，按脚本目录运行与按项目包导入的语义不同 |
-| langchain_chroma | 当前解释器未安装 |
-| langchain_huggingface / sentence_transformers / torch | 当前解释器可发现；不代表模型已下载或可以推理 |
-| EMBEDDING_MODEL_DIR / RERANKER_MODEL_DIR | 未配置 |
-| manual_agent/chroma_db | 不存在 |
-| pypdf / openpyxl | 当前解释器未发现；PDF/Excel 的 loader 依赖仍需逐格式核验 |
-| DeepSeek | 时序描述在线调用已成功；没有据此验证 RAG 的重写/审阅调用 |
+| Document.page_content | quote（最多1200字符） |
+| doc_id / chunk_id / section_path / source / page/sheet | 真实身份、section、locator；缺身份报错，不伪造页码 |
+| retrieval_score / rerank_score | score（余弦）、rerank_score（Sigmoid）；channel=DENSE |
+| rewrite / refused_queries / retrieval_rounds / reranked / review | 子问题、拒答、轮次、重排、审阅、degraded |
+| 检索异常 / 没有相关片段 | FAILED / NO_HIT，保存 error |
+| 生成结果 | mechanism、requirements、actions；引用必须对应召回片段 |
+| 提炼异常 | 保留召回证据，generation_status=FAILED，动作留空，workflow 标记降级 |
 
-requirements.txt 主要覆盖数据/视觉链，没有完整声明组员 RAG 的额外依赖。
-配置 DeepSeek 密钥只解决语言模型凭据，不会生成 embedding 模型、重排模型或已入库的手册。
+offline 显式设置 use_rewrite=False/use_review=False，仍调用组员的 retrieve_multi 和重排。
+只把含操作语义的完整原句转为 requirements，不生成新的维修动作；门禁仍可给出规则保护动作。
+online 调 DeepSeek 完成查询重写、按需审阅和机理/规程/动作提炼。
 
-## 4. 接入主图前需明确的映射
+## 已完成的验证
 
-当前 `manual_node`：manual_uri 非空调用关键词检索；否则走硬编码规程。
-从未调用组员的 run。要接入，需要决定以下契约，不应只替换一行函数调用：
+- 项目包路径导入成功，真实建库成功。
+- 本地主图真实召回和重排成功，证据身份、定位、两类分数已进入报告。
+- 接口测试覆盖无命中、检索失败、虚构引用、提炼失败、离线不调用语言模型及 Sigmoid 分数约定。
+- 受控在线全主图测试通过：真实图/CSV/State，模型和检索服务使用可控结果验证连接。
+- 官方接口恢复后，无图和附热像图的全在线主图均真实验收成功；报告见 docs/rag_diagnosis_report.md 和 docs/rag_multimodal_report.md。
 
-| RAG 返回 | ManualState / 下游需求 | 待完成适配 |
-|---|---|---|
-| Document.page_content | evidences[].quote | 限定摘录长度并保留真实原文 |
-| doc_id / chunk_id / section_path / locator | ManualEvidence 的身份和定位 | 统一不同格式 locator；缺页码不能伪造来源 |
-| retrieval_score / rerank_score | score / channel | channel 使用真实 Dense 来源；明确 score 的量纲，必要时扩展字段 |
-| error / refused_queries / 空 documents | FAILED / NO_HIT 与原因 | 当前 ManualState 缺错误原因及拒答字段；需要显式设计 |
-| rewrite.degraded / reranked / review / retrieval_rounds | workflow 和报告 | 当前 State 没有这些专用字段或更新权限 |
-| 检索片段 | mechanism / requirements / actions | 组员 Agent 不生成这些内容，需新增有出处约束的生成/提炼步骤 |
+下一步可换入组员正式语料/模型，评估检索覆盖、故障识别和拒答质量；自制演示不代替领域质量验收。
 
-reasoner 和 safety_guard 也需读取适配后的充分性、失败和降级信息。
-没有命中或检索失败时，不能自动转回硬编码规程并标记“RAG 成功”。
-当前 reporter 构造页码文字和有限证据类别，正式接入时也需支持真实 locator。
+## 子图恢复与归档
 
-## 5. 建议讨论的实施顺序
-
-1. 修正包导入，补齐 RAG 依赖声明和配置说明，用小型正式/演示资料独立建库并验证召回。
-2. 与组员确认 embedding、reranker、手册和测试资源的交付方式，复用已有模型和索引。
-3. 确定上述 State 映射、失败/拒答语义和生成步骤，再接入 manual_node。
-4. 验收真实语义召回、来源、重排/审阅状态，以及空库、无命中、故障三条错误路径。
-5. 在 SQLite + DeepSeek 主流程重跑同一案例，报告明确记录使用向量 RAG 还是演示通道。
-
-本次仅完成核实和文档，没有下载模型、重建知识库或改动组员算法，也没有宣称 RAG 已在线验收。
+执行被拆为 rewrite → retrieve → review → supplement → finalize → synthesize，所有阶段均有 checkpoint 边界。
+内部只保存请求、重写/审阅结果和检索 artifact 引用；完整片段在 diagnosis_artifacts 中。
+生成回调通过 Runtime context 传递，不写入 checkpoint。恢复时已完成的重写、检索和补查不重复执行，
+仅未完成阶段重入；相关测试与操作见 [State 流转约定](state_flow.md)。

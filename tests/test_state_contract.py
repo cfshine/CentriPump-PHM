@@ -34,7 +34,7 @@ from src.schemas.state import (
 
 
 def _rich_state():
-    return create_initial_state(
+    return _offline_state(
         trace_id="trace-contract",
         device_id="PUMP-IS100-80-160-01",
         user_query="轴承温度持续升高",
@@ -108,9 +108,9 @@ def _rich_state():
 
 def test_identity_fields_are_required_and_non_empty():
     with pytest.raises(ValidationError):
-        create_initial_state(trace_id="", device_id="PUMP-01")
+        _offline_state(trace_id="", device_id="PUMP-01")
     with pytest.raises(ValidationError):
-        create_initial_state(trace_id="trace-1", device_id="")
+        _offline_state(trace_id="trace-1", device_id="")
 
 
 def test_missing_alarm_codes_are_empty_lists_not_sentinels():
@@ -166,7 +166,7 @@ def test_main_graph_nodes_are_all_registered():
 def test_nodes_only_return_owned_keys_at_runtime():
     from src.orchestrator.nodes import engineer_text_node, start_node
 
-    state = create_initial_state(
+    state = _offline_state(
         trace_id="trace-runtime",
         device_id="PUMP-01",
         user_query="现场有异响",
@@ -186,3 +186,7 @@ def test_measurement_requires_unit_and_times_are_optional():
         Measurement(name="rms", value=12.3, unit="")
     measurement = Measurement(name="rms", value=12.3, unit="mm/s")
     assert measurement.segment == "overall"
+
+
+def _offline_state(**kwargs):
+    return create_initial_state(**kwargs, analysis_mode="offline", manual_backend="keyword")

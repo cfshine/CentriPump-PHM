@@ -26,7 +26,7 @@
 
 用法：
 
-    from manual_review import assess_retrieval, review_retrieval
+    from .manual_review import assess_retrieval, review_retrieval
 
     hits = assess_retrieval(result)          # 0 次 LLM 调用，返回命中的规则名
     if hits:
@@ -46,9 +46,9 @@ from pydantic import BaseModel, Field
 
 from langchain_core.runnables import Runnable
 
-from knowledge_base import RETRIEVAL_LOW_CONFIDENCE
-from manual_llm import ReviewOutput, get_reviewer
-from retriever import MultiRetrievalResult, format_multi_result
+from .knowledge_base import RETRIEVAL_LOW_CONFIDENCE
+from .manual_llm import ReviewOutput, get_reviewer
+from .retriever import MultiRetrievalResult, format_multi_result
 
 
 # =====================================================================

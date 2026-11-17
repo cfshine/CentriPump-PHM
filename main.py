@@ -1,4 +1,4 @@
-"""导出当前 LangGraph 流程图。"""
+"""诊断 CLI；也支持导出当前流程图。"""
 
 from pathlib import Path
 from src.orchestrator.graph import build_diagnosis_graph
@@ -15,5 +15,48 @@ def export_graph_png(output_path: Path = DIAGNOSIS_GRAPH_PATH) -> Path:
     return output_path
 
 
+def main():
+    import argparse
+    from src.schemas.state import DiagnosisState
+    from src.orchestrator.runner import run_diagnosis
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--state", type=Path, help="包含 DiagnosisState 的输入 JSON")
+    parser.add_argument("--report", default="docs/diagnosis_report.md")
+    parser.add_argument("--export-graph", action="store_true")
+    parser.add_argument("--resume", help="恢复未完成任务的 trace_id")
+    parser.add_argument("--approval", help="interrupt 恢复值，以 JSON 表示，例如 true")
+    parser.add_argument("--inspect", help="查看任务执行记录和证据目录")
+    args = parser.parse_args()
+    if sum(bool(value) for value in (args.export_graph, args.state, args.resume, args.inspect)) != 1:
+        parser.error("--state、--resume、--inspect、--export-graph 必须选择且只能选择一项")
+    if args.approval is not None and not args.resume:
+        parser.error("--approval 只能与 --resume 配合使用")
+    if args.export_graph:
+        print(export_graph_png())
+    elif args.inspect:
+        import json
+        from src.utils.execution_store import execution_history, artifact_index
+        print(json.dumps({"executions": execution_history(args.inspect),
+                          "artifacts": artifact_index(args.inspect)}, ensure_ascii=False, indent=2))
+    elif args.resume:
+        import json
+        from src.orchestrator.runner import resume_diagnosis
+        if args.approval is None:
+            resume_diagnosis(args.resume, report_path=args.report)
+        else:
+            try:
+                approval = json.loads(args.approval)
+            except json.JSONDecodeError:
+                parser.error("--approval 需要合法 JSON")
+            resume_diagnosis(args.resume, resume_value=approval, report_path=args.report)
+    elif args.state:
+        state = DiagnosisState.model_validate_json(args.state.read_text(encoding="utf-8"))
+        run_diagnosis(state, report_path=args.report)
+        print(Path(args.report).resolve())
+    else:
+        parser.error("请指定 --state 输入文件，或使用 --export-graph")
+
+
 if __name__ == "__main__":
-    print(export_graph_png())
+    main()

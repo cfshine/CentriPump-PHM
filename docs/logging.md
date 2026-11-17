@@ -25,8 +25,10 @@ logs/app.log 文件输出。文件以 10 MiB 轮转、保留 5 份备份，退�
 - 框架 namespace 用于辅助展示，当前 data 子图采用函数内 invoke；不能保证所有内部层级
   都显示为完整的 diagnosis/data/analyze 路径。
 - Data、Vision 和独立 RAG 仍有 print 输出，不自动带上述上下文。
-- 没有通用 Span 生命周期统计，也没有集中 token/成本或每次模型请求审计存储。
+- 阶段和模型调用指标另存业务 SQLite 的 diagnosis_executions：含耗时、模型标识、Prompt 哈希和 Token 用量；不等于完整 Span 系统或费用结算。
 - trace_id 由调用方提供，runner 不创建新的任务 ID，只检查一致性。
 
 本次演示运行输出还可查看 logs/sqlite_deepseek_run.log（本地忽略文件）。
 测试为 tests/test_logging_context.py；它验证框架节点上下文读取，不代表所有模型调用都已被观测。
+
+主图同步保存 checkpoint；日志上下文、阶段审计和模型调用记录关联同一 trace_id。详见 [State 流转约定](state_flow.md)。

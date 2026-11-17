@@ -11,7 +11,10 @@ CentriPump-PHM 的 LangGraph 节点。
         现在仅仅作为启动项, 比如日志的开始
 """
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+from langgraph.errors import GraphBubbleUp
+import json
+from pydantic import BaseModel, ConfigDict, Field
 
 from src.schemas.state import (
     Confidence,
@@ -28,6 +31,7 @@ from src.schemas.state import (
     Hypothesis,
     ManualEvidence,
     ManualState,
+    ManualSynthesis,
     ProcedureRequirement,
     ReasoningState,
     RecommendedAction,
@@ -48,24 +52,55 @@ logger = get_logger(__name__)
 
 @node_output("start_node")
 def start_node(state: DiagnosisState) -> dict:
-    """Step 1：流程启动节点。"""
-    logger.info("诊断流程开始")
+    """校验任务身份，将时间统一为 UTC naive，补齐缺失的一端。"""
     ctx = state.context
+    if not ctx.trace_id.strip() or not ctx.device_id.strip():
+        raise ValueError("trace_id 和 device_id 不能为空白")
+    def parse(value):
+        result = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return result.astimezone(timezone.utc).replace(tzinfo=None) if result.tzinfo else result
+    start = parse(ctx.start_time) if ctx.start_time.strip() else None
+    end = parse(ctx.end_time) if ctx.end_time.strip() else None
+    if start is None and end is None:
+        end = datetime.now(timezone.utc).replace(tzinfo=None, microsecond=0)
+    start = start or end - timedelta(minutes=30)
+    end = end or start + timedelta(minutes=30)
+    if start >= end:
+        raise ValueError("诊断时间窗口起点必须早于终点")
+    return {"context": ctx.model_copy(update={"start_time": start.isoformat(), "end_time": end.isoformat()})}
+
+
+class TextExtraction(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    summary: str
+    observations: list[str] = Field(default_factory=list, description="原文中可逐字找到的现象摘录")
+    requests: list[str] = Field(default_factory=list)
+
+
+class ReasoningDraft(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    proposal: FailureModeProposal
+    hypotheses: list[Hypothesis] = Field(default_factory=list)
+    conflicts: list[str] = Field(default_factory=list)
+    limitations: list[str] = Field(default_factory=list)
+    insufficient_evidence: bool
+
+
+def _structured(schema, prompt_name: str, payload: dict):
+    from src.utils.llm_client import invoke_structured
+    return invoke_structured(schema, prompt_name, payload)
+
+
+def _workflow(state, step: str, issue: str = "", refs=None):
     updates = {}
-
-    # 检测时间窗口：如果不存在，默认从当前时间往前半个小时
-    start_time = (ctx.start_time or "").strip()
-    end_time = (ctx.end_time or "").strip()
-    if not (start_time and end_time):
-        now = datetime.now().replace(microsecond=0)
-        default_start = (now - timedelta(minutes=30)).isoformat()
-        default_end = now.isoformat()
-        logger.info("检测到时间窗口不存在，设置默认时间窗口: %s ~ %s", default_start, default_end)
-        updates["context"] = ctx.model_copy(
-            update={"start_time": default_start, "end_time": default_end}
-        )
-
-    return updates
+    if issue:
+        updates["degraded_steps"] = sorted(set(state.workflow.degraded_steps + [step]))
+        updates["issues"] = list(dict.fromkeys(state.workflow.issues + [f"{step}: {issue}"]))
+    if refs:
+        existing = {(ref.kind, ref.id): ref for ref in state.workflow.evidence_refs}
+        existing.update({(ref.kind, ref.id): ref for ref in refs})
+        updates["evidence_refs"] = list(existing.values())
+    return state.workflow.model_copy(update=updates)
 
 
 # =============================================================================
@@ -75,44 +110,24 @@ def start_node(state: DiagnosisState) -> dict:
 
 @node_output("engineer_text")
 def engineer_text_node(state: DiagnosisState) -> dict:
-    """
-    Step 2：工程师文本处理。
-
-    检测是否存在工程师描述：
-    - 若不存在描述：更新 state 为无描述 (EMPTY)，并决定跳过后续文本分析；
-    - 若存在描述：记录输入内容并更新 state 为 RECORDED。
-    """
-    query = (state.context.user_query or "").strip()
+    query = state.context.user_query.strip()
     if not query:
-        logger.info("未检测到描述，记录为无描述 (EMPTY)，跳过后续文本分析")
-        return {
-            "engineer_text": EngineerTextState(
-                status="EMPTY",
-                text="",
-                summary="无描述：未提供工程师描述文本",
-            )
-        }
-
-    logger.info("检测到工程师描述 (长度: %d 字符)，开始处理", len(query))
+        return {"engineer_text": EngineerTextState(status="EMPTY", summary="未提供现场描述")}
+    if state.context.analysis_mode == "offline":
+        return {"engineer_text": EngineerTextState(status="RECORDED", text=query, summary=query,
+                                                  observations=[query])}
     try:
-        logger.info("工程师文本记录成功: %s", query[:50] + ("..." if len(query) > 50 else ""))
-        logger.info("工程师文本处理完成")
-        return {
-            "engineer_text": EngineerTextState(
-                status="RECORDED",
-                text=query,
-                summary=query,
-            )
-        }
+        result = _structured(TextExtraction, "router", {"text": query})
+        if not result.summary.strip() or any(item not in query for item in result.observations):
+            raise ValueError("文本提炼包含无法在原文定位的现象")
+        return {"engineer_text": EngineerTextState(status="RECORDED", text=query,
+            summary=result.summary, observations=result.observations, requests=result.requests)}
+    except GraphBubbleUp:
+        raise
     except Exception as exc:
-        logger.exception("工程师文本处理异常: %s", exc)
-        return {
-            "engineer_text": EngineerTextState(
-                status="EMPTY",
-                text="",
-                summary=f"工程师文本处理异常: {type(exc).__name__}",
-            )
-        }
+        logger.exception("工程师文本提炼失败")
+        return {"engineer_text": EngineerTextState(status="FAILED", text=query, summary=query,
+                                                   error=type(exc).__name__)}
 
 
 # =============================================================================
@@ -187,6 +202,8 @@ def data_node(state: DiagnosisState) -> dict:
         from src.sub_agents.data_agent.data_graph import run_data_agent
 
         result = run_data_agent(state_to_run)
+    except GraphBubbleUp:
+        raise
     except Exception as exc:
         logger.exception("时序数据分析失败: %s", exc)
         telemetry_ref = TelemetryRef(
@@ -205,6 +222,7 @@ def data_node(state: DiagnosisState) -> dict:
             "data": DataState(
                 telemetry_ref=telemetry_ref,
                 quality=quality,
+                semantic_status="SKIPPED",
             )
         }
 
@@ -255,11 +273,21 @@ def vision_node(state: DiagnosisState) -> dict:
         }
 
     logger.info("检测到 %d 张图片，开始视觉分析", len(image_refs))
+    if state.context.analysis_mode == "offline":
+        return {"vision": VisionState(status="FAILED", summary="离线模式未执行视觉模型",
+                                      failed_images=[r.image_id for r in image_refs])}
     try:
         # 延迟导入：避免主图 import 本模块时连带初始化大模型客户端
         from src.sub_agents.vision_agent.vision_nodes import vision_node as run_vision_agent
-
-        result = run_vision_agent(state)
+        from src.schemas.state import VisionRequest, VisionAgentState
+        from src.utils.execution_store import invocation_id
+        request = VisionRequest(trace_id=state.context.trace_id,
+            invocation_id=invocation_id(state.context.trace_id, "vision"),
+            device_id=state.context.device_id, alarm_code=state.context.alarm_code,
+            image_refs=[ref.model_copy(deep=True) for ref in state.context.image_refs])
+        result = run_vision_agent(VisionAgentState(request=request))
+    except GraphBubbleUp:
+        raise
     except Exception as exc:
         logger.exception("视觉分析失败: %s", exc)
         return {
@@ -267,6 +295,7 @@ def vision_node(state: DiagnosisState) -> dict:
                 status="FAILED",
                 findings=[],
                 summary=f"视觉分析异常降级: {type(exc).__name__}",
+                failed_images=[ref.image_id for ref in image_refs],
             )
         }
 
@@ -284,224 +313,65 @@ def vision_node(state: DiagnosisState) -> dict:
     return result
 
 
+def _collect_evidence(state: DiagnosisState):
+    refs, sources = [], []
+    if state.engineer_text.status == "RECORDED":
+        sources.append(EvidenceSource.ENGINEER_TEXT)
+        refs.append(EvidenceRef(kind=EvidenceKind.ENGINEER_TEXT, id="engineer_text", locator="context.user_query"))
+    if state.data.quality.status in ("OK", "PARTIAL"):
+        sources.append(EvidenceSource.DATA)
+        refs.extend(EvidenceRef(kind=EvidenceKind.THRESHOLD, id=code, locator="data.threshold_flags")
+                    for code in state.data.threshold_flags)
+        refs.extend(EvidenceRef(kind=EvidenceKind.MEASUREMENT, id=m.name, locator=f"data.measurements/{m.segment}")
+                    for m in state.data.measurements if m.segment == "overall")
+    if state.vision.status in ("DEFECT_FOUND", "NO_DEFECT"):
+        sources.append(EvidenceSource.VISION)
+        refs.extend(EvidenceRef(kind=EvidenceKind.VISION, id=ref.image_id, locator=ref.uri)
+                    for ref in state.context.image_refs if ref.image_id not in state.vision.failed_images)
+    return refs, sources
+
+
 @node_output("evidence_merge")
 def evidence_merge_node(state: DiagnosisState) -> dict:
-    """
-    证据汇聚节点。
-    确认各前置证据源（工程师文本、SCADA时序数据、现场视觉分析）的产出情况，
-    汇总证据状态并为后续手册检索与推理提供统一上下文。
-    """
-    sources_summary = []
-    if getattr(state.engineer_text, "status", None) == "RECORDED":
-        sources_summary.append("工程师现场描述")
-    if getattr(state.data.quality, "status", None) in ("OK", "PARTIAL"):
-        sources_summary.append(f"时序数据({state.data.quality.status}, {state.data.quality.total_points}点)")
-    if getattr(state.vision, "status", None) in ("DEFECT_FOUND", "NO_DEFECT"):
-        sources_summary.append(f"视觉分析({state.vision.status}, {len(state.vision.findings)}项发现)")
-
-    logger.info("多源证据汇聚完成，有效证据源: %s", ", ".join(sources_summary) if sources_summary else "无")
-    return {}
-
-
-# =============================================================================
-# Manual
-# =============================================================================
-
-
-def _manual_ref(chunk_id: str, page: int, section: str) -> EvidenceRef:
-    """构造手册条款的统一证据引用。"""
-
-    return EvidenceRef(
-        kind=EvidenceKind.MANUAL,
-        id=f"IS100-80-160-IOM#{chunk_id}",
-        locator=f"page {page} · {section}",
-    )
+    refs, sources = _collect_evidence(state)
+    issues = []
+    if state.engineer_text.status == "FAILED":
+        issues.append("engineer_text: " + state.engineer_text.error)
+    if state.data.quality.status in ("FAILED", "PARTIAL"):
+        issues.append("data: " + state.data.quality.reason)
+    if state.data.semantic_status == "FAILED":
+        issues.append("data_summary: " + state.data.semantic_error)
+    if state.vision.status == "FAILED" or state.vision.failed_images:
+        issues.append("vision: " + state.vision.summary)
+    summary = json.dumps({"engineer": state.engineer_text.summary,
+        "data_status": state.data.quality.status, "flags": state.data.threshold_flags,
+        "descriptions": [d.description for d in state.data.descriptions],
+        "vision": state.vision.summary}, ensure_ascii=False)
+    workflow = state.workflow.model_copy(update={
+        "evidence_sources": sources, "evidence_refs": refs, "evidence_summary": summary,
+        "issues": list(dict.fromkeys(state.workflow.issues + issues)),
+        "degraded_steps": sorted(set(state.workflow.degraded_steps + [i.split(":", 1)[0] for i in issues])),
+    })
+    return {"workflow": workflow}
 
 
 @node_output("manual")
 def manual_node(state: DiagnosisState) -> dict:
-    """
-    Step 4：手册 / RAG 知识检索节点（当前阶段由高拟真硬编码规程引擎支撑）。
-    基于设备类型、时序告警码、阈值特征与视觉缺陷，检索对应的《离心泵使用维护说明书》(IOM)及国标条款。
-    """
-
-    if state.context.manual_uri:
-        from src.sub_agents.manual_agent import retrieve_local_manual
-        return {"manual": retrieve_local_manual(state)}
-
-    logger.info("开始检索维修手册与工程规程 (硬编码RAG模块)")
-    flags = set(state.data.threshold_flags or [])
-    alarm = (state.context.alarm_code or "").upper()
-    user_query = (state.context.user_query or "").lower()
-    vision_defect_types = {f.defect_type.upper() for f in (state.vision.findings or [])}
-
-    evidences: list[ManualEvidence] = []
-    requirements: list[ProcedureRequirement] = []
-    actions: list[RecommendedAction] = []
-    mechanisms: list[str] = []
-
-    # 1. 轴承温升 / 异常振动相关知识
-    bearing_flags = {
-        "BEARING_TEMP_DE_TRIP",
-        "BEARING_TEMP_DE_WARN",
-        "BEARING_TEMP_DE_RAMP_SHARP",
-        "BEARING_TEMP_DE_RAMP_SLOW",
-        "VIB_DE_TRIP",
-        "VIB_DE_WARN",
-        "VIB_NDE_TRIP",
-        "VIB_NDE_WARN",
-        "VIB_BOTH_HIGH",
-    }
-    if (
-        flags.intersection(bearing_flags)
-        or "BEARING" in alarm
-        or "轴承" in user_query
-        or "振动" in user_query
-        or "温度" in user_query
-    ):
-        evidences.append(
-            ManualEvidence(
-                doc_id="IS100-80-160-IOM",
-                chunk_id="chunk_sec4_bearing",
-                section="4.2 轴承润滑与温升规范",
-                page=28,
-                quote="离心泵滚动轴承正常运行温度不得超过65℃，报警温度70℃，跳闸停机极限80℃。温升过快(≥0.8℃/min)通常指示润滑脂干枯、过度充填或滚道严重剥落卡滞。",
-                score=0.92,
-                channel="HYBRID",
-            )
-        )
-        requirements.append(
-            ProcedureRequirement(
-                requirement="轴承箱润滑油脂应每运行2000小时补充或更换一次，严禁不同牌号锂基脂混用；每次补充量以充满轴承室1/3~1/2为宜。",
-                source_ref=_manual_ref("chunk_sec4_bearing", 28, "4.2 轴承润滑与温升规范"),
-            )
-        )
-        actions.append(
-            RecommendedAction(
-                action="停机冷却后拆检驱动端轴承压盖，检查润滑脂成色（有无炭化、铁屑粉末），测量轴承径向及轴向游隙。",
-                priority="HIGH",
-                source_ref=_manual_ref("chunk_sec4_bearing", 28, "4.2 轴承润滑与温升规范"),
-            )
-        )
-        mechanisms.append("轴承润滑膜破裂导致金属干磨擦，引起瞬态快速温升与高频冲击振动加剧。")
-
-    # 2. 气蚀脱流 / 入口水力失衡相关知识
-    cavitation_flags = {"PRESS_IN_TRIP", "PRESS_IN_LOW", "CV_UNSTABLE", "FLOW_DEV"}
-    if flags.intersection(cavitation_flags) or "CAVITATION" in alarm or "气蚀" in user_query or "压力" in user_query:
-        evidences.append(
-            ManualEvidence(
-                doc_id="IS100-80-160-IOM",
-                chunk_id="chunk_sec3_cavitation",
-                section="3.5 泵吸入工况与防气蚀规程",
-                page=19,
-                quote="装置有效汽蚀余量NPSHa必须大于泵必需汽蚀余量NPSHr+0.5m。入口压力低于-0.04MPa发出预警，低于-0.055MPa将导致流态崩溃发生严重气蚀水击。",
-                score=0.88,
-                channel="HYBRID",
-            )
-        )
-        requirements.append(
-            ProcedureRequirement(
-                requirement="定期清洗入口过滤网，严禁通过关小入口管路阀门来调节泵输送流量。",
-                source_ref=_manual_ref("chunk_sec3_cavitation", 19, "3.5 泵吸入工况与防气蚀规程"),
-            )
-        )
-        actions.append(
-            RecommendedAction(
-                action="排查入口前置过滤器压差，疏通吸入管道堵塞，检查吸入储罐液位以恢复吸入正压。",
-                priority="HIGH",
-                source_ref=_manual_ref("chunk_sec3_cavitation", 19, "3.5 泵吸入工况与防气蚀规程"),
-            )
-        )
-        mechanisms.append("入口吸入阻力过大导致介质局部气化，微小气泡进入高压区溃灭产生微射流剥蚀叶轮并伴生剧烈流体脉动。")
-
-    # 3. 密封泄漏相关知识
-    if "LEAK" in vision_defect_types or "漏" in user_query:
-        evidences.append(
-            ManualEvidence(
-                doc_id="IS100-80-160-IOM",
-                chunk_id="chunk_sec5_seal",
-                section="5.1 机械密封检修与泄漏判据",
-                page=35,
-                quote="机械密封允许微量润滑液外渗（<5滴/min）。若出现连续成线淌漏或喷雾，表明动静环石墨摩擦副碎裂或辅助氟橡胶O形圈高温老化失效。",
-                score=0.91,
-                channel="HYBRID",
-            )
-        )
-        requirements.append(
-            ProcedureRequirement(
-                requirement="机械密封安装弹簧压缩量必须精准控制在设计基准±0.5mm，严禁敲击碳化硅/石墨摩擦端面。",
-                source_ref=_manual_ref("chunk_sec5_seal", 35, "5.1 机械密封检修与泄漏判据"),
-            )
-        )
-        actions.append(
-            RecommendedAction(
-                action="切断物料进出口隔离阀，冲洗排放泵腔介质，更换集装式机械密封总成与密封垫片。",
-                priority="HIGH",
-                source_ref=_manual_ref("chunk_sec5_seal", 35, "5.1 机械密封检修与泄漏判据"),
-            )
-        )
-        mechanisms.append("机械密封动静环干磨擦拉伤或冲洗液中断，导致密封面贴合失效造成介质外泄。")
-
-    # 4. 电机过载 / 欠载
-    if flags.intersection({"CURRENT_HIGH", "CURRENT_LOW"}):
-        evidences.append(
-            ManualEvidence(
-                doc_id="IS100-80-160-IOM",
-                chunk_id="chunk_sec6_motor",
-                section="6.3 电气驱动与负载校核",
-                page=42,
-                quote="Y160M2-2电机额定电流为22.5A，持续超过29A将导致热继电器保护动作或绝缘烧毁；电流显著偏低通常指示断轴或吸空干转。",
-                score=0.86,
-                channel="BM25",
-            )
-        )
-        actions.append(
-            RecommendedAction(
-                action="使用钳形电流表校验三相运行平衡度，核对泵腔内是否存在异物缠绕或机械摩擦阻力过大。",
-                priority="MEDIUM",
-                source_ref=_manual_ref("chunk_sec6_motor", 42, "6.3 电气驱动与负载校核"),
-            )
-        )
-        mechanisms.append("泵内机械摩擦过载或介质粘度超标造成电机过负荷电流越界。")
-
-    # 兜底常规知识
-    if not evidences:
-        evidences.append(
-            ManualEvidence(
-                doc_id="IS100-80-160-IOM",
-                chunk_id="chunk_sec2_general",
-                section="2.1 离心泵日常点检与巡检基准",
-                page=12,
-                quote="IS100-80-160离心泵运行期间应按班次巡检听诊轴承运转声响、监测机身振动及轴承温升，记录进出口压力表读数。",
-                score=0.75,
-                channel="HYBRID",
-            )
-        )
-        actions.append(
-            RecommendedAction(
-                action="按规定频次落实就地巡检，复测三向振动与轴承表面温度，核实流量计读数。",
-                priority="LOW",
-                source_ref=_manual_ref("chunk_sec2_general", 12, "2.1 离心泵日常点检与巡检基准"),
-            )
-        )
-        mechanisms.append("机泵处于标准运行工况范围，维持计划性预防点检。")
-
-    mechanism_text = "；".join(mechanisms) if mechanisms else "符合常规运行维护规范。"
-
-    manual_state = ManualState(
-        status="HIT",
-        evidences=evidences,
-        mechanism=mechanism_text,
-        requirements=requirements,
-        actions=actions,
-    )
-    logger.info("手册知识检索完成: 命中证据=%d, 规程要求=%d, 处置动作=%d", len(evidences), len(requirements), len(actions))
-    return {"manual": manual_state}
-
-
-# =============================================================================
-# Reasoner
-# =============================================================================
+    if state.manual.status != "PENDING":
+        manual = state.manual
+    else:
+        from src.sub_agents.manual_agent import run_manual_pipeline
+        manual = run_manual_pipeline(state, synthesize=lambda payload: _structured(ManualSynthesis, "manual", payload))
+    refs = [EvidenceRef(kind=EvidenceKind.MANUAL, id=f"{e.doc_id}#{e.chunk_id}",
+                        locator=e.locator or e.section) for e in manual.evidences]
+    issue = manual.error if manual.status in ("FAILED", "NO_HIT") else ""
+    if manual.degraded:
+        issue = issue or "检索或规程提炼存在降级"
+    workflow = _workflow(state, "manual", issue, refs)
+    if manual.status == "HIT" and refs:
+        workflow = workflow.model_copy(update={"evidence_sources": list(dict.fromkeys(
+            workflow.evidence_sources + [EvidenceSource.MANUAL]))})
+    return {"manual": manual, "workflow": workflow}
 
 
 FAILURE_MODE_LABELS: dict[FailureMode, str] = {
@@ -536,8 +406,7 @@ def _vision_ref(finding, fallback_index: int = 0) -> EvidenceRef:
     )
 
 
-@node_output("reasoner")
-def reasoner_node(state: DiagnosisState) -> dict:
+def _rule_reasoner_node(state: DiagnosisState) -> dict:
     """Step 5：综合多源证据，产出受控词表内的故障模式提议。"""
 
     logger.info("开始综合证据并推理归因")
@@ -673,6 +542,62 @@ def reasoner_node(state: DiagnosisState) -> dict:
     return {"reasoning": reasoning_state}
 
 
+@node_output("reasoner")
+def reasoner_node(state: DiagnosisState) -> dict:
+    if state.reasoning.proposal is not None:
+        return {"reasoning": state.reasoning}
+    if state.context.analysis_mode == "offline":
+        result = _rule_reasoner_node(state)
+        reasoning = result["reasoning"]
+        if not any(source in state.workflow.evidence_sources for source in (EvidenceSource.DATA, EvidenceSource.VISION)):
+            reasoning = reasoning.model_copy(update={"insufficient_evidence": True,
+                "proposal": FailureModeProposal(failure_mode=FailureMode.INSUFFICIENT_EVIDENCE,
+                    explanation="缺少可核验测量或视觉证据", confidence=Confidence.UNKNOWN)})
+        return {"reasoning": reasoning}
+    try:
+        from rules import thresholds
+        result = _structured(ReasoningDraft, "reasoner", {
+            "evidence": state.workflow.evidence_summary,
+            "measurements": [m.model_dump() for m in state.data.measurements if m.segment == "overall"],
+            "vision": state.vision.model_dump(), "manual": state.manual.model_dump(),
+            "allowed_refs": [ref.model_dump() for ref in state.workflow.evidence_refs],
+            "issues": state.workflow.issues,
+            "project_thresholds": {name: value for name, value in vars(thresholds).items()
+                if name.isupper() and isinstance(value, (float, int))},
+            "rule_catalog": thresholds.RULE_CATALOG,
+        })
+        allowed = {(r.kind, r.id) for r in state.workflow.evidence_refs}
+        refs = result.proposal.support_refs + [r for h in result.hypotheses for r in h.support_refs + h.contradicting_refs]
+        if any((r.kind, r.id) not in allowed for r in refs):
+            raise ValueError("归因引用了不存在的证据")
+        canonical = {(r.kind, r.id): r for r in state.workflow.evidence_refs}
+        result.proposal.support_refs = [canonical[(r.kind, r.id)] for r in result.proposal.support_refs]
+        for hypothesis in result.hypotheses:
+            hypothesis.support_refs = [canonical[(r.kind, r.id)] for r in hypothesis.support_refs]
+            hypothesis.contradicting_refs = [canonical[(r.kind, r.id)] for r in hypothesis.contradicting_refs]
+        if not result.proposal.support_refs and result.proposal.failure_mode != FailureMode.INSUFFICIENT_EVIDENCE:
+            raise ValueError("故障提议缺少证据引用")
+        kinds = {r.kind for r in refs}
+        source_by_kind = {EvidenceKind.THRESHOLD: EvidenceSource.DATA, EvidenceKind.MEASUREMENT: EvidenceSource.DATA,
+                          EvidenceKind.MANUAL: EvidenceSource.MANUAL, EvidenceKind.VISION: EvidenceSource.VISION,
+                          EvidenceKind.ENGINEER_TEXT: EvidenceSource.ENGINEER_TEXT}
+        sources = list(dict.fromkeys(source_by_kind[k] for k in source_by_kind if k in kinds))
+        reasoning = ReasoningState(proposal=result.proposal, hypotheses=result.hypotheses,
+            evidence_sources=sources, summary=result.proposal.explanation,
+            insufficient_evidence=result.insufficient_evidence, conflicts=result.conflicts, method="llm")
+        reasoning = reasoning.model_copy(update={"limitations": result.limitations})
+        return {"reasoning": reasoning}
+    except GraphBubbleUp:
+        raise
+    except Exception as exc:
+        logger.exception("综合归因失败")
+        return {"reasoning": ReasoningState(
+            proposal=FailureModeProposal(failure_mode=FailureMode.INSUFFICIENT_EVIDENCE,
+                explanation="综合归因失败，须复核证据", confidence=Confidence.UNKNOWN),
+            insufficient_evidence=True, method="llm", error=type(exc).__name__),
+            "workflow": _workflow(state, "reasoner", type(exc).__name__)}
+
+
 # =============================================================================
 # Safety Guard
 # =============================================================================
@@ -728,6 +653,8 @@ def reporter_node(state: DiagnosisState) -> dict:
     import hashlib
     import json
 
+    if state.safety.verdict is None:
+        raise ValueError("缺少安全裁决，拒绝交付")
     decision = state.safety.decision
     logger.info("开始生成诊断报告，当前安全决策分流=%s", decision.value)
 
@@ -736,7 +663,10 @@ def reporter_node(state: DiagnosisState) -> dict:
     device_id = state.context.device_id
 
     # 构建统一证据链
-    traceability: list[EvidenceRef] = []
+    traceability: list[EvidenceRef] = list(state.workflow.evidence_refs)
+    artifact_ids = [state.data.telemetry_ref.artifact_id, state.manual.retrieval_artifact_id] + state.vision.artifact_ids
+    traceability.extend(EvidenceRef(kind=EvidenceKind.OTHER, id=ref, locator="SQLite diagnosis_artifacts")
+                        for ref in artifact_ids if ref)
 
     for flag in state.data.threshold_flags or []:
         traceability.append(
@@ -761,7 +691,7 @@ def reporter_node(state: DiagnosisState) -> dict:
             EvidenceRef(
                 kind=EvidenceKind.MANUAL,
                 id=f"{ev.doc_id}#{ev.chunk_id}",
-                locator=f"page {ev.page} · {ev.section}",
+                locator=ev.locator or ev.section,
             )
         )
 
@@ -774,11 +704,13 @@ def reporter_node(state: DiagnosisState) -> dict:
             )
         )
 
-    # 工单内容哈希：覆盖已确认结论与完整证据链
+    traceability = list({(r.kind, r.id): r for r in traceability}.values())
+    # 工单内容哈希：覆盖裁决、受保护动作与证据链
     payload = {
         "trace_id": trace_id,
         "device_id": device_id,
         "verdict": state.safety.verdict.model_dump() if state.safety.verdict else None,
+        "actions": [a.model_dump() for a in state.manual.actions],
         "traceability": [ref.model_dump() for ref in traceability],
     }
     report_sha256 = hashlib.sha256(
@@ -799,6 +731,9 @@ def reporter_node(state: DiagnosisState) -> dict:
         report_sha256=report_sha256,
         report_uri=report_uri,
         traceability=traceability,
+        dispatch_type=dispatch_type,
+        summary=f"{state.safety.failure_mode.value} / {decision.value} / {state.safety.risk_level.value}",
+        action_items=[a.action for a in state.manual.actions],
     )
     logger.info("诊断报告交付完成: URI=%s, 证据链条数=%d", report_uri, len(traceability))
     return {"delivery": delivery_state}
