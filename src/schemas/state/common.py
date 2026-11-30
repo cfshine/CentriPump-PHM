@@ -78,7 +78,7 @@ class FailureMode(str, Enum):
     """受控故障模式词表。
 
     LLM 只能从本词表中选择结论，自由文本解释写入 ``summary`` / ``explanation``。
-    风险矩阵与安全结论也以本词表为键。
+    硬性安全提醒引擎与规则复审可结合本词表及实测物理量给出提醒。
     """
 
     NORMAL = "NORMAL"
@@ -107,7 +107,7 @@ class EvidenceSource(str, Enum):
     """Reasoner 实际使用的输入模态。
 
     替代原先并存的 ``used_inputs``（小写字符串）与 ``support_sources``
-    （大写字符串）：一个字段、一套取值，安全门禁可直接拿它核对真实状态。
+    （大写字符串）：一个字段、一套取值，硬性安全提醒引擎可直接拿它核对真实状态。
     """
 
     DATA = "DATA"
@@ -116,32 +116,12 @@ class EvidenceSource(str, Enum):
     ENGINEER_TEXT = "ENGINEER_TEXT"
 
 
-class RiskLevel(str, Enum):
-    """风险等级。具体映射由 rules/ram_matrix.json 配置。"""
+class AlertSeverity(str, Enum):
+    """硬性安全提醒级别（确定性规则产生，绝不拦截或改写智能助理回复）。"""
 
-    UNKNOWN = "UNKNOWN"
-    LOW = "LOW"
-    MEDIUM = "MEDIUM"
-    HIGH = "HIGH"
-    CRITICAL = "CRITICAL"
-
-
-class SafetyDecision(str, Enum):
-    """安全门禁最终分流决策。只允许由确定性规则代码产生。"""
-
-    PENDING = "PENDING"
-    PASS = "PASS"
-    MANUAL_REVIEW = "MANUAL_REVIEW"
-    BLOCK = "BLOCK"
-    INSUFFICIENT_DATA = "INSUFFICIENT_DATA"
-
-
-class ReviewDecision(str, Enum):
-    """人工审核结论。"""
-
-    APPROVED = "APPROVED"
-    REJECTED = "REJECTED"
-    REWORK = "REWORK"
+    NONE = "NONE"
+    NOTICE = "NOTICE"
+    DANGER = "DANGER"
 
 
 # =============================================================================
@@ -196,6 +176,7 @@ def find_measurement(
 
 
 __all__ = [
+    "AlertSeverity",
     "Confidence",
     "DataStatus",
     "EngineerTextStatus",
@@ -205,9 +186,6 @@ __all__ = [
     "FailureMode",
     "ManualStatus",
     "Measurement",
-    "ReviewDecision",
-    "RiskLevel",
-    "SafetyDecision",
     "StateModel",
     "StepStatus",
     "VisionStatus",

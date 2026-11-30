@@ -160,10 +160,10 @@ def _format_phases_for_llm(phases: list[dict]) -> str:
 
 
 def render_rule_hits(phases: list[dict]) -> str:
-    """把分段上的规则码渲染成大模型可读的中文事实句（**只在提示词里用，不进 state**）。
+    """将分段上的规则码渲染为提示词专用中文事实列表（不写入公共 State）。
 
     参数：
-        phases: 含 ``rule_hits`` 的分段列表（即 ``calculated_metrics["phases"]``）。
+        phases: 含 ``rule_hits`` 字段的分段统计字典列表。
 
     返回：
         每行一条，形如
@@ -189,10 +189,10 @@ def render_rule_hits(phases: list[dict]) -> str:
 
 
 def _format_overall(overall: dict) -> str:
-    """把 overall dict 格式化成 LLM 易读的文本块。
+    """将窗口级统计字典格式化为提示词文本块。
 
     参数：
-        overall: Node ``analyze`` 产出的窗口概要（``calculated_metrics.overall``）。
+        overall: 窗口级统计概要字典。
 
     返回：
         多行文本；``overall`` 为空时返回"（无全局概要）"。

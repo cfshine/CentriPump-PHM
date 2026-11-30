@@ -4,14 +4,14 @@
 「拿到待入库的文档块之后」的事情；面向 LLM 的检索入口在 retriever.py。两种用法：
 
     # 用法 1：全链路一条命令（内部按需 import doc_process，串起加载 → 切片 → 入库）
-    from knowledge_base import KnowledgeBase
+    from .knowledge_base import KnowledgeBase
 
     kb = KnowledgeBase()
     kb.build("docs")              # 增量构建，幂等
     kb.build("docs", reset=True)  # 先清空 collection 再重建
 
     # 用法 2：逐阶段自己串（调试预处理规则时用，能单独重跑任意一段）
-    from doc_process import (
+    from .doc_process import (
         load_documents, clean_documents, structure_documents, split_documents,
     )
 
@@ -32,7 +32,7 @@ from typing import TYPE_CHECKING, List, Optional, Union
 from pydantic import BaseModel, Field
 
 if TYPE_CHECKING:  # 只为类型注解：运行时不 import doc_process，保持模块单向依赖
-    from doc_process import Chunk
+    from .doc_process import Chunk
 
 from langchain_core.documents import Document
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -43,8 +43,25 @@ load_dotenv()  # 加载 .env 文件中的环境变量
 
 EMBEDDING_MODEL_DIR = os.getenv("EMBEDDING_MODEL_DIR")
 RERANKER_MODEL_DIR = os.getenv("RERANKER_MODEL_DIR")
-EMBEDDING_DEVICE = os.getenv("EMBEDDING_DEVICE", "cpu")
-RERANKER_DEVICE = os.getenv("RERANKER_DEVICE", "cpu")
+
+
+def _resolve_device(env_key: str) -> str:
+    """解析推理设备：未指定或设为 auto 时自动优先选用 CUDA，不可用则回落 CPU。"""
+    raw = (os.getenv(env_key) or "").strip()
+    if raw and raw.lower() != "auto":
+        return raw
+    try:
+        import torch
+
+        if torch.cuda.is_available():
+            return "cuda"
+    except Exception:
+        pass
+    return "cpu"
+
+
+EMBEDDING_DEVICE = _resolve_device("EMBEDDING_DEVICE")
+RERANKER_DEVICE = _resolve_device("RERANKER_DEVICE")
 
 # 重排精度。实测（bge-reranker-v2-m3 + RTX 4060，30 对候选、正文平均 316 字符）：
 #   fp32 / max_length=512 → 37.5 ms/对
@@ -56,7 +73,7 @@ RERANKER_FP16 = os.getenv("RERANKER_FP16", "auto").strip().lower()
 _vector_store = None
 
 # 向量库配置：持久化目录与集合名
-VECTOR_DB_DIR = Path(__file__).resolve().parent / "chroma_db"
+VECTOR_DB_DIR = Path(os.getenv("VECTOR_DB_DIR", str(Path(__file__).resolve().parent / "chroma_db")))
 VECTOR_COLLECTION = "knowledge_base"
 # 单次写入向量库的文档条数上限，避免一次请求过大
 WRITE_BATCH_SIZE = 256
@@ -148,7 +165,8 @@ class KnowledgeBase:
     def __init__(self, embedding: Optional[HuggingFaceEmbeddings] = None):
         self._embedding = embedding
         self._reranker = None
-        self._validate_config()
+        if embedding is None:
+            self._validate_config()
 
     # -------------------- 配置校验 --------------------
     def _validate_config(self):
@@ -415,25 +433,37 @@ class KnowledgeBase:
                 ) from exc
 
             model_kwargs = {}
-            if self._use_fp16():
+            target_device = RERANKER_DEVICE
+            if self._use_fp16() and target_device.startswith("cuda"):
                 import torch  # 只在真要 fp16 时才 import，保持模块导入轻量
                 model_kwargs["torch_dtype"] = torch.float16
 
-            self._reranker = CrossEncoder(
-                model_name_or_path=RERANKER_MODEL_DIR,
-                max_length=512,
-                device=RERANKER_DEVICE,
-                model_kwargs=model_kwargs or None,
-            )
+            try:
+                self._reranker = CrossEncoder(
+                    model_name_or_path=RERANKER_MODEL_DIR,
+                    max_length=512,
+                    device=target_device,
+                    model_kwargs=model_kwargs or None,
+                )
+                self._reranker.predict([("预热", "预热")])
+            except Exception as exc:
+                if target_device == "cpu":
+                    raise
+                print(f"[WARN] 重排模型加载到 {target_device} 失败（{type(exc).__name__}: {exc}），回落 CPU")
+                target_device = "cpu"
+                model_kwargs = {}
+                self._reranker = CrossEncoder(
+                    model_name_or_path=RERANKER_MODEL_DIR,
+                    max_length=512,
+                    device="cpu",
+                )
+                self._reranker.predict([("预热", "预热")])
+
             print(
                 f"[INFO] 重排模型已加载：{RERANKER_MODEL_DIR}"
-                f"（device={RERANKER_DEVICE}, "
+                f"（device={target_device}, "
                 f"dtype={'float16' if model_kwargs else 'float32'}）"
             )
-            # 预热一次：首次前向含 CUDA kernel 编译 / 显存分配，实测冷启动 32ms/对、
-            # 预热后 10.6ms/对（3 倍差距）。放在加载路径里，让**第一次真实查询**不为
-            # 一次性初始化买单——与 `get_vector_store()` 在计时前先触发的口径一致。
-            self._reranker.predict([("预热", "预热")])
         return self._reranker
 
     @staticmethod
@@ -478,8 +508,9 @@ class KnowledgeBase:
         if not documents:
             return []
 
+        import torch
         scores = self.reranker.predict(
-            [(query, doc.page_content) for doc in documents]
+            [(query, doc.page_content) for doc in documents], activation_fn=torch.nn.Sigmoid()
         )
 
         ranked = sorted(
@@ -549,7 +580,7 @@ class KnowledgeBase:
 
         # doc_process 只在这里按需 import：模块间保持单向依赖（见文件头），
         # 也让「不装 torch / chromadb」的环境仍能单独跑预处理那一段。
-        from doc_process import (
+        from .doc_process import (
             LoadStats,
             clean_documents,
             load_documents,

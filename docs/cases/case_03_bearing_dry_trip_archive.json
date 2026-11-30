@@ -1,0 +1,2250 @@
+{
+  "context": {
+    "trace_id": "case_03_bearing_dry_trip-abaee8fe",
+    "device_id": "PUMP-IS100-80-160-01",
+    "start_time": "2026-09-15T09:30:00",
+    "end_time": "2026-09-15T10:20:00",
+    "alarm_code": "TAHH-101;VAHH-102",
+    "user_query": "早班驱动端轴承箱温度急剧攀升突破 80℃ 触发 TAHH-101，伴随驱动端振动超标 VAHH-102 及干涩啸叫后紧急跳机停运，请评估故障及安全处置。",
+    "image_refs": [],
+    "telemetry_uri": ""
+  },
+  "engineer_text": {
+    "status": "RECORDED",
+    "text": "早班驱动端轴承箱温度急剧攀升突破 80℃ 触发 TAHH-101，伴随驱动端振动超标 VAHH-102 及干涩啸叫后紧急跳机停运，请评估故障及安全处置。",
+    "summary": "早班期间驱动端轴承箱温度急剧攀升突破80℃并触发TAHH-101，同时驱动端振动超标触发VAHH-102，出现干涩啸叫后紧急跳机停运，用户请求评估故障及安全处置。",
+    "observations": [
+      "早班驱动端轴承箱温度急剧攀升突破 80℃",
+      "触发 TAHH-101",
+      "伴随驱动端振动超标 VAHH-102",
+      "干涩啸叫",
+      "紧急跳机停运"
+    ],
+    "requests": [
+      "评估故障",
+      "评估安全处置"
+    ],
+    "error": ""
+  },
+  "data": {
+    "telemetry_ref": {
+      "source": "sqlite.scada_telemetry",
+      "artifact_id": "aed1b7d2367f8001899c09a0b45552152292f85fff4ddbc90cecf213b988e209",
+      "trace_id": "case_03_bearing_dry_trip-abaee8fe",
+      "device_id": "PUMP-IS100-80-160-01",
+      "start_time": "2026-09-15T09:30:00",
+      "end_time": "2026-09-15T10:20:00"
+    },
+    "quality": {
+      "status": "OK",
+      "total_points": 601,
+      "reason": ""
+    },
+    "measurements": [
+      {
+        "name": "duration_sec",
+        "value": 1845.0,
+        "unit": "s",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:00:45"
+      },
+      {
+        "name": "data_points",
+        "value": 370.0,
+        "unit": "count",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:00:45"
+      },
+      {
+        "name": "avg_flow",
+        "value": 100.01,
+        "unit": "m³/h",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:00:45"
+      },
+      {
+        "name": "avg_press_out",
+        "value": 0.312,
+        "unit": "MPa",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:00:45"
+      },
+      {
+        "name": "avg_press_in",
+        "value": 0.02,
+        "unit": "MPa",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:00:45"
+      },
+      {
+        "name": "cv_flow",
+        "value": 0.49,
+        "unit": "%",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:00:45"
+      },
+      {
+        "name": "cv_press",
+        "value": 0.67,
+        "unit": "%",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:00:45"
+      },
+      {
+        "name": "slope_temp_de",
+        "value": 0.741,
+        "unit": "℃/min",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:00:45"
+      },
+      {
+        "name": "max_temp_de",
+        "value": 69.6,
+        "unit": "℃",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:00:45"
+      },
+      {
+        "name": "max_temp_nde",
+        "value": 47.2,
+        "unit": "℃",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:00:45"
+      },
+      {
+        "name": "slope_vib_de",
+        "value": 0.043,
+        "unit": "mm/s/min",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:00:45"
+      },
+      {
+        "name": "max_vib_de",
+        "value": 3.13,
+        "unit": "mm/s",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:00:45"
+      },
+      {
+        "name": "max_vib_nde",
+        "value": 1.87,
+        "unit": "mm/s",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:00:45"
+      },
+      {
+        "name": "avg_motor_current",
+        "value": 22.51,
+        "unit": "A",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:00:45"
+      },
+      {
+        "name": "max_motor_current",
+        "value": 23.29,
+        "unit": "A",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:00:45"
+      },
+      {
+        "name": "cv_flow_peak",
+        "value": 0.66,
+        "unit": "%",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:00:45"
+      },
+      {
+        "name": "cv_press_peak",
+        "value": 0.9,
+        "unit": "%",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:00:45"
+      },
+      {
+        "name": "duration_sec",
+        "value": 5.0,
+        "unit": "s",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T10:00:50",
+        "end_time": "2026-09-15T10:00:55"
+      },
+      {
+        "name": "data_points",
+        "value": 2.0,
+        "unit": "count",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T10:00:50",
+        "end_time": "2026-09-15T10:00:55"
+      },
+      {
+        "name": "avg_flow",
+        "value": 99.94,
+        "unit": "m³/h",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T10:00:50",
+        "end_time": "2026-09-15T10:00:55"
+      },
+      {
+        "name": "avg_press_out",
+        "value": 0.312,
+        "unit": "MPa",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T10:00:50",
+        "end_time": "2026-09-15T10:00:55"
+      },
+      {
+        "name": "avg_press_in",
+        "value": 0.02,
+        "unit": "MPa",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T10:00:50",
+        "end_time": "2026-09-15T10:00:55"
+      },
+      {
+        "name": "cv_flow",
+        "value": 0.35,
+        "unit": "%",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T10:00:50",
+        "end_time": "2026-09-15T10:00:55"
+      },
+      {
+        "name": "cv_press",
+        "value": 1.58,
+        "unit": "%",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T10:00:50",
+        "end_time": "2026-09-15T10:00:55"
+      },
+      {
+        "name": "slope_temp_de",
+        "value": -7.2,
+        "unit": "℃/min",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T10:00:50",
+        "end_time": "2026-09-15T10:00:55"
+      },
+      {
+        "name": "max_temp_de",
+        "value": 70.1,
+        "unit": "℃",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T10:00:50",
+        "end_time": "2026-09-15T10:00:55"
+      },
+      {
+        "name": "max_temp_nde",
+        "value": 47.4,
+        "unit": "℃",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T10:00:50",
+        "end_time": "2026-09-15T10:00:55"
+      },
+      {
+        "name": "slope_vib_de",
+        "value": 2.88,
+        "unit": "mm/s/min",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T10:00:50",
+        "end_time": "2026-09-15T10:00:55"
+      },
+      {
+        "name": "max_vib_de",
+        "value": 3.13,
+        "unit": "mm/s",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T10:00:50",
+        "end_time": "2026-09-15T10:00:55"
+      },
+      {
+        "name": "max_vib_nde",
+        "value": 1.91,
+        "unit": "mm/s",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T10:00:50",
+        "end_time": "2026-09-15T10:00:55"
+      },
+      {
+        "name": "avg_motor_current",
+        "value": 22.61,
+        "unit": "A",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T10:00:50",
+        "end_time": "2026-09-15T10:00:55"
+      },
+      {
+        "name": "max_motor_current",
+        "value": 22.7,
+        "unit": "A",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T10:00:50",
+        "end_time": "2026-09-15T10:00:55"
+      },
+      {
+        "name": "cv_flow_peak",
+        "value": 0.0,
+        "unit": "%",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T10:00:50",
+        "end_time": "2026-09-15T10:00:55"
+      },
+      {
+        "name": "cv_press_peak",
+        "value": 0.0,
+        "unit": "%",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T10:00:50",
+        "end_time": "2026-09-15T10:00:55"
+      },
+      {
+        "name": "duration_sec",
+        "value": 0.0,
+        "unit": "s",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T10:01:00",
+        "end_time": "2026-09-15T10:01:00"
+      },
+      {
+        "name": "data_points",
+        "value": 1.0,
+        "unit": "count",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T10:01:00",
+        "end_time": "2026-09-15T10:01:00"
+      },
+      {
+        "name": "avg_flow",
+        "value": 100.08,
+        "unit": "m³/h",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T10:01:00",
+        "end_time": "2026-09-15T10:01:00"
+      },
+      {
+        "name": "avg_press_out",
+        "value": 0.309,
+        "unit": "MPa",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T10:01:00",
+        "end_time": "2026-09-15T10:01:00"
+      },
+      {
+        "name": "avg_press_in",
+        "value": 0.019,
+        "unit": "MPa",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T10:01:00",
+        "end_time": "2026-09-15T10:01:00"
+      },
+      {
+        "name": "cv_flow",
+        "value": 0.0,
+        "unit": "%",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T10:01:00",
+        "end_time": "2026-09-15T10:01:00"
+      },
+      {
+        "name": "cv_press",
+        "value": 0.0,
+        "unit": "%",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T10:01:00",
+        "end_time": "2026-09-15T10:01:00"
+      },
+      {
+        "name": "slope_temp_de",
+        "value": 0.0,
+        "unit": "℃/min",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T10:01:00",
+        "end_time": "2026-09-15T10:01:00"
+      },
+      {
+        "name": "max_temp_de",
+        "value": 69.8,
+        "unit": "℃",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T10:01:00",
+        "end_time": "2026-09-15T10:01:00"
+      },
+      {
+        "name": "max_temp_nde",
+        "value": 46.8,
+        "unit": "℃",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T10:01:00",
+        "end_time": "2026-09-15T10:01:00"
+      },
+      {
+        "name": "slope_vib_de",
+        "value": 0.0,
+        "unit": "mm/s/min",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T10:01:00",
+        "end_time": "2026-09-15T10:01:00"
+      },
+      {
+        "name": "max_vib_de",
+        "value": 3.06,
+        "unit": "mm/s",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T10:01:00",
+        "end_time": "2026-09-15T10:01:00"
+      },
+      {
+        "name": "max_vib_nde",
+        "value": 1.65,
+        "unit": "mm/s",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T10:01:00",
+        "end_time": "2026-09-15T10:01:00"
+      },
+      {
+        "name": "avg_motor_current",
+        "value": 22.71,
+        "unit": "A",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T10:01:00",
+        "end_time": "2026-09-15T10:01:00"
+      },
+      {
+        "name": "max_motor_current",
+        "value": 22.71,
+        "unit": "A",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T10:01:00",
+        "end_time": "2026-09-15T10:01:00"
+      },
+      {
+        "name": "cv_flow_peak",
+        "value": 0.0,
+        "unit": "%",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T10:01:00",
+        "end_time": "2026-09-15T10:01:00"
+      },
+      {
+        "name": "cv_press_peak",
+        "value": 0.0,
+        "unit": "%",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T10:01:00",
+        "end_time": "2026-09-15T10:01:00"
+      },
+      {
+        "name": "duration_sec",
+        "value": 530.0,
+        "unit": "s",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T10:01:05",
+        "end_time": "2026-09-15T10:09:55"
+      },
+      {
+        "name": "data_points",
+        "value": 107.0,
+        "unit": "count",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T10:01:05",
+        "end_time": "2026-09-15T10:09:55"
+      },
+      {
+        "name": "avg_flow",
+        "value": 100.0,
+        "unit": "m³/h",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T10:01:05",
+        "end_time": "2026-09-15T10:09:55"
+      },
+      {
+        "name": "avg_press_out",
+        "value": 0.312,
+        "unit": "MPa",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T10:01:05",
+        "end_time": "2026-09-15T10:09:55"
+      },
+      {
+        "name": "avg_press_in",
+        "value": 0.02,
+        "unit": "MPa",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T10:01:05",
+        "end_time": "2026-09-15T10:09:55"
+      },
+      {
+        "name": "cv_flow",
+        "value": 0.49,
+        "unit": "%",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T10:01:05",
+        "end_time": "2026-09-15T10:09:55"
+      },
+      {
+        "name": "cv_press",
+        "value": 0.57,
+        "unit": "%",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T10:01:05",
+        "end_time": "2026-09-15T10:09:55"
+      },
+      {
+        "name": "slope_temp_de",
+        "value": 1.79,
+        "unit": "℃/min",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T10:01:05",
+        "end_time": "2026-09-15T10:09:55"
+      },
+      {
+        "name": "max_temp_de",
+        "value": 86.4,
+        "unit": "℃",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T10:01:05",
+        "end_time": "2026-09-15T10:09:55"
+      },
+      {
+        "name": "max_temp_nde",
+        "value": 52.3,
+        "unit": "℃",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T10:01:05",
+        "end_time": "2026-09-15T10:09:55"
+      },
+      {
+        "name": "slope_vib_de",
+        "value": 0.25,
+        "unit": "mm/s/min",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T10:01:05",
+        "end_time": "2026-09-15T10:09:55"
+      },
+      {
+        "name": "max_vib_de",
+        "value": 5.41,
+        "unit": "mm/s",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T10:01:05",
+        "end_time": "2026-09-15T10:09:55"
+      },
+      {
+        "name": "max_vib_nde",
+        "value": 2.53,
+        "unit": "mm/s",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T10:01:05",
+        "end_time": "2026-09-15T10:09:55"
+      },
+      {
+        "name": "avg_motor_current",
+        "value": 23.49,
+        "unit": "A",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T10:01:05",
+        "end_time": "2026-09-15T10:09:55"
+      },
+      {
+        "name": "max_motor_current",
+        "value": 24.53,
+        "unit": "A",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T10:01:05",
+        "end_time": "2026-09-15T10:09:55"
+      },
+      {
+        "name": "cv_flow_peak",
+        "value": 0.58,
+        "unit": "%",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T10:01:05",
+        "end_time": "2026-09-15T10:09:55"
+      },
+      {
+        "name": "cv_press_peak",
+        "value": 0.68,
+        "unit": "%",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T10:01:05",
+        "end_time": "2026-09-15T10:09:55"
+      },
+      {
+        "name": "duration_sec",
+        "value": 600.0,
+        "unit": "s",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T10:10:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "data_points",
+        "value": 121.0,
+        "unit": "count",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T10:10:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "avg_flow",
+        "value": 0.86,
+        "unit": "m³/h",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T10:10:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "avg_press_out",
+        "value": 0.004,
+        "unit": "MPa",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T10:10:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "avg_press_in",
+        "value": 0.0,
+        "unit": "MPa",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T10:10:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "cv_flow",
+        "value": 634.38,
+        "unit": "%",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T10:10:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "cv_press",
+        "value": 456.89,
+        "unit": "%",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T10:10:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "slope_temp_de",
+        "value": -0.445,
+        "unit": "℃/min",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T10:10:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "max_temp_de",
+        "value": 79.6,
+        "unit": "℃",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T10:10:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "max_temp_nde",
+        "value": 53.3,
+        "unit": "℃",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T10:10:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "slope_vib_de",
+        "value": -0.045,
+        "unit": "mm/s/min",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T10:10:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "max_vib_de",
+        "value": 4.43,
+        "unit": "mm/s",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T10:10:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "max_vib_nde",
+        "value": 2.05,
+        "unit": "mm/s",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T10:10:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "avg_motor_current",
+        "value": 0.23,
+        "unit": "A",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T10:10:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "max_motor_current",
+        "value": 11.0,
+        "unit": "A",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T10:10:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "cv_flow_peak",
+        "value": 438.56,
+        "unit": "%",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T10:10:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "cv_press_peak",
+        "value": 314.23,
+        "unit": "%",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T10:10:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "total_points",
+        "value": 601.0,
+        "unit": "count",
+        "segment": "overall",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "phase_count",
+        "value": 5.0,
+        "unit": "count",
+        "segment": "overall",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "max_temp_de",
+        "value": 86.4,
+        "unit": "℃",
+        "segment": "overall",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "max_vib_de",
+        "value": 5.41,
+        "unit": "mm/s",
+        "segment": "overall",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "max_temp_nde",
+        "value": 53.3,
+        "unit": "℃",
+        "segment": "overall",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "max_vib_nde",
+        "value": 2.53,
+        "unit": "mm/s",
+        "segment": "overall",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "avg_flow",
+        "value": 80.04457570715475,
+        "unit": "m³/h",
+        "segment": "overall",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:20:00"
+      },
+      {
+        "name": "min_press_in",
+        "value": -0.005,
+        "unit": "MPa",
+        "segment": "overall",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:20:00"
+      }
+    ],
+    "segments": [
+      {
+        "index": 0,
+        "state": "DEGRADING",
+        "start_time": "2026-09-15T09:30:00",
+        "end_time": "2026-09-15T10:00:45",
+        "duration_sec": 1845,
+        "data_points": 370,
+        "rule_hits": [
+          "BEARING_TEMP_DE_RAMP_SLOW"
+        ],
+        "ramp_start_time": "2026-09-15T09:31:00"
+      },
+      {
+        "index": 1,
+        "state": "WARNING",
+        "start_time": "2026-09-15T10:00:50",
+        "end_time": "2026-09-15T10:00:55",
+        "duration_sec": 5,
+        "data_points": 2,
+        "rule_hits": [
+          "BEARING_TEMP_DE_WARN"
+        ],
+        "ramp_start_time": null
+      },
+      {
+        "index": 2,
+        "state": "NORMAL",
+        "start_time": "2026-09-15T10:01:00",
+        "end_time": "2026-09-15T10:01:00",
+        "duration_sec": 0,
+        "data_points": 1,
+        "rule_hits": [],
+        "ramp_start_time": null
+      },
+      {
+        "index": 3,
+        "state": "WARNING",
+        "start_time": "2026-09-15T10:01:05",
+        "end_time": "2026-09-15T10:09:55",
+        "duration_sec": 530,
+        "data_points": 107,
+        "rule_hits": [
+          "BEARING_TEMP_DE_TRIP",
+          "BEARING_TEMP_DE_RAMP_SHARP",
+          "VIB_DE_TRIP",
+          "VIB_DE_DOMINANT"
+        ],
+        "ramp_start_time": "2026-09-15T10:02:00"
+      },
+      {
+        "index": 4,
+        "state": "TRIP_SHUTDOWN",
+        "start_time": "2026-09-15T10:10:00",
+        "end_time": "2026-09-15T10:20:00",
+        "duration_sec": 600,
+        "data_points": 121,
+        "rule_hits": [],
+        "ramp_start_time": null
+      }
+    ],
+    "threshold_flags": [
+      "BEARING_TEMP_DE_RAMP_SLOW",
+      "BEARING_TEMP_DE_WARN",
+      "BEARING_TEMP_DE_TRIP",
+      "BEARING_TEMP_DE_RAMP_SHARP",
+      "VIB_DE_TRIP",
+      "VIB_DE_DOMINANT"
+    ],
+    "alarms": {
+      "effective": [
+        "TAH-101",
+        "TAHH-101",
+        "VAH-102",
+        "VAHH-102"
+      ],
+      "last": [
+        "TAHH-101",
+        "VAHH-102"
+      ],
+      "all": [
+        "TAH-101",
+        "TAHH-101",
+        "VAH-102",
+        "VAHH-102"
+      ]
+    },
+    "descriptions": [
+      {
+        "kind": "TREND",
+        "description": "驱动端温度自 09:31 起持续爬升，09:30~10:00:45 段斜率约 0.74 ℃/min，随后在 10:01:05~10:09:55 段加速至 1.79 ℃/min，峰值达 86.4 ℃。",
+        "evidence": [
+          "slope_temp_de",
+          "max_temp_de",
+          "BEARING_TEMP_DE_RAMP_SLOW",
+          "BEARING_TEMP_DE_RAMP_SHARP"
+        ]
+      },
+      {
+        "kind": "THRESHOLD",
+        "description": "驱动端温度在 10:00:50~10:00:55 越过预警线，随后在 10:01:05~10:09:55 越过停机线，最高 86.4 ℃。",
+        "evidence": [
+          "max_temp_de",
+          "BEARING_TEMP_DE_WARN",
+          "BEARING_TEMP_DE_TRIP"
+        ]
+      },
+      {
+        "kind": "THRESHOLD",
+        "description": "驱动端振动在 10:01:05~10:09:55 越过国标停机线，峰值 5.41 mm/s，同段非驱动端振动最高仅 2.53 mm/s。",
+        "evidence": [
+          "max_vib_de",
+          "VIB_DE_TRIP",
+          "VIB_DE_DOMINANT"
+        ]
+      },
+      {
+        "kind": "CORRELATION",
+        "description": "10:01:05~10:09:55 段驱动端温度与振动同步上升（温度斜率 1.79 ℃/min、振动斜率 0.25 mm/s/min），电机电流均值也由 22.51 A 升至 23.49 A。",
+        "evidence": [
+          "slope_temp_de",
+          "slope_vib_de"
+        ]
+      },
+      {
+        "kind": "ALARM",
+        "description": "窗口内先后出现 TAH-101、TAHH-101、VAH-102、VAHH-102 四个报警码，与温度、振动指标越限同时存在。",
+        "evidence": []
+      },
+      {
+        "kind": "ANOMALY",
+        "description": "10:10:00 起进入停机状态，流量降至均值 0.86 m³/h、出口压力降至 0.004 MPa、电机电流降至 0.23 A，驱动端温度自峰值回落至 79.6 ℃。",
+        "evidence": [
+          "avg_flow",
+          "max_temp_de"
+        ]
+      }
+    ],
+    "semantic_status": "OK",
+    "semantic_error": ""
+  },
+  "vision": {
+    "status": "NO_IMAGE",
+    "findings": [],
+    "summary": "无图片：未提供现场图片，跳过视觉分析",
+    "failed_images": [],
+    "artifact_ids": []
+  },
+  "manual": {
+    "status": "HIT",
+    "evidences": [
+      {
+        "doc_id": "1114c78e3b9c46461db1b9350508088e",
+        "chunk_id": "ae96026cbeaea7149c5b30f0ecc0247d",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.2 故障一：驱动端/非驱动端轴承缺脂干磨与疲劳剥落（BEARING_DEGRADATION） > 典型现象组合与恶化斜率判据",
+        "page": 0,
+        "quote": "3. **振动超标与单端主导特征**：伴随滚道金属摩擦与疲劳剥落掉块，驱动端振动速度有效值 `vib_rms_de` 同步飙升，先跨过 `3.50 mm/s` 良好区上限触发 `VAH-102`（`VIB_DE_WARN`），继而冲破 `4.50 mm/s` 国标停机线触发 `VAHH-102`（`VIB_DE_TRIP`）。当仅仅是驱动端轴承损坏时，常出现 `VIB_DE_DOMINANT` 特征，即 `vib_rms_de > 5.0 mm/s` 而非驱动端 `vib_rms_nde < 3.0 mm/s`；反之，若非驱动端轴承率先缺油或受叶轮端水力冲击剥落，则会表现为 `VIB_NDE_DOMINANT` 与 `VIB_NDE_TRIP`。\n4. **水力参数初期保持稳定的鉴别要点**：在纯轴承劣化未引发转子卡滞降速前，泵的水力侧指标（流量 `100.0 m³/h`、出口压力 `0.312 MPa`、入口压力 `0.020 MPa`）通常仍保持平稳，借此即可将其与汽蚀脱流或滤网堵塞明确区分开来。",
+        "score": 0.7303487658500671,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.9892193675041199
+      },
+      {
+        "doc_id": "47e54b23c1d374e8e7589d5170129da9",
+        "chunk_id": "81be7e7c68afb0a73438929aab6f028d",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.1 新手站到故障泵前的 3 分钟极速诊断决策树 > 第一步（0~30 秒）：优先核验保命红线，命中即立刻停机阻断（BLOCK）",
+        "page": 0,
+        "quote": "4. **温升斜率急剧恶化红线**：驱动端轴承温度已突破 `70.0℃` 预警线（`TAH-101`），且 3 分钟以上连续采样斜率 `k ≥ 0.8 ℃/min`（触发 `BEARING_TEMP_DE_RAMP_SHARP` 判据，通常 5~15 分钟内就会烧毁保持架并抱死转子）。\n5. **高电流伴失流冲突红线**：电机运行电流 `motor_current` 飙升至额定满载 `29.0 A` 及以上（触发 `IAH-106` / `CURRENT_HIGH`），却同时出现出口流量跌破 `85.0 m³/h`（`FAL-104` / `FLOW_DEV`）或入口压力偏低（`PRESS_IN_LOW`），表明存在极高危的卡阻过载或断轴/缺相风险。\n6. **危险介质喷淋泄漏红线**：现场目视或图像检出机械密封、法兰或泵体存在连续喷淋、高速淌流（`LEAK` 且严重度为 `SEVERE`），特别是输送易燃、易爆、高温、强腐蚀或有毒介质时，应立即执行最高级紧急停机并拉设隔离警戒带。",
+        "score": 0.7196316123008728,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.9726738929748535
+      },
+      {
+        "doc_id": "47e54b23c1d374e8e7589d5170129da9",
+        "chunk_id": "6ce4830c9cef2c908542e7f14f37eaf9",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.1 新手站到故障泵前的 3 分钟极速诊断决策树 > 第一步（0~30 秒）：优先核验保命红线，命中即立刻停机阻断（BLOCK）",
+        "page": 0,
+        "quote": "1. **轴承温度红线**：驱动端轴承温度 `temp_de` 或非驱动端轴承温度 `temp_nde` 达到或超过 `80.0℃`（触发 `TAHH-101` 报警码及 `BEARING_TEMP_DE_TRIP` 停机判据，依据 GB 50275-2010 滚动轴承温度上限要求）。\n2. **机械振动红线**：驱动端振动速度有效值 `vib_rms_de` 或非驱动端振动速度有效值 `vib_rms_nde` 超过 `4.50 mm/s`（安全门禁按 `≥ 4.50 mm/s` 硬拦截，触发 `VAHH-102` 报警码及 `VIB_DE_TRIP` / `VIB_NDE_TRIP` 停机判据，依据 GB 50275 附录 A 限值）。\n3. **入口失压汽蚀红线**：泵入口吸入压力 `press_in` 跌落至 `-0.055 MPa` 及以下（触发 `PRESS_IN_TRIP` 停机判据，意味着泵腔已逼近严重汽蚀脱流与毁泵临界点）。",
+        "score": 0.7663382291793823,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.9573375582695007
+      },
+      {
+        "doc_id": "b7c04544a613306016f1f816f5c525c9",
+        "chunk_id": "85d2e4bea4d222863a889badb610692c",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.4 故障三：机械密封动静环失效与辅助密封泄漏（SEAL_LEAK） > 典型现象组合与跨系统连带风险",
+        "page": 0,
+        "quote": "3. **液体冲入轴承箱引发的继发毁损链**：如果密封压盖泄漏未被及时制止，带压泄漏液会顺着泵轴突破挡水甩油环和轴承端盖油封，直接灌入驱动端轴承箱内部。混合了工艺液体的润滑脂迅速乳化丧失润滑性能，随即导致驱动端轴承摩擦急剧升高，SCADA 曲线就会从最初单纯的流量偏低（`FAL-104`），演变为驱动端温度骤然穿破 `70.0℃`（`TAH-101`）→ `80.0℃`（`TAHH-101`）并伴随 `vib_rms_de > 4.50 mm/s`（`VAHH-102`）的双重一级报警与紧急停机。",
+        "score": 0.7010949850082397,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.9362872838973999
+      },
+      {
+        "doc_id": "09570545d7d84ec16290dd4e96ce921b",
+        "chunk_id": "9a0055d80e76c3caa9b922f697bd688a",
+        "section": "自制离心泵诊断演示手册 > 驱动端轴承温振异常的排查",
+        "page": 0,
+        "quote": "## 驱动端轴承温振异常的排查\n驱动端轴承温度持续上升并伴随驱动端振动同步升高，应将轴承及其润滑系统异常列为候选故障。非驱动端温振稳定时，可优先核验驱动端测点和轴承部位；不能仅据此断言具体损伤、干摩擦或润滑脂耗尽。\n本案例引用项目阈值：轴承温度预警为70℃、停机线为80℃；振动预警为3.5mm/s、停机线为4.5mm/s。达到停机线或急剧恶化判据时，应按现场批准规程停机、隔离并防止意外启动。\n现场工程师应在隔离并确认冷却后核验传感器和安装状态，检查润滑油脂、轴承游隙及磨损证据。需要补充检修记录、润滑记录和现场测量。复测温振并完成责任工程师审核后，方可按现场规程决定是否恢复运行。",
+        "score": 0.7486405372619629,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md",
+        "rerank_score": 0.8595473766326904
+      },
+      {
+        "doc_id": "6a761b7c004d92903c1dd2c6a8a20e05",
+        "chunk_id": "a3e4bd97e013396cc92bdab082bc5f36",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.3 故障二：吸入滤网堵塞与泵腔汽蚀脱流（CAVITATION） > 典型现象组合与时间演进特征",
+        "page": 0,
+        "quote": "3. **电流摆动、异响与初期温振分离特征**：由于泵抽进大量气泡导致液体密度变小、做功下降，电机电流 `motor_current` 会伴随流量波动而大幅下跌并来回摆动（可从 `22.5 A` 跌至 `18~19 A` 甚至逼近 `16.0 A`）；站在泵旁可听到泵壳内部发出清晰而密集的“噼啪爆豆音”或像碎石子在铁皮桶里翻滚撞击的声响，进出口压力表指针剧烈来回扫动。特别需要注意的是，在汽蚀发生的初期阶段，驱动端与非驱动端轴承温度往往依然维持在 `45~50℃` 的平稳水平，而高频振动毛刺迅速抬升，重度汽蚀时两端振动甚至会同步突破 `4.50 mm/s` 触发 `VAHH-102`。维修工切忌因为振动高就误判为轴承坏了而急着拆轴承箱，应先核对入口压力与 2 分钟 `CV` 波动率；只有在长时间汽蚀震坏轴承保持架之后，才会继发轴承温升超标。",
+        "score": 0.7701650559902191,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.8292255401611328
+      },
+      {
+        "doc_id": "4715e63eb972f9c3891f6b0bf23a10f4",
+        "chunk_id": "b2a847078c862b626779df6cfdbaafe7",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.1 新手站到故障泵前的 3 分钟极速诊断决策树 > 第三步（90~180 秒）：精细对照排除混淆项",
+        "page": 0,
+        "quote": "| 典型故障类别 | 轴承温度与斜率特征 | 振动速度 RMS 特征 | 水力与波动特征（CV / 压流） | 电流特征（A） | 现场声响与外观重点 |\n|---|---|---|---|---|---|\n| 卡阻/盘根死/过载 | 盘根压盖处及轴套极度烫手 | 摩擦啃咬时振动急剧升高 | 流量暴跌破 `85 m³/h`（`FAL-104`）甚至近零 | 飙破 `29.0 A`（`IAH-106`），与低流量冲突 | 电机沉闷过载声或填料函冒烟焦糊味；断轴则 `<16 A` |\n| 气缚/止回阀倒转 | 长时间搅气泵壳微温升高 | 气液混搅或水锤时瞬间冲击 | 启泵零流量、出口压力停在静压或零位 | 处于 `<16.0 A` 空载欠载（`IAL-105`） | 停泵瞬间伴随叶轮倒转声或重击金属“水锤”巨响 |",
+        "score": 0.7590334117412567,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.7337564826011658
+      },
+      {
+        "doc_id": "c9b157ac98ed7e3c833290baaf386ad1",
+        "chunk_id": "1151600e5459158edbbcd1171026159e",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第八篇 叶轮口环修复、联轴器精细找正对中（双表法/激光法带算例）、管路阀门与电机联检 > 8.1 叶轮口环磨损间隙测量、更换与动平衡校正（G6.3） > 8.1.4 叶轮清理检查与 G6.3 级动平衡校正",
+        "page": 0,
+        "quote": "#### 8.1.4 叶轮清理检查与 G6.3 级动平衡校正\n以 `2900 r/min` 旋转的叶轮就像高速脱水的洗衣机，一侧只要粘了几克泥垢或局部缺损一小块，离心偏心敲击力就会呈平方倍放大。装机前应清净叶轮流道及平衡孔内的泥垢、水锈和纤维杂物，核查叶片无气蚀穿孔或裂纹。凡更换新叶轮、车削修复外径或合规补焊后，**必须送动平衡机做 G6.3 级（ISO 1940-1）动平衡校正**。严禁在叶轮粘附泥垢、局部缺损或未做动平衡校正状态下强行装机，否则运转后周期性偏心激振力将导致驱动端（DE）与非驱动端（NDE）振动同步飙过 `5.0 mm/s`，触发 **`VIB_BOTH_HIGH`** 与 **`VAHH-102`** 停机报警（高于国标 `4.50 mm/s` 限值）。\n---",
+        "score": 0.6049586534500122,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.7277257442474365
+      },
+      {
+        "doc_id": "104ee15d4ac75fe5ee26ff8ce20ced28",
+        "chunk_id": "d500902be661ad50a3c915d03ba1e05e",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.5 故障四：转子动不平衡与联轴器不对中 / 软脚（UNBALANCE_MISALIGNMENT） > 典型现象组合：双端同步超振与水力平稳的鲜明对比",
+        "page": 0,
+        "quote": "1. **两端振动同步突破 `5.0 mm/s` 红线**：驱动端振动 `vib_rms_de` 与非驱动端振动 `vib_rms_nde` 几乎以相同步伐同步爬升，同时跨越 `5.0 mm/s` 同步高振判据，直接命中规则码 `VIB_BOTH_HIGH`、国标停机判据 `VAHH-102`、`VIB_DE_TRIP` 与 `VIB_NDE_TRIP`，安全门禁将毫不犹豫执行 `BLOCK` 阻断。\n2. **水力参数基本维持在额定绿区**：尽管泵身震动剧烈，但叶轮与泵壳内部的过流通道并未堵塞也未发生大量气泡炸裂，因此流量依然稳定在 `100.0 m³/h` 附近，出口压力稳定在 `0.312 MPa` 附近，入口压力维持在 `0.020 MPa` 附近，离散度 `CV` 平稳远低于 `12.0%`。",
+        "score": 0.6987259685993195,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.6969318985939026
+      },
+      {
+        "doc_id": "7ad644ed410b07f723014befef874d6c",
+        "chunk_id": "4d92df1c630532acd89f5735509bb27c",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第八篇 叶轮口环修复、联轴器精细找正对中（双表法/激光法带算例）、管路阀门与电机联检",
+        "page": 0,
+        "quote": "## 第八篇 叶轮口环修复、联轴器精细找正对中（双表法/激光法带算例）、管路阀门与电机联检\n前序拆解与轴承、机封更换完成后，维修进入决定泵组长期效率与安全寿命的总装精调阶段。对于 `IS100-80-160` 离心泵及配套 `Y160M2-2` 电机，即使换上全新轴承和机械密封，只要遗留口环超差、垫片偏厚、地脚软脚、联轴器偏斜、配管拉拽或电机反转中的任何一项缺陷，开机后仍会迅速引发流量跌落、电流过载或高振停机。本篇面向零基础维修人员，按标准化作业顺序讲解核心原理、红线判据与手算算例。",
+        "score": 0.7269288897514343,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.5943711400032043
+      },
+      {
+        "doc_id": "41df4895b8701f3ab819356107a51583",
+        "chunk_id": "7d9f829d67810d657fcdd56d98d98364",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.3 必须死记硬背的绿区、预警线、停机红线与 ISA-5.1 / 诊断规则码全表 > 现场执行三条硬性说明",
+        "page": 0,
+        "quote": "1. **国标 `80.0 ℃` 优先于厂家文本 `85.0 ℃`**：部分随泵提供的厂家操作手册文本将滚动轴承上限写成 `85 ℃`，而国家标准 `GB 50275-2010` 明确限定滚动轴承温度不得高于 `80 ℃`。依据“更严者优先”的工业安全准则，现场巡检与安全门禁一律执行 **`80.0 ℃`** 停机红线，禁止以厂家手册写 85 ℃ 为由带病坚持运转。\n2. **欠载报警 `IAL-105`（`< 16.0 A`）的准确解读**：`IAL-105` / `CURRENT_LOW` 用于捕捉运行过程中因彻底抽空、泵轴断裂或叶轮脱落引发的电机轻载空转异常；如泵组已执行停机处于 `TRIP_SHUTDOWN` 状态，电流回落至零属正常停机现象，不判定为运行欠载故障。\n3. **跨过红线立即切机隔离**：只要实测命中 `BEARING_TEMP_DE_TRIP`、`BEARING_TEMP_DE_RAMP_SHARP`、`VIB_DE_TRIP`、`VIB_NDE_TRIP` 或 `PRESS_IN_TRIP` 任一红线，应立即执行切机停运与上锁挂牌（LOTO），严禁观望拖延。",
+        "score": 0.702895849943161,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.5838548541069031
+      }
+    ],
+    "mechanism": "依据手册，驱动端轴承温度与驱动端振动同步上升、而非驱动端温振相对稳定时，应将驱动端轴承及其润滑系统异常列为候选故障（MANUAL 09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a）。手册给出的典型恶化链为：轴承缺脂干磨与疲劳剥落时，驱动端振动速度有效值先跨过 3.50 mm/s 良好区上限触发 VAH-102，继而冲破 4.50 mm/s 国标停机线触发 VAHH-102；仅驱动端轴承损坏时呈 VIB_DE_DOMINANT 特征（vib_rms_de > 5.0 mm/s 而非驱动端 vib_rms_nde < 3.0 mm/s）（MANUAL 1114c78e3b9c46461db1b9350508088e#ae96026cbeaea7149c5b30f0ecc0247d）。另一条手册记载的继发路径为：机械密封压盖泄漏未被及时制止时，带压泄漏液沿泵轴突破挡水甩油环与轴承端盖油封灌入驱动端轴承箱，润滑脂乳化丧失润滑性能，导致驱动端轴承摩擦急剧升高，曲线由流量偏低演变为驱动端温度穿破 70℃（TAH-101）→ 80℃（TAHH-101）并伴随 vib_rms_de > 4.50 mm/s（VAHH-102）的双重一级报警与紧急停机（MANUAL b7c04544a613306016f1f816f5c525c9#85d2e4bea4d222863a889badb610692c）。手册同时提示：不能仅凭温振同步升高断言具体损伤、干摩擦或润滑脂耗尽（MANUAL 09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a）；汽蚀初期两端轴承温度往往仍维持 45~50℃ 平稳而高频振动毛刺先抬升，重度汽蚀时两端振动可同步突破 4.50 mm/s，故不应因振动高即急于拆轴承箱，应先核对入口压力与 CV 波动率（MANUAL 6a761b7c004d92903c1dd2c6a8a20e05#a3e4bd97e013396cc92bdab082bc5f36）；转子动不平衡与不对中则表现为两端振动同步突破 5.0 mm/s 而水力参数基本维持额定绿区（MANUAL 104ee15d4ac75fe5ee26ff8ce20ced28#d500902be661ad50a3c915d03ba1e05e）。本次现场证据为驱动端温度峰值 86.4℃、驱动端振动峰值 5.41 mm/s 而非驱动端最高仅 2.53 mm/s，属单端主导；具体根因（缺脂干磨、疲劳剥落或密封泄漏进液）尚需拆检确认，不作确定性判定。",
+    "requirements": [
+      {
+        "requirement": "驱动端轴承温度达到或超过 80.0℃ 即命中 TAHH-101 与 BEARING_TEMP_DE_TRIP 停机红线（依据 GB 50275-2010 滚动轴承温度上限），现场一律执行 80.0℃ 而非厂家文本的 85.0℃。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "47e54b23c1d374e8e7589d5170129da9#6ce4830c9cef2c908542e7f14f37eaf9",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "驱动端或非驱动端振动速度有效值超过 4.50 mm/s 即触发 VAHH-102 与 VIB_DE_TRIP / VIB_NDE_TRIP 停机判据（依据 GB 50275 附录 A 限值），安全门禁按 ≥ 4.50 mm/s 硬拦截。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "47e54b23c1d374e8e7589d5170129da9#6ce4830c9cef2c908542e7f14f37eaf9",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "驱动端轴承温度已突破 70.0℃ 预警线（TAH-101）且 3 分钟以上连续采样斜率 k ≥ 0.8 ℃/min 时，命中温升斜率急剧恶化红线（BEARING_TEMP_DE_RAMP_SHARP），属立即停机阻断项。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "47e54b23c1d374e8e7589d5170129da9#81be7e7c68afb0a73438929aab6f028d",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "只要实测命中 BEARING_TEMP_DE_TRIP、BEARING_TEMP_DE_RAMP_SHARP、VIB_DE_TRIP、VIB_NDE_TRIP 或 PRESS_IN_TRIP 任一红线，应立即执行切机停运与上锁挂牌（LOTO），严禁观望拖延。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "41df4895b8701f3ab819356107a51583#7d9f829d67810d657fcdd56d98d98364",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "达到停机线或急剧恶化判据时，应按现场批准规程停机、隔离并防止意外启动；现场工程师应在隔离并确认冷却后核验传感器和安装状态，检查润滑油脂、轴承游隙及磨损证据。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+        }
+      },
+      {
+        "requirement": "振动高时不得直接判定为轴承损坏并急于拆轴承箱，应先核对入口压力与 2 分钟 CV 波动率，排除汽蚀脱流等混淆项。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "6a761b7c004d92903c1dd2c6a8a20e05#a3e4bd97e013396cc92bdab082bc5f36",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "纯轴承劣化未引发转子卡滞降速前，水力侧指标通常保持平稳，可据此与汽蚀脱流或滤网堵塞区分；若出现两端振动同步突破 5.0 mm/s 而水力参数维持额定绿区，则应考虑动不平衡与不对中方向。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "1114c78e3b9c46461db1b9350508088e#ae96026cbeaea7149c5b30f0ecc0247d",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "需补充检修记录、润滑记录和现场测量；复测温振并完成责任工程师审核后，方可按现场规程决定是否恢复运行。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+        }
+      }
+    ],
+    "actions": [
+      {
+        "action": "确认机组已按红线执行切机停运，并完成上锁挂牌（LOTO）与能量隔离，防止意外启动；在隔离完成前不得靠近联轴器或拆检轴承箱。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "41df4895b8701f3ab819356107a51583#7d9f829d67810d657fcdd56d98d98364",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "停机后保持隔离状态，待轴承箱温度回落并确认冷却后，再核验驱动端温度与振动传感器及安装状态，排除测点失真。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+        }
+      },
+      {
+        "action": "在停机、断电挂牌、泄压并确认冷却的前提下，检查驱动端轴承润滑脂状态（是否干涸、乳化或变色）、轴承游隙及滚道磨损/剥落证据，并同步核查机械密封压盖与轴承端盖油封有无泄漏进液痕迹。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "b7c04544a613306016f1f816f5c525c9#85d2e4bea4d222863a889badb610692c",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "调取停机前入口压力与流量 2 分钟 CV 波动率记录，核对是否存在汽蚀脱流特征，避免将汽蚀误判为轴承损坏而盲目拆箱。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "6a761b7c004d92903c1dd2c6a8a20e05#a3e4bd97e013396cc92bdab082bc5f36",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "核对非驱动端振动是否同步突破 5.0 mm/s 及水力参数是否维持额定绿区，以区分单端轴承劣化与动不平衡/不对中方向。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "104ee15d4ac75fe5ee26ff8ce20ced28#d500902be661ad50a3c915d03ba1e05e",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "补充检修记录、润滑记录与现场测量数据，复测温振并完成责任工程师审核后，方可按现场规程决定是否恢复运行。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+        }
+      }
+    ],
+    "error": "",
+    "query": "{\"engineer\": \"早班期间驱动端轴承箱温度急剧攀升突破80℃并触发TAHH-101，同时驱动端振动超标触发VAHH-102，出现干涩啸叫后紧急跳机停运，用户请求评估故障及安全处置。\", \"data_status\": \"OK\", \"flags\": [\"BEARING_TEMP_DE_RAMP_SLOW\", \"BEARING_TEMP_DE_WARN\", \"BEARING_TEMP_DE_TRIP\", \"BEARING_TEMP_DE_RAMP_SHARP\", \"VIB_DE_TRIP\", \"VIB_DE_DOMINANT\"], \"descriptions\": [\"驱动端温度自 09:31 起持续爬升，09:30~10:00:45 段斜率约 0.74 ℃/min，随后在 10:01:05~10:09:55 段加速至 1.79 ℃/min，峰值达 86.4 ℃。\", \"驱动端温度在 10:00:50~10:00:55 越过预警线，随后在 10:01:05~10:09:55 越过停机线，最高 86.4 ℃。\", \"驱动端振动在 10:01:05~10:09:55 越过国标停机线，峰值 5.41 mm/s，同段非驱动端振动最高仅 2.53 mm/s。\", \"10:01:05~10:09:55 段驱动端温度与振动同步上升（温度斜率 1.79 ℃/min、振动斜率 0.25 mm/s/min），电机电流均值也由 22.51 A 升至 23.49 A。\", \"窗口内先后出现 TAH-101、TAHH-101、VAH-102、VAHH-102 四个报警码，与温度、振动指标越限同时存在。\", \"10:10:00 起进入停机状态，流量降至均值 0.86 m³/h、出口压力降至 0.004 MPa、电机电流降至 0.23 A，驱动端温度自峰值回落至 79.6 ℃。\"], \"vision\": \"无图片：未提供现场图片，跳过视觉分析\"}",
+    "sub_questions": [
+      "驱动端轴承温度快速攀升并触发 TAHH-101 停机报警（峰值 86.4 ℃）的可能原因与故障诊断处理步骤",
+      "驱动端振动超标触发 VAHH-102（峰值 5.41 mm/s，非驱动端仅 2.53 mm/s）的原因分析与处理措施",
+      "轴承温度与振动同步上升并伴随干涩啸叫声、电机电流升高的故障机理与关联性分析",
+      "离心泵组因轴承温度与振动越限紧急跳机后的安全停机处置步骤与停机后检查项目"
+    ],
+    "refused_queries": [],
+    "retrieval_rounds": 1,
+    "reranked": true,
+    "reviewed": false,
+    "degraded": false,
+    "generation_status": "OK",
+    "embedding_model": "BAAI/bge-small-zh-v1.5",
+    "reranker_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "retrieval_artifact_id": "ebc7c085a194405c72ed44125000397b8b1820bbd2c725110072ae11c06a1692"
+  },
+  "reasoning": {
+    "proposal": {
+      "failure_mode": "BEARING_DEGRADATION",
+      "confidence": "MEDIUM",
+      "support_refs": [
+        {
+          "kind": "MEASUREMENT",
+          "id": "max_temp_de",
+          "locator": "data.measurements/overall"
+        },
+        {
+          "kind": "MEASUREMENT",
+          "id": "max_vib_de",
+          "locator": "data.measurements/overall"
+        },
+        {
+          "kind": "MEASUREMENT",
+          "id": "max_vib_nde",
+          "locator": "data.measurements/overall"
+        },
+        {
+          "kind": "MEASUREMENT",
+          "id": "max_temp_nde",
+          "locator": "data.measurements/overall"
+        },
+        {
+          "kind": "THRESHOLD",
+          "id": "BEARING_TEMP_DE_TRIP",
+          "locator": "data.threshold_flags"
+        },
+        {
+          "kind": "THRESHOLD",
+          "id": "BEARING_TEMP_DE_RAMP_SHARP",
+          "locator": "data.threshold_flags"
+        },
+        {
+          "kind": "THRESHOLD",
+          "id": "VIB_DE_TRIP",
+          "locator": "data.threshold_flags"
+        },
+        {
+          "kind": "THRESHOLD",
+          "id": "VIB_DE_DOMINANT",
+          "locator": "data.threshold_flags"
+        },
+        {
+          "kind": "MANUAL",
+          "id": "1114c78e3b9c46461db1b9350508088e#ae96026cbeaea7149c5b30f0ecc0247d",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        {
+          "kind": "MANUAL",
+          "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+        },
+        {
+          "kind": "ENGINEER_TEXT",
+          "id": "engineer_text",
+          "locator": "context.user_query"
+        }
+      ],
+      "explanation": "驱动端温度与振动同步越限（86.4℃、5.41 mm/s），非驱动端温振相对稳定（53.3℃、2.53 mm/s），呈单端主导特征，符合手册所述驱动端轴承及其润滑系统异常的候选模式；但具体损伤形式（缺脂干磨、疲劳剥落或密封泄漏进液）需拆检确认，故置信度中等。"
+    },
+    "hypotheses": [
+      {
+        "failure_mode": "BEARING_DEGRADATION",
+        "confidence": "MEDIUM",
+        "support_refs": [
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_temp_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_nde",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "THRESHOLD",
+            "id": "VIB_DE_DOMINANT",
+            "locator": "data.threshold_flags"
+          },
+          {
+            "kind": "THRESHOLD",
+            "id": "BEARING_TEMP_DE_RAMP_SHARP",
+            "locator": "data.threshold_flags"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "1114c78e3b9c46461db1b9350508088e#ae96026cbeaea7149c5b30f0ecc0247d",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+          }
+        ],
+        "contradicting_refs": [],
+        "status": "SUPPORTED",
+        "explanation": "单端温振同步恶化、斜率加速（1.79 ℃/min 超过 0.8 ℃/min 急剧判据）、非驱动端相对稳定，与手册描述的驱动端轴承劣化链一致；但手册明确不能仅凭温振同步升高断言具体损伤或干摩擦，需拆检润滑脂、游隙与滚道证据。"
+      },
+      {
+        "failure_mode": "SEAL_LEAK",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "MANUAL",
+            "id": "b7c04544a613306016f1f816f5c525c9#85d2e4bea4d222863a889badb610692c",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_temp_de",
+            "locator": "data.measurements/overall"
+          }
+        ],
+        "contradicting_refs": [],
+        "status": "INSUFFICIENT",
+        "explanation": "手册记载密封泄漏进液可导致驱动端轴承润滑脂乳化、温振双超的继发链，与本次曲线形态相容；但无现场图片、无泄漏目视记录、无流量偏低前兆数据，无法确认，列为待核验竞争假设。"
+      },
+      {
+        "failure_mode": "CAVITATION",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "MANUAL",
+            "id": "6a761b7c004d92903c1dd2c6a8a20e05#a3e4bd97e013396cc92bdab082bc5f36",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "min_press_in",
+            "locator": "data.measurements/overall"
+          }
+        ],
+        "contradicting_refs": [
+          {
+            "kind": "MEASUREMENT",
+            "id": "min_press_in",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_nde",
+            "locator": "data.measurements/overall"
+          }
+        ],
+        "status": "INSUFFICIENT",
+        "explanation": "入口压力未接近汽蚀停机线，且振动为单端主导而非两端同步抬升，与手册汽蚀特征不符；但未提供 2 分钟 CV 波动率与入口压力波动数据，不能完全排除，建议调取记录核对。"
+      },
+      {
+        "failure_mode": "HYDRAULIC_IMBALANCE",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "MANUAL",
+            "id": "104ee15d4ac75fe5ee26ff8ce20ced28#d500902be661ad50a3c915d03ba1e05e",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_nde",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "THRESHOLD",
+            "id": "VIB_DE_DOMINANT",
+            "locator": "data.threshold_flags"
+          }
+        ],
+        "status": "INSUFFICIENT",
+        "explanation": "动不平衡/不对中典型表现为两端振动同步突破 5.0 mm/s，本次非驱动端仅 2.53 mm/s，不支持该方向；但缺少频谱与对中记录，不能完全排除。"
+      },
+      {
+        "failure_mode": "MOTOR_OVERLOAD",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "MEASUREMENT",
+            "id": "avg_flow",
+            "locator": "data.measurements/overall"
+          }
+        ],
+        "contradicting_refs": [
+          {
+            "kind": "ENGINEER_TEXT",
+            "id": "engineer_text",
+            "locator": "context.user_query"
+          }
+        ],
+        "status": "INSUFFICIENT",
+        "explanation": "电流仅小幅上升且远低于 CURRENT_HIGH 29.0 A，流量均值偏低但含停机段，不构成卡阻过载证据；缺少运行段流量与电流明细，暂列证据不足。"
+      },
+      {
+        "failure_mode": "NORMAL",
+        "confidence": "LOW",
+        "support_refs": [],
+        "contradicting_refs": [
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_temp_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_de",
+            "locator": "data.measurements/overall"
+          }
+        ],
+        "status": "INSUFFICIENT",
+        "explanation": "驱动端温振均越过项目停机线，不支持正常判断。"
+      }
+    ],
+    "evidence_sources": [
+      "DATA",
+      "MANUAL",
+      "ENGINEER_TEXT"
+    ],
+    "summary": "驱动端温度与振动同步越限（86.4℃、5.41 mm/s），非驱动端温振相对稳定（53.3℃、2.53 mm/s），呈单端主导特征，符合手册所述驱动端轴承及其润滑系统异常的候选模式；但具体损伤形式（缺脂干磨、疲劳剥落或密封泄漏进液）需拆检确认，故置信度中等。",
+    "insufficient_evidence": false,
+    "conflicts": [],
+    "limitations": [
+      "无现场图片，视觉分析跳过，无法核验密封/轴承箱泄漏、润滑脂状态与外观痕迹。",
+      "报警码 TAH-101/TAHH-101/VAH-102/VAHH-102 的定义未在本次输入中给出，仅按项目阈值与规则目录推断其对应关系。",
+      "驱动端温度与振动传感器未校验，测点失真尚未排除，需停机冷却后核验安装与读数。",
+      "缺少频谱、轴心轨迹与对中记录，无法区分轴承缺陷特征频率与不平衡/不对中。",
+      "缺少 2 分钟 CV 波动率与入口压力波动明细，汽蚀竞争假设未排除。",
+      "缺少检修记录、润滑记录与轴承游隙/滚道检查结果，具体损伤形式（缺脂干磨、疲劳剥落、进液乳化）无法确认。",
+      "窗口均值流量 80.04 m³/h 与最低入口压力 -0.005 MPa 含停机段，不能直接用于运行工况判定。",
+      "干涩啸叫为现场人员主观描述，未与声学或振动高频证据交叉验证。"
+    ],
+    "error": ""
+  },
+  "alert": {
+    "severity": "DANGER",
+    "popup_required": true,
+    "has_ai_conflict": false,
+    "alert_id": "8649c4e9c10d5a36",
+    "title": "高危安全提醒：现场触发硬性红线，请立即落实防护措施",
+    "hard_triggers": [
+      "命中硬停机红线【BEARING_TEMP_DE_RAMP_SHARP】：驱动端温度急剧恶化（依据：规范 5.2）。",
+      "命中硬停机红线【BEARING_TEMP_DE_TRIP】：驱动端温度超停机线（依据：GB 50275-2010 / 规范第三节）。",
+      "命中硬停机红线【VIB_DE_TRIP】：驱动端振动超国标停机线（依据：GB 50275 附录 A）。",
+      "触发预警指标【BEARING_TEMP_DE_RAMP_SLOW】：驱动端温度缓慢劣化（规范 5.2）。",
+      "触发预警指标【BEARING_TEMP_DE_WARN】：驱动端温度超预警线（规范第三节）。",
+      "触发预警指标【VIB_DE_DOMINANT】：驱动端振动显著高于非驱动端（规范第四节）。"
+    ],
+    "safety_measures": [
+      "立即按停机程序切机并切换备用泵运行，断开机泵主电源开关并执行挂牌上锁（LOTO）。",
+      "轴承箱体自然冷却至 50℃ 以下前严禁徒手触碰或强行拆盖，严禁向高温轴承箱浇冷水激冷以防壳体开裂。",
+      "执行拆解或检漏前，必须先停机断电并完成 LOTO，严密关闭泵进出口隔离阀、打开泵腔排液阀确认内部压力彻底泄放至 0 MPa。",
+      "现场处置介质泄漏或拆开压盖时须站在侧面并佩戴防护面罩与防腐蚀/隔热手套，严防残余带压介质喷溅伤人。"
+    ],
+    "handling_and_diagnosis_guide": [
+      "待温度降至安全范围并完成 LOTO 确认后，人工盘车检查转动阻力及是否存在干磨卡阻。",
+      "取样检查轴承润滑脂/润滑油是否发黑乳化或夹杂金属磨屑，使用便携式测振仪与百分表复核轴承游隙与联轴器对中。",
+      "核查外冲洗管路（API Plan）流量与压力是否通畅，检查动静环密封面有无热裂、划痕；注意乙丙橡胶（EPDM）密封圈严禁涂抹矿物油润滑。"
+    ],
+    "disclaimer": "智能助理意见仅供参考，不可作为权威信源；若智能助理建议与硬性安全要求冲突，一律以硬性安全要求与现场实测为准。"
+  },
+  "session": {
+    "turn_count": 1,
+    "repair_steps": [
+      {
+        "step_id": "step-1",
+        "instruction": "安全前提优先：确认机组已按红线切机停运并切换备用泵，断开机泵主电源、执行挂牌上锁与能量隔离；轴承箱自然冷却至 50 ℃ 以下前严禁徒手触碰或开盖，严禁浇冷水激冷；拆检前关闭进出口隔离阀、开泵腔排液阀确认压力泄放至 0 MPa，处置时站侧面并佩戴面罩与隔热/防腐蚀手套。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "THRESHOLD",
+          "id": "BEARING_TEMP_DE_TRIP",
+          "locator": "data.threshold_flags"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N5",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-2",
+        "instruction": "隔离并确认冷却后，先核验驱动端温度与振动测点的安装状态与读数一致性，排除测点失真；随后人工盘车检查转动阻力与有无干磨卡阻，用便携测振仪与百分表复核轴承游隙和联轴器对中。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N6",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-3",
+        "instruction": "在停机、断电挂牌、泄压并确认冷却前提下开盖检查：取样观察驱动端润滑脂是否干涸、发黑、乳化或夹带金属磨屑；测量轴承游隙并检查滚道剥落、保持架磨损；同步核查机械密封压盖、挡水甩油环与轴承端盖油封有无泄漏进液痕迹，以区分缺脂干磨、疲劳剥落与密封泄漏进液三条路径。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "b7c04544a613306016f1f816f5c525c9#85d2e4bea4d222863a889badb610692c",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N7",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-4",
+        "instruction": "调取停机前入口压力与流量 2 分钟 CV 波动率明细，核对有无压力扫动与流量大幅摆动等汽蚀脱流特征；同时核对非驱动端振动是否同步突破 5.0 mm/s、水力参数是否维持额定绿区，以区分单端轴承劣化与动不平衡/不对中方向，避免盲目拆箱。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "6a761b7c004d92903c1dd2c6a8a20e05#a3e4bd97e013396cc92bdab082bc5f36",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N8",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-6",
+        "instruction": "更换轴承与密封后按规程复装：核查口环间隙、地脚软脚与联轴器对中，必要时对叶轮做 G6.3 级动平衡；补充检修与润滑记录、复测温振并完成责任工程师审核后，方可按现场规程决定是否恢复运行。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N9",
+        "completed": false,
+        "completed_at": ""
+      }
+    ],
+    "turns": [
+      {
+        "turn_index": 1,
+        "created_at": "2026-11-21T19:36:39",
+        "engineer_input": "早班驱动端轴承箱温度急剧攀升突破 80℃ 触发 TAHH-101，伴随驱动端振动超标 VAHH-102 及干涩啸叫后紧急跳机停运，请评估故障及安全处置。",
+        "checked_step_ids": [],
+        "telemetry_window": "2026-09-15T09:30:00 ~ 2026-09-15T10:20:00",
+        "added_image_ids": [],
+        "lead_in": "本次为驱动端单端主导的温振同步越限跳机，最可能指向驱动端轴承润滑失效/损伤，但须先落实停机隔离与冷却，再经开盖检查区分缺脂干磨、疲劳剥落与密封泄漏进液。",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "kind": "OBSERVATION",
+            "claim": "本窗口内驱动端轴承温度峰值达 86.4 ℃，已越过 80 ℃ 停机红线；驱动端振动峰值 5.41 mm/s，越过 4.50 mm/s 国标停机线；而非驱动端最高温度仅 53.3 ℃、最高振动 2.53 mm/s，呈明显单端主导特征。",
+            "parent_ids": [],
+            "bindings": [
+              {
+                "source_id": "metric:overall:max_temp_de",
+                "target_kind": "measurement",
+                "target_label": "全窗口 驱动端最高轴承温度",
+                "quote_span": "驱动端最高轴承温度: 86.4 ℃（全窗口）",
+                "char_start": 0,
+                "char_end": 22
+              },
+              {
+                "source_id": "metric:overall:max_vib_de",
+                "target_kind": "measurement",
+                "target_label": "全窗口 驱动端最高振动 RMS",
+                "quote_span": "驱动端最高振动 RMS: 5.41 mm/s（全窗口）",
+                "char_start": 0,
+                "char_end": 27
+              },
+              {
+                "source_id": "metric:overall:max_temp_nde",
+                "target_kind": "measurement",
+                "target_label": "全窗口 非驱动端最高轴承温度",
+                "quote_span": "非驱动端最高轴承温度: 53.3 ℃（全窗口）",
+                "char_start": 0,
+                "char_end": 23
+              },
+              {
+                "source_id": "metric:overall:max_vib_nde",
+                "target_kind": "measurement",
+                "target_label": "全窗口 非驱动端最高振动 RMS",
+                "quote_span": "非驱动端最高振动 RMS: 2.53 mm/s（全窗口）",
+                "char_start": 0,
+                "char_end": 28
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N2",
+            "kind": "OBSERVATION",
+            "claim": "时间演进呈三段式恶化：前 30 分钟驱动端温度以约 0.74 ℃/min 缓慢爬升至 69.6 ℃，随后进入急剧恶化段，温升斜率升至 1.79 ℃/min、温度冲到 86.4 ℃、振动升至 5.41 mm/s，同时命中温度超停机线、温度急剧恶化、振动超停机线与驱动端振动主导四条规则，最终于 10:10 起进入跳机停运段。",
+            "parent_ids": [
+              "N1"
+            ],
+            "bindings": [
+              {
+                "source_id": "metric:phase:0:slope_temp_de",
+                "target_kind": "measurement",
+                "target_label": "分段0 驱动端轴承温升斜率",
+                "quote_span": "驱动端轴承温升斜率: 0.741 ℃/min（分段0）",
+                "char_start": 0,
+                "char_end": 27
+              },
+              {
+                "source_id": "metric:phase:3:slope_temp_de",
+                "target_kind": "measurement",
+                "target_label": "分段3 驱动端轴承温升斜率",
+                "quote_span": "驱动端轴承温升斜率: 1.79 ℃/min（分段3）",
+                "char_start": 0,
+                "char_end": 26
+              },
+              {
+                "source_id": "segment:3",
+                "target_kind": "data_segment",
+                "target_label": "分段#3 [WARNING]",
+                "quote_span": "命中规则: BEARING_TEMP_DE_TRIP, BEARING_TEMP_DE_RAMP_SHARP, VIB_DE_TRIP, VIB_DE_DOMINANT",
+                "char_start": 64,
+                "char_end": 148
+              },
+              {
+                "source_id": "segment:4",
+                "target_kind": "data_segment",
+                "target_label": "分段#4 [TRIP_SHUTDOWN]",
+                "quote_span": "分段#4 状态=TRIP_SHUTDOWN",
+                "char_start": 0,
+                "char_end": 21
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N3",
+            "kind": "INFERENCE",
+            "claim": "驱动端温度与振动同步飙升、非驱动端相对平稳，符合驱动端轴承及其润滑系统异常的候选故障模式；干涩啸叫与急剧温升提示润滑失效后金属干摩擦的可能，但仅凭温振同步升高不能断言具体损伤形式（缺脂干磨、疲劳剥落或密封泄漏进液乳化），须拆检确认。",
+            "parent_ids": [
+              "N1",
+              "N2"
+            ],
+            "bindings": [
+              {
+                "source_id": "manual:09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+                "target_kind": "manual_passage",
+                "target_label": "指南 自制离心泵诊断演示手册 > 驱动端轴承温振异常的排查",
+                "quote_span": "驱动端轴承温度持续上升并伴随驱动端振动同步升高，应将轴承及其润滑系统异常列为候选故障",
+                "char_start": 44,
+                "char_end": 86
+              },
+              {
+                "source_id": "manual:1114c78e3b9c46461db1b9350508088e#ae96026cbeaea7149c5b30f0ecc0247d",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.2 故障一：驱动端/非驱动端轴承缺脂干磨与疲劳剥落（BEARING_DEGRADATION） > 典型现象组合与恶化斜率判据",
+                "quote_span": "当仅仅是驱动端轴承损坏时，常出现 `VIB_DE_DOM",
+                "char_start": 312,
+                "char_end": 340
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N4",
+            "kind": "INFERENCE",
+            "claim": "需并行排除两类混淆项：一是机械密封压盖泄漏沿轴窜入轴承箱使润滑脂乳化，同样会形成温度穿破 70 ℃ 再破 80 ℃ 并伴振动超 4.50 mm/s 的继发毁损链；二是汽蚀脱流，其初期两端轴承温度往往仍平稳而振动先抬升，故不能因振动高就急于拆轴承箱。本窗口运行段流量约 100 m³/h、出口压力 0.312 MPa、流量波动系数仅 0.49 %，水力侧基本平稳，汽蚀与动不平衡/不对中的可能性相对较低，但仍需以入口压力与短时波动率记录复核。",
+            "parent_ids": [
+              "N3"
+            ],
+            "bindings": [
+              {
+                "source_id": "manual:b7c04544a613306016f1f816f5c525c9#85d2e4bea4d222863a889badb610692c",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.4 故障三：机械密封动静环失效与辅助密封泄漏（SEAL_LEAK） > 典型现象组合与跨系统连带风险",
+                "quote_span": "带压泄漏液会顺着泵轴突破挡水甩油环和轴承端盖油封，直接灌入驱动端轴承箱内部",
+                "char_start": 174,
+                "char_end": 211
+              },
+              {
+                "source_id": "manual:6a761b7c004d92903c1dd2c6a8a20e05#a3e4bd97e013396cc92bdab082bc5f36",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.3 故障二：吸入滤网堵塞与泵腔汽蚀脱流（CAVITATION） > 典型现象组合与时间演进特征",
+                "quote_span": "在汽蚀发生的初期阶段，驱动",
+                "char_start": 327,
+                "char_end": 340
+              },
+              {
+                "source_id": "metric:phase:0:cv_flow",
+                "target_kind": "measurement",
+                "target_label": "分段0 流量波动系数",
+                "quote_span": "流量波动系数: 0.49 %（分段0）",
+                "char_start": 0,
+                "char_end": 19
+              },
+              {
+                "source_id": "metric:phase:0:avg_press_out",
+                "target_kind": "measurement",
+                "target_label": "分段0 平均出口压力",
+                "quote_span": "平均出口压力: 0.312 MPa（分段0）",
+                "char_start": 0,
+                "char_end": 22
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N5",
+            "kind": "ACTION",
+            "claim": "安全前提优先：确认机组已按红线切机停运并切换备用泵，断开机泵主电源、执行挂牌上锁与能量隔离；轴承箱自然冷却至 50 ℃ 以下前严禁徒手触碰或开盖，严禁浇冷水激冷；拆检前关闭进出口隔离阀、开泵腔排液阀确认压力泄放至 0 MPa，处置时站侧面并佩戴面罩与隔热/防腐蚀手套。",
+            "parent_ids": [
+              "N2"
+            ],
+            "bindings": [
+              {
+                "source_id": "alarm:TAHH-101",
+                "target_kind": "alarm",
+                "target_label": "报警 TAHH-101",
+                "quote_span": "ISA-5.1 报警码 TAHH-101",
+                "char_start": 0,
+                "char_end": 20
+              },
+              {
+                "source_id": "flag:BEARING_TEMP_DE_TRIP",
+                "target_kind": "threshold_flag",
+                "target_label": "规则 BEARING_TEMP_DE_TRIP",
+                "quote_span": "驱动端温度超停机线",
+                "char_start": 33,
+                "char_end": 42
+              },
+              {
+                "source_id": "flag:VIB_DE_TRIP",
+                "target_kind": "threshold_flag",
+                "target_label": "规则 VIB_DE_TRIP",
+                "quote_span": "驱动端振动超国标停机线",
+                "char_start": 24,
+                "char_end": 35
+              },
+              {
+                "source_id": "step:step-1",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-1",
+                "quote_span": "完成上锁挂牌（LOTO）与能量隔离，防止意外启动",
+                "char_start": 28,
+                "char_end": 52
+              }
+            ],
+            "linked_step_id": "step-1"
+          },
+          {
+            "node_id": "N6",
+            "kind": "ACTION",
+            "claim": "隔离并确认冷却后，先核验驱动端温度与振动测点的安装状态与读数一致性，排除测点失真；随后人工盘车检查转动阻力与有无干磨卡阻，用便携测振仪与百分表复核轴承游隙和联轴器对中。",
+            "parent_ids": [
+              "N5"
+            ],
+            "bindings": [
+              {
+                "source_id": "step:step-2",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-2",
+                "quote_span": "待轴承箱温度回落并确认冷却后，再核验驱动端温度与振动传感器及安装状态，排除测点失真",
+                "char_start": 22,
+                "char_end": 63
+              },
+              {
+                "source_id": "manual:09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+                "target_kind": "manual_passage",
+                "target_label": "指南 自制离心泵诊断演示手册 > 驱动端轴承温振异常的排查",
+                "quote_span": "现场工程师应在隔离并确认冷却后核验传感器和安装状态，检查润滑油脂、轴承游隙及磨损证据",
+                "char_start": 226,
+                "char_end": 268
+              }
+            ],
+            "linked_step_id": "step-2"
+          },
+          {
+            "node_id": "N7",
+            "kind": "ACTION",
+            "claim": "在停机、断电挂牌、泄压并确认冷却前提下开盖检查：取样观察驱动端润滑脂是否干涸、发黑、乳化或夹带金属磨屑；测量轴承游隙并检查滚道剥落、保持架磨损；同步核查机械密封压盖、挡水甩油环与轴承端盖油封有无泄漏进液痕迹，以区分缺脂干磨、疲劳剥落与密封泄漏进液三条路径。",
+            "parent_ids": [
+              "N6",
+              "N4"
+            ],
+            "bindings": [
+              {
+                "source_id": "step:step-3",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-3",
+                "quote_span": "检查驱动端轴承润滑脂状态（是否干涸、乳化或变色）、轴承游隙及滚道磨损/剥落证据",
+                "char_start": 33,
+                "char_end": 72
+              },
+              {
+                "source_id": "manual:b7c04544a613306016f1f816f5c525c9#85d2e4bea4d222863a889badb610692c",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.4 故障三：机械密封动静环失效与辅助密封泄漏（SEAL_LEAK） > 典型现象组合与跨系统连带风险",
+                "quote_span": "混合了工艺液体的润滑脂迅速乳化丧失润滑性能",
+                "char_start": 212,
+                "char_end": 233
+              }
+            ],
+            "linked_step_id": "step-3"
+          },
+          {
+            "node_id": "N8",
+            "kind": "ACTION",
+            "claim": "调取停机前入口压力与流量 2 分钟 CV 波动率明细，核对有无压力扫动与流量大幅摆动等汽蚀脱流特征；同时核对非驱动端振动是否同步突破 5.0 mm/s、水力参数是否维持额定绿区，以区分单端轴承劣化与动不平衡/不对中方向，避免盲目拆箱。",
+            "parent_ids": [
+              "N4"
+            ],
+            "bindings": [
+              {
+                "source_id": "step:step-4",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-4",
+                "quote_span": "调取停机前入口压力与流量 2 分钟 CV 波动率记录，核对是否存在汽蚀脱流特征",
+                "char_start": 12,
+                "char_end": 51
+              },
+              {
+                "source_id": "step:step-5",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-5",
+                "quote_span": "核对非驱动端振动是否同步突破 5.0 mm/s 及水力参数是否维持额定绿区",
+                "char_start": 12,
+                "char_end": 49
+              },
+              {
+                "source_id": "manual:104ee15d4ac75fe5ee26ff8ce20ced28#d500902be661ad50a3c915d03ba1e05e",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.5 故障四：转子动不平衡与联轴器不对中 / 软脚（UNBALANCE_MISALIGNMENT） > 典型现象组合：双端同步超振与水力平稳的鲜明对比",
+                "quote_span": "两端振动同步突破 `5.0 mm/s` 红线",
+                "char_start": 165,
+                "char_end": 187
+              }
+            ],
+            "linked_step_id": "step-4"
+          },
+          {
+            "node_id": "N9",
+            "kind": "ACTION",
+            "claim": "更换轴承与密封后按规程复装：核查口环间隙、地脚软脚与联轴器对中，必要时对叶轮做 G6.3 级动平衡；补充检修与润滑记录、复测温振并完成责任工程师审核后，方可按现场规程决定是否恢复运行。",
+            "parent_ids": [
+              "N7",
+              "N8"
+            ],
+            "bindings": [
+              {
+                "source_id": "step:step-6",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-6",
+                "quote_span": "补充检修记录、润滑记录与现场测量数据，复测温振并完成责任工程师审核后，方可按现场规程决定是否恢复运行",
+                "char_start": 12,
+                "char_end": 62
+              },
+              {
+                "source_id": "manual:c9b157ac98ed7e3c833290baaf386ad1#1151600e5459158edbbcd1171026159e",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第八篇 叶轮口环修复、联轴器精细找正对中（双表法/激光法带算例）、管路阀门与电机联检 > 8.1 叶轮口环磨损间隙测量、更换与动平衡校正（G6.3） > 8.1.4 叶轮清理检查与 G6.3 级动平衡校正",
+                "quote_span": "必须送动平衡机做 G6.3 级（ISO 1940-1）动平衡",
+                "char_start": 310,
+                "char_end": 340
+              }
+            ],
+            "linked_step_id": "step-6"
+          }
+        ],
+        "assistant_reply": "本次为驱动端单端主导的温振同步越限跳机，最可能指向驱动端轴承润滑失效/损伤，但须先落实停机隔离与冷却，再经开盖检查区分缺脂干磨、疲劳剥落与密封泄漏进液。\n本窗口内驱动端轴承温度峰值达 86.4 ℃，已越过 80 ℃ 停机红线；驱动端振动峰值 5.41 mm/s，越过 4.50 mm/s 国标停机线；而非驱动端最高温度仅 53.3 ℃、最高振动 2.53 mm/s，呈明显单端主导特征。\n时间演进呈三段式恶化：前 30 分钟驱动端温度以约 0.74 ℃/min 缓慢爬升至 69.6 ℃，随后进入急剧恶化段，温升斜率升至 1.79 ℃/min、温度冲到 86.4 ℃、振动升至 5.41 mm/s，同时命中温度超停机线、温度急剧恶化、振动超停机线与驱动端振动主导四条规则，最终于 10:10 起进入跳机停运段。\n驱动端温度与振动同步飙升、非驱动端相对平稳，符合驱动端轴承及其润滑系统异常的候选故障模式；干涩啸叫与急剧温升提示润滑失效后金属干摩擦的可能，但仅凭温振同步升高不能断言具体损伤形式（缺脂干磨、疲劳剥落或密封泄漏进液乳化），须拆检确认。\n需并行排除两类混淆项：一是机械密封压盖泄漏沿轴窜入轴承箱使润滑脂乳化，同样会形成温度穿破 70 ℃ 再破 80 ℃ 并伴振动超 4.50 mm/s 的继发毁损链；二是汽蚀脱流，其初期两端轴承温度往往仍平稳而振动先抬升，故不能因振动高就急于拆轴承箱。本窗口运行段流量约 100 m³/h、出口压力 0.312 MPa、流量波动系数仅 0.49 %，水力侧基本平稳，汽蚀与动不平衡/不对中的可能性相对较低，但仍需以入口压力与短时波动率记录复核。\n安全前提优先：确认机组已按红线切机停运并切换备用泵，断开机泵主电源、执行挂牌上锁与能量隔离；轴承箱自然冷却至 50 ℃ 以下前严禁徒手触碰或开盖，严禁浇冷水激冷；拆检前关闭进出口隔离阀、开泵腔排液阀确认压力泄放至 0 MPa，处置时站侧面并佩戴面罩与隔热/防腐蚀手套。\n隔离并确认冷却后，先核验驱动端温度与振动测点的安装状态与读数一致性，排除测点失真；随后人工盘车检查转动阻力与有无干磨卡阻，用便携测振仪与百分表复核轴承游隙和联轴器对中。\n在停机、断电挂牌、泄压并确认冷却前提下开盖检查：取样观察驱动端润滑脂是否干涸、发黑、乳化或夹带金属磨屑；测量轴承游隙并检查滚道剥落、保持架磨损；同步核查机械密封压盖、挡水甩油环与轴承端盖油封有无泄漏进液痕迹，以区分缺脂干磨、疲劳剥落与密封泄漏进液三条路径。\n调取停机前入口压力与流量 2 分钟 CV 波动率明细，核对有无压力扫动与流量大幅摆动等汽蚀脱流特征；同时核对非驱动端振动是否同步突破 5.0 mm/s、水力参数是否维持额定绿区，以区分单端轴承劣化与动不平衡/不对中方向，避免盲目拆箱。\n更换轴承与密封后按规程复装：核查口环间隙、地脚软脚与联轴器对中，必要时对叶轮做 G6.3 级动平衡；补充检修与润滑记录、复测温振并完成责任工程师审核后，方可按现场规程决定是否恢复运行。",
+        "cited_refs": [
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_temp_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_temp_nde",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_nde",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "1114c78e3b9c46461db1b9350508088e#ae96026cbeaea7149c5b30f0ecc0247d",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "b7c04544a613306016f1f816f5c525c9#85d2e4bea4d222863a889badb610692c",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "6a761b7c004d92903c1dd2c6a8a20e05#a3e4bd97e013396cc92bdab082bc5f36",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "THRESHOLD",
+            "id": "BEARING_TEMP_DE_TRIP",
+            "locator": "data.threshold_flags"
+          },
+          {
+            "kind": "THRESHOLD",
+            "id": "VIB_DE_TRIP",
+            "locator": "data.threshold_flags"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "41df4895b8701f3ab819356107a51583#7d9f829d67810d657fcdd56d98d98364",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "104ee15d4ac75fe5ee26ff8ce20ced28#d500902be661ad50a3c915d03ba1e05e",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "c9b157ac98ed7e3c833290baaf386ad1#1151600e5459158edbbcd1171026159e",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "rule_review": {
+          "status": "ALIGNED",
+          "reviewer_model": "deepseek-flash",
+          "conflicts_with_hard_rules": [],
+          "flagged_node_ids": [],
+          "review_notes": [
+            "未发现硬性规则冲突，仅供现场核实后参考：N1/N2 引用的 86.4℃、5.41 mm/s、53.3℃、2.53 mm/s 及分段斜率、跳机段与实测/分段真值一致，未出现越线却宣称正常的表述；N5 已完整覆盖停机断电 LOTO、自然冷却至 50℃ 以下、严禁浇冷水激冷、关闭进出口阀泄压至 0 MPa 与站位防护等硬性前提。",
+            "需现场核实的前提：N4 中“流量约 100 m³/h、出口压力 0.312 MPa、CV 0.49%”取自分段0 运行段真值，而全窗口实测 avg_flow 约 80.0 m³/h、min_press_in 约 -0.005 MPa，已低于流量绿区下限 91 m³/h；建议明确该组水力数据的时间归属，并以入口压力与 2 分钟 CV 记录复核汽蚀脱流，避免以运行段数据代表全窗口。",
+            "N6 的“人工盘车”已置于隔离、断电挂牌与冷却确认之后，符合规程；现场执行时须再次确认主电源 LOTO 到位、泵腔压力为 0 MPa 且轴承箱温度低于 50℃ 后方可盘车或开盖，EPDM 密封件严禁使用矿物油类润滑。"
+          ]
+        },
+        "alert_severity": "DANGER"
+      }
+    ]
+  },
+  "archive": {
+    "archived_at": "2026-11-21T19:36:42",
+    "archive_sha256": "74eb3c44fe0e474962c45477d24e344e4f3f6eca459a1191da95fafa88b1c373",
+    "traceability": [
+      {
+        "kind": "ENGINEER_TEXT",
+        "id": "engineer_text",
+        "locator": "context.user_query"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "BEARING_TEMP_DE_RAMP_SLOW",
+        "locator": "data.threshold_flags @ 2026-09-15T09:30:00~2026-09-15T10:20:00"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "BEARING_TEMP_DE_WARN",
+        "locator": "data.threshold_flags @ 2026-09-15T09:30:00~2026-09-15T10:20:00"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "BEARING_TEMP_DE_TRIP",
+        "locator": "data.threshold_flags"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "BEARING_TEMP_DE_RAMP_SHARP",
+        "locator": "data.threshold_flags @ 2026-09-15T09:30:00~2026-09-15T10:20:00"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "VIB_DE_TRIP",
+        "locator": "data.threshold_flags"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "VIB_DE_DOMINANT",
+        "locator": "data.threshold_flags @ 2026-09-15T09:30:00~2026-09-15T10:20:00"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "total_points",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "phase_count",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_temp_de",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_vib_de",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_temp_nde",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_vib_nde",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "avg_flow",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "min_press_in",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "1114c78e3b9c46461db1b9350508088e#ae96026cbeaea7149c5b30f0ecc0247d",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "47e54b23c1d374e8e7589d5170129da9#81be7e7c68afb0a73438929aab6f028d",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "47e54b23c1d374e8e7589d5170129da9#6ce4830c9cef2c908542e7f14f37eaf9",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "b7c04544a613306016f1f816f5c525c9#85d2e4bea4d222863a889badb610692c",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "6a761b7c004d92903c1dd2c6a8a20e05#a3e4bd97e013396cc92bdab082bc5f36",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "4715e63eb972f9c3891f6b0bf23a10f4#b2a847078c862b626779df6cfdbaafe7",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "c9b157ac98ed7e3c833290baaf386ad1#1151600e5459158edbbcd1171026159e",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "104ee15d4ac75fe5ee26ff8ce20ced28#d500902be661ad50a3c915d03ba1e05e",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "7ad644ed410b07f723014befef874d6c#4d92df1c630532acd89f5735509bb27c",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "41df4895b8701f3ab819356107a51583#7d9f829d67810d657fcdd56d98d98364",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "OTHER",
+        "id": "aed1b7d2367f8001899c09a0b45552152292f85fff4ddbc90cecf213b988e209",
+        "locator": "SQLite diagnosis_artifacts"
+      },
+      {
+        "kind": "OTHER",
+        "id": "ebc7c085a194405c72ed44125000397b8b1820bbd2c725110072ae11c06a1692",
+        "locator": "SQLite diagnosis_artifacts"
+      },
+      {
+        "kind": "RULE",
+        "id": "alert:8649c4e9c10d5a36",
+        "locator": "rules/safety_notice.py"
+      }
+    ]
+  },
+  "workflow": {
+    "schema_version": "5.0",
+    "degraded_steps": [],
+    "evidence_sources": [
+      "ENGINEER_TEXT",
+      "DATA",
+      "MANUAL"
+    ],
+    "evidence_refs": [
+      {
+        "kind": "ENGINEER_TEXT",
+        "id": "engineer_text",
+        "locator": "context.user_query"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "BEARING_TEMP_DE_RAMP_SLOW",
+        "locator": "data.threshold_flags"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "BEARING_TEMP_DE_WARN",
+        "locator": "data.threshold_flags"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "BEARING_TEMP_DE_TRIP",
+        "locator": "data.threshold_flags"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "BEARING_TEMP_DE_RAMP_SHARP",
+        "locator": "data.threshold_flags"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "VIB_DE_TRIP",
+        "locator": "data.threshold_flags"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "VIB_DE_DOMINANT",
+        "locator": "data.threshold_flags"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "total_points",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "phase_count",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_temp_de",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_vib_de",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_temp_nde",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_vib_nde",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "avg_flow",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "min_press_in",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "1114c78e3b9c46461db1b9350508088e#ae96026cbeaea7149c5b30f0ecc0247d",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "47e54b23c1d374e8e7589d5170129da9#81be7e7c68afb0a73438929aab6f028d",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "47e54b23c1d374e8e7589d5170129da9#6ce4830c9cef2c908542e7f14f37eaf9",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "b7c04544a613306016f1f816f5c525c9#85d2e4bea4d222863a889badb610692c",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "6a761b7c004d92903c1dd2c6a8a20e05#a3e4bd97e013396cc92bdab082bc5f36",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "4715e63eb972f9c3891f6b0bf23a10f4#b2a847078c862b626779df6cfdbaafe7",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "c9b157ac98ed7e3c833290baaf386ad1#1151600e5459158edbbcd1171026159e",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "104ee15d4ac75fe5ee26ff8ce20ced28#d500902be661ad50a3c915d03ba1e05e",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "7ad644ed410b07f723014befef874d6c#4d92df1c630532acd89f5735509bb27c",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "41df4895b8701f3ab819356107a51583#7d9f829d67810d657fcdd56d98d98364",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      }
+    ],
+    "evidence_summary": "{\"engineer\": \"早班期间驱动端轴承箱温度急剧攀升突破80℃并触发TAHH-101，同时驱动端振动超标触发VAHH-102，出现干涩啸叫后紧急跳机停运，用户请求评估故障及安全处置。\", \"data_status\": \"OK\", \"flags\": [\"BEARING_TEMP_DE_RAMP_SLOW\", \"BEARING_TEMP_DE_WARN\", \"BEARING_TEMP_DE_TRIP\", \"BEARING_TEMP_DE_RAMP_SHARP\", \"VIB_DE_TRIP\", \"VIB_DE_DOMINANT\"], \"descriptions\": [\"驱动端温度自 09:31 起持续爬升，09:30~10:00:45 段斜率约 0.74 ℃/min，随后在 10:01:05~10:09:55 段加速至 1.79 ℃/min，峰值达 86.4 ℃。\", \"驱动端温度在 10:00:50~10:00:55 越过预警线，随后在 10:01:05~10:09:55 越过停机线，最高 86.4 ℃。\", \"驱动端振动在 10:01:05~10:09:55 越过国标停机线，峰值 5.41 mm/s，同段非驱动端振动最高仅 2.53 mm/s。\", \"10:01:05~10:09:55 段驱动端温度与振动同步上升（温度斜率 1.79 ℃/min、振动斜率 0.25 mm/s/min），电机电流均值也由 22.51 A 升至 23.49 A。\", \"窗口内先后出现 TAH-101、TAHH-101、VAH-102、VAHH-102 四个报警码，与温度、振动指标越限同时存在。\", \"10:10:00 起进入停机状态，流量降至均值 0.86 m³/h、出口压力降至 0.004 MPa、电机电流降至 0.23 A，驱动端温度自峰值回落至 79.6 ℃。\"], \"vision\": \"无图片：未提供现场图片，跳过视觉分析\"}",
+    "issues": []
+  }
+}

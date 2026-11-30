@@ -1,4 +1,4 @@
-"""Step 4 手册 / RAG 状态。"""
+"""手册向量检索与规程提炼状态。"""
 
 from __future__ import annotations
 
@@ -18,7 +18,9 @@ class ManualEvidence(StateModel):
     page: int = 0
     quote: str = ""
     score: float = 0.0
-    channel: Literal["DENSE", "BM25", "HYBRID", "KEYWORD"] = "HYBRID"
+    channel: Literal["DENSE", "BM25", "HYBRID"] = "DENSE"
+    locator: str = ""
+    rerank_score: float | None = None
 
 
 class ProcedureRequirement(StateModel):
@@ -29,24 +31,41 @@ class ProcedureRequirement(StateModel):
 
 
 class RecommendedAction(StateModel):
-    """基于证据形成的建议动作。
-
-    建议动作不等于安全放行；是否允许执行仍由 Safety Guard 裁决。
-    """
+    """基于手册证据提炼的参考处置建议；智能助理意见仅供参考。"""
 
     action: str = ""
     priority: Literal["LOW", "MEDIUM", "HIGH"] = "MEDIUM"
     source_ref: EvidenceRef
 
 
+class ManualSynthesis(StateModel):
+    """模型规程提炼输出，不含检索状态或安全裁决。"""
+
+    mechanism: str
+    requirements: list[ProcedureRequirement] = Field(default_factory=list)
+    actions: list[RecommendedAction] = Field(default_factory=list)
+
+
 class ManualState(StateModel):
-    """Step 4 Manual Agent 输出。"""
+    """Manual Agent 输出状态。"""
 
     status: ManualStatus = "PENDING"
     evidences: list[ManualEvidence] = Field(default_factory=list)
     mechanism: str = ""
     requirements: list[ProcedureRequirement] = Field(default_factory=list)
     actions: list[RecommendedAction] = Field(default_factory=list)
+    error: str = ""
+    query: str = ""
+    sub_questions: list[str] = Field(default_factory=list)
+    refused_queries: list[str] = Field(default_factory=list)
+    retrieval_rounds: int = 0
+    reranked: bool = False
+    reviewed: bool = False
+    degraded: bool = False
+    generation_status: Literal["PENDING", "OK", "FAILED", "SKIPPED"] = "PENDING"
+    embedding_model: str = ""
+    reranker_model: str = ""
+    retrieval_artifact_id: str = ""
 
 
 __all__ = [
@@ -54,4 +73,5 @@ __all__ = [
     "ManualState",
     "ProcedureRequirement",
     "RecommendedAction",
+    "ManualSynthesis",
 ]

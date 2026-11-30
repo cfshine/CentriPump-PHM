@@ -18,7 +18,7 @@
 
 from __future__ import annotations
 
-from src.schemas.state import DiagnosisState
+from src.schemas.state import VisionAgentState
 from src.sub_agents.vision_agent.vision_models import VisionImage
 from src.sub_agents.vision_agent.image_io import (
     detect_content_type,
@@ -31,7 +31,7 @@ from src.sub_agents.vision_agent.vision_client import understand_image
 from src.sub_agents.vision_agent.vision_compose import ref_label
 
 
-def analyze_one(ref: str, state: DiagnosisState) -> VisionImage:
+def analyze_one(ref: str, state: VisionAgentState) -> VisionImage:
     """单张图的完整处理管道（纯函数、不写 State）。
 
     参数：

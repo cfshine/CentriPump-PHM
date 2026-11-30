@@ -1,7 +1,7 @@
-#utils/math.py
+"""时序分段统计与确定性阈值规则判定（全部阈值唯一引自 rules/thresholds.py）。"""
+
 import pandas as pd
 import numpy as np
-# ★ 全部数值判据来自 rules/thresholds.py（唯一出处），本文件不再出现魔法数字
 from rules.thresholds import (
     CURRENT_HIGH_A,
     CURRENT_LOW_A,
@@ -115,11 +115,17 @@ def _judge_flags(phases: list[dict]) -> list[str]:
         st = ph["slope_temp_de"]
         max_temp = ph["max_temp_de"]
 
-        # 温度绝对值判据（无条件触发）
+        # 温度绝对值判据（驱动端与非驱动端均做无条件触发检查）
         if _ge(max_temp, TEMP_TRIP_C):
             hits.append("BEARING_TEMP_DE_TRIP")
         elif _ge(max_temp, TEMP_WARN_C):
             hits.append("BEARING_TEMP_DE_WARN")
+
+        max_temp_nde = ph.get("max_temp_nde")
+        if _ge(max_temp_nde, TEMP_TRIP_C):
+            hits.append("BEARING_TEMP_NDE_TRIP")
+        elif _ge(max_temp_nde, TEMP_WARN_C):
+            hits.append("BEARING_TEMP_NDE_WARN")
 
         # 温度斜率判据（带上下文约束）
         slope_judge_enabled = (

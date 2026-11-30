@@ -25,7 +25,7 @@
 
 用法：
 
-    from query_rewrite import rewrite_query, rewrite_to_list, format_sub_questions
+    from .query_rewrite import rewrite_query, rewrite_to_list, format_sub_questions
 
     # 结构化：还带每条子问题的意图与关键词，便于排查重写质量
     result = rewrite_query("HCP-80-50-200A 泵组报警了，噪声大还振动，怎么排查？平时维护注意什么？")
@@ -57,7 +57,7 @@ from langchain_core.runnables import Runnable
 # `SubQuestion` / `RewriteOutput` 定义在 manual_llm.py（它们是提示词的机器可读形式，
 # 必须和 SYSTEM_PROMPT 一起改），这里 import 进来有两个作用：一是本模块自己要用，
 # 二是让既有调用方 `from query_rewrite import SubQuestion` 继续可用（re-export）。
-from manual_llm import (
+from .manual_llm import (
     DEFAULT_MAX_SUB_QUESTIONS,
     DEFAULT_REWRITE_ATTEMPTS,
     HARD_MAX_SUB_QUESTIONS,
@@ -222,7 +222,10 @@ def rewrite_query(
         subs = _clean_sub_questions(output.sub_questions, max_sub_questions, query)
         if not subs:
             raise ValueError("模型没有产出有效的子问题")
-    except Exception as exc:  # noqa: BLE001 —— 失败要降级，不能打断整条链路
+    except Exception as exc:  # noqa: BLE001 —— 失败要降级，但致命系统错误直接熔断
+        from src.utils.llm_errors import raise_if_fatal
+
+        raise_if_fatal(exc)
         elapsed_ms = (time.perf_counter() - started) * 1000
         print(f"[WARN] 查询重写失败（{type(exc).__name__}: {exc}），本次按原查询直接检索")
         return _degraded(query, f"{type(exc).__name__}: {exc}", elapsed_ms)

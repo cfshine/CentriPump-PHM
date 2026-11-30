@@ -45,6 +45,8 @@ class VisionState(StateModel):
     status: VisionStatus = "PENDING"
     findings: list[VisionFinding] = Field(default_factory=list)
     summary: str = ""
+    failed_images: list[str] = Field(default_factory=list)
+    artifact_ids: list[str] = Field(default_factory=list)
 
 
 __all__ = ["VisionFinding", "VisionState", "confidence_from_score"]

@@ -16,9 +16,9 @@ import io
 from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import urlopen
-# 请求体留余量：DeepSeek 限制 48 MiB，这里把单图压到数 MB
-DEFAULT_MAX_SIDE = 2048
-DEFAULT_MAX_BYTES = 8_000_000
+# 请求体留余量并控制多模态视觉编码耗时：把单图边长压到 1024px、2MB 以内
+DEFAULT_MAX_SIDE = 1024
+DEFAULT_MAX_BYTES = 2_000_000
 
 def _pil_image():
     """延迟取 Pillow 的 ``Image`` 类（本模块唯一的第三方图像依赖）。

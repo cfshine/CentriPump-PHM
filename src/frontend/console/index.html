@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-appearance="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CentriPump PHM 控制台</title>
+  <link rel="stylesheet" href="/tokens.css" />
+  <link rel="stylesheet" href="/console/console.css" />
+</head>
+<body>
+  <div class="console-shell" id="console-shell">
+    <!-- 顶部主导航栏 -->
+    <header class="console-topbar">
+      <div class="topbar-left">
+        <div class="brand-block">
+          <strong>CentriPump</strong>
+          <span class="version-tag num" id="console-version">v0.30.0</span>
+        </div>
+        <nav class="primary-tabs" aria-label="主界面导航">
+          <button type="button" class="top-tab" id="nav-tickets" data-view="tickets" aria-current="page">
+            <span>工单</span>
+            <span class="nav-badge num" id="nav-alert-badge" hidden>0</span>
+          </button>
+          <button type="button" class="top-tab" id="nav-devices" data-view="devices">
+            <span>设备</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="source-pill" id="topbar-source-pill">真实接口</button>
+        <button type="button" class="btn-secondary btn-sm" id="sound-toggle-btn" aria-pressed="false">声音关</button>
+        <button type="button" class="btn-secondary btn-sm" id="theme-toggle-btn" aria-pressed="false">深色</button>
+        <button type="button" class="top-tab" id="nav-settings" data-view="settings">
+          <span>设置</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="console-main">
+      <!-- ==================== 界面 1：工单 ==================== -->
+      <section class="console-pane" id="pane-tickets" data-view="tickets" aria-label="工单">
+        <div class="pane-toolbar">
+          <div class="toolbar-meta">
+            <span class="status-pill num" id="tickets-status-pill">检查中</span>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn-secondary" id="toggle-resolved-btn" aria-pressed="false">含已消除</button>
+            <button type="button" class="btn-primary" id="open-report-btn">上报</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" id="tickets-table-wrap">
+          <table class="console-table" id="tickets-table">
+            <thead id="tickets-thead"></thead>
+            <tbody id="tickets-tbody"></tbody>
+          </table>
+          <div class="empty-panel" id="tickets-empty" hidden>
+            <strong>无工单</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 界面 2：设备 ==================== -->
+      <section class="console-pane" id="pane-devices" data-view="devices" aria-label="设备" hidden>
+        <div class="pane-toolbar">
+          <div class="device-bar-left">
+            <div class="device-switcher">
+              <span class="status-dot" id="device-dot" aria-hidden="true"></span>
+              <select id="device-select" class="device-select-clean num" aria-label="设备"></select>
+            </div>
+            <span class="device-meta num" id="device-live-readout">—</span>
+          </div>
+
+          <div class="toolbar-actions">
+            <div class="chip-group" id="scada-channel-filters" role="group" aria-label="通道"></div>
+            <button type="button" class="btn-secondary" id="charts-reset-live-btn">恢复实时</button>
+          </div>
+        </div>
+
+        <div class="charts-grid" id="device-charts-grid"></div>
+      </section>
+
+      <!-- ==================== 界面 3：设置 ==================== -->
+      <section class="console-pane" id="pane-settings" data-view="settings" aria-label="设置" hidden>
+        <div class="settings-tabs" id="settings-tabs" role="tablist" aria-label="设置分类">
+          <button type="button" class="chip" data-stab="datasource" role="tab" aria-selected="true">数据接入</button>
+          <button type="button" class="chip" data-stab="mobile" role="tab" aria-selected="false">终端连接</button>
+          <button type="button" class="chip" data-stab="assistant" role="tab" aria-selected="false">智能助理</button>
+        </div>
+
+        <!-- 子页签 1：数据接入 -->
+        <div class="settings-subpane" id="stab-datasource" data-stab="datasource">
+          <div class="panel-card">
+            <div class="card-head">
+              <h2>数据源</h2>
+              <div class="mode-switch" id="datasource-mode-switch" role="group" aria-label="数据源">
+                <button type="button" data-dsmode="REAL" aria-pressed="true">真实接口</button>
+                <button type="button" data-dsmode="SIMULATOR" aria-pressed="false">测试工具</button>
+              </div>
+            </div>
+            <p class="form-msg" id="datasource-msg" hidden></p>
+
+            <div class="card-divider"></div>
+
+            <div class="card-head">
+              <h2>默认范围</h2>
+              <div class="form-inline-row">
+                <div class="chip-group" id="default-window-presets" role="group" aria-label="默认范围">
+                  <button type="button" class="chip" data-winmin="5">5分钟</button>
+                  <button type="button" class="chip" data-winmin="15">15分钟</button>
+                  <button type="button" class="chip" data-winmin="60">1小时</button>
+                  <button type="button" class="chip" data-winmin="360">6小时</button>
+                  <button type="button" class="chip" data-winmin="720">12小时</button>
+                </div>
+                <label class="inline-field" for="default-window-minutes">
+                  <span>分钟</span>
+                  <input type="number" id="default-window-minutes" class="num" min="1" max="1440" value="15" />
+                </label>
+                <button type="button" class="btn-primary" id="save-display-settings-btn">保存</button>
+              </div>
+            </div>
+            <p class="form-msg" id="display-settings-msg" hidden></p>
+          </div>
+
+          <!-- 模式 A：真实接口 -->
+          <div id="real-interface-panel">
+            <div class="two-col-grid">
+              <div class="panel-card">
+                <h2>时序数据库</h2>
+                <div class="form-stack">
+                  <label class="field" for="real-db-url">
+                    <span>连接串 / 路径</span>
+                    <input type="text" id="real-db-url" class="num" placeholder="SQLite / postgresql://..." />
+                  </label>
+                  <div class="form-row-2">
+                    <label class="field" for="real-db-table">
+                      <span>表名</span>
+                      <input type="text" id="real-db-table" class="num" value="scada_telemetry" />
+                    </label>
+                    <label class="field" for="real-db-interval">
+                      <span>周期 (秒)</span>
+                      <input type="number" id="real-db-interval" class="num" min="2" max="3600" value="5" />
+                    </label>
+                  </div>
+                  <div class="toolbar-actions">
+                    <button type="button" class="btn-secondary" id="real-db-probe-btn">探测</button>
+                    <button type="button" class="btn-primary" id="real-db-import-btn" hidden>导入选中</button>
+                  </div>
+                  <div class="probe-result-box" id="real-db-probe-box" hidden></div>
+                </div>
+              </div>
+
+              <div class="panel-card">
+                <h2>HTTP 接口</h2>
+                <div class="form-stack">
+                  <label class="field" for="real-http-url">
+                    <span>URL</span>
+                    <input type="text" id="real-http-url" class="num" placeholder="http://..." />
+                  </label>
+                  <div class="form-row-2">
+                    <label class="field" for="real-http-header">
+                      <span>鉴权头</span>
+                      <input type="text" id="real-http-header" class="num" value="Authorization" />
+                    </label>
+                    <label class="field" for="real-http-token">
+                      <span>密钥 / Token</span>
+                      <input type="text" id="real-http-token" class="num" autocomplete="off" />
+                    </label>
+                  </div>
+                  <div class="form-row-2">
+                    <label class="field" for="real-http-poll-sec">
+                      <span>周期 (秒)</span>
+                      <input type="number" id="real-http-poll-sec" class="num" min="2" max="3600" value="5" />
+                    </label>
+                    <label class="checkbox-field" for="real-http-enabled">
+                      <input type="checkbox" id="real-http-enabled" />
+                      <span>定时拉取</span>
+                    </label>
+                  </div>
+                  <div class="toolbar-actions">
+                    <button type="button" class="btn-primary" id="real-http-save-btn">保存并测试</button>
+                    <span class="muted num" id="real-http-status"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="card-head">
+                <h2>设备台账</h2>
+                <div class="toolbar-actions">
+                  <button type="button" class="btn-secondary" id="sync-all-devices-btn">全部同步</button>
+                  <button type="button" class="btn-primary" id="add-device-btn">新增</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="console-table" id="reg-devices-table">
+                  <thead>
+                    <tr>
+                      <th>位号</th>
+                      <th>名称 / 位置</th>
+                      <th>模式</th>
+                      <th>数据源 / 同步</th>
+                      <th>点数</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reg-devices-tbody"></tbody>
+                </table>
+                <p class="empty-hint" id="reg-devices-empty" hidden>无设备</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 模式 B：测试工具 -->
+          <div class="panel-card" id="sim-connect-box" hidden>
+            <h2>测试工具</h2>
+            <div class="form-inline-row">
+              <label class="inline-field" for="sim-port-start">
+                <span>端口起</span>
+                <input type="number" id="sim-port-start" class="num" min="1024" max="65535" value="8768" />
+              </label>
+              <label class="inline-field" for="sim-port-end">
+                <span>止</span>
+                <input type="number" id="sim-port-end" class="num" min="1024" max="65535" value="8778" />
+              </label>
+              <button type="button" class="btn-primary" id="scan-sim-btn">扫描接入</button>
+            </div>
+            <div class="sim-status-row num" id="sim-status-card">未连接</div>
+          </div>
+        </div>
+
+        <!-- 子页签 2：终端连接 -->
+        <div class="settings-subpane" id="stab-mobile" data-stab="mobile" hidden>
+          <div class="two-col-grid">
+            <div class="panel-card">
+              <h2>扫码配对</h2>
+              <div class="qr-row">
+                <div class="qr-card">
+                  <div class="qr-box" id="pair-qr-box"></div>
+                  <span>扫码配对</span>
+                </div>
+                <div class="qr-card">
+                  <div class="qr-box" id="apk-qr-box"></div>
+                  <span id="apk-qr-caption">安卓 APK</span>
+                </div>
+              </div>
+              <div class="kv-list" id="lan-kv-list"></div>
+              <div class="toolbar-actions">
+                <button type="button" class="btn-secondary" id="toggle-key-btn">显示密钥</button>
+                <button type="button" class="btn-secondary" id="copy-pair-btn">复制链接</button>
+                <button type="button" class="btn-secondary" id="open-rotate-dialog-btn">更换密钥</button>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="card-head">
+                <h2>已接入终端</h2>
+                <button type="button" class="btn-secondary btn-sm" id="prune-sessions-btn" hidden>清理</button>
+              </div>
+              <div class="table-wrap">
+                <table class="console-table" id="sessions-table">
+                  <thead>
+                    <tr>
+                      <th>终端</th>
+                      <th>IP</th>
+                      <th>状态</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sessions-tbody"></tbody>
+                </table>
+                <p class="empty-hint" id="sessions-empty" hidden>无终端</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 子页签 3：智能助理 -->
+        <div class="settings-subpane" id="stab-assistant" data-stab="assistant" hidden>
+          <div class="panel-card">
+            <div class="card-head">
+              <h2>后台状态</h2>
+              <button type="button" class="btn-secondary" id="export-logs-btn">导出 CSV</button>
+            </div>
+            <div class="metrics-strip num" id="assistant-kv-list"></div>
+          </div>
+
+          <div class="panel-card" id="llm-config-card">
+            <div class="card-head">
+              <h2 id="llm-config-title">模型接口</h2>
+              <span class="status-pill num" id="llm-active-pill">未配置</span>
+            </div>
+
+            <div class="chip-group llm-provider-chips" id="llm-provider-chips" role="group" aria-label="模型厂商"></div>
+
+            <div class="card-divider"></div>
+
+            <form
+              id="llm-provider-form"
+              class="llm-provider-form"
+              method="POST"
+              action="/api/console/settings/llm"
+              aria-labelledby="llm-config-title"
+              novalidate
+            >
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="llm-base-url">Base URL <span aria-hidden="true">*</span></label>
+                  <input
+                    type="url"
+                    id="llm-base-url"
+                    name="base_url"
+                    class="num"
+                    required
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    enterkeyhint="next"
+                    aria-invalid="false"
+                    data-error="llm-base-url-error"
+                  />
+                  <span id="llm-base-url-error" class="field-error-msg">需填写 http:// 或 https:// 开头的接口地址</span>
+                </div>
+
+                <div class="field">
+                  <label for="llm-api-key" id="llm-api-key-label">API Key</label>
+                  <div class="secret-input-wrap">
+                    <input
+                      type="password"
+                      id="llm-api-key"
+                      name="api_key"
+                      class="num"
+                      autocomplete="new-password"
+                      autocorrect="off"
+                      autocapitalize="none"
+                      spellcheck="false"
+                      enterkeyhint="next"
+                      aria-invalid="false"
+                    />
+                    <button
+                      type="button"
+                      class="btn-secondary btn-sm secret-toggle-btn"
+                      id="llm-key-toggle"
+                      aria-pressed="false"
+                      aria-label="显示密钥"
+                    >显示</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="llm-model">推理模型 <span aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="llm-model"
+                    name="model"
+                    class="num"
+                    required
+                    list="llm-model-options"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    enterkeyhint="next"
+                    aria-invalid="false"
+                    data-error="llm-model-error"
+                  />
+                  <datalist id="llm-model-options"></datalist>
+                  <span id="llm-model-error" class="field-error-msg">请填写推理模型名称</span>
+                </div>
+
+                <div class="field">
+                  <label for="llm-vision-model">视觉模型</label>
+                  <input
+                    type="text"
+                    id="llm-vision-model"
+                    name="vision_model"
+                    class="num"
+                    list="llm-vision-options"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    enterkeyhint="done"
+                    aria-invalid="false"
+                  />
+                  <datalist id="llm-vision-options"></datalist>
+                </div>
+              </div>
+
+              <div class="toolbar-actions llm-form-actions">
+                <button type="submit" class="btn-primary" id="llm-save-activate-btn">保存并启用</button>
+                <button type="button" class="btn-secondary" id="llm-save-only-btn">仅保存</button>
+                <button type="button" class="btn-secondary" id="llm-test-btn">测试连接</button>
+                <button type="button" class="btn-secondary" id="llm-reset-url-btn">默认地址</button>
+                <button type="button" class="btn-danger" id="llm-clear-key-btn" hidden>清除密钥</button>
+              </div>
+              <p class="form-msg" id="llm-config-msg" role="status" aria-live="polite" hidden></p>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h2>交互记录</h2>
+            <div class="table-wrap">
+              <table class="console-table" id="archives-table">
+                <thead>
+                  <tr>
+                    <th>时间 / ID</th>
+                    <th>设备</th>
+                    <th>摘要</th>
+                    <th>结论</th>
+                    <th>轮次</th>
+                  </tr>
+                </thead>
+                <tbody id="archives-tbody"></tbody>
+              </table>
+              <p class="empty-hint" id="archives-empty" hidden>无记录</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 右键菜单 -->
+  <div class="chart-context-menu" id="chart-context-menu" role="menu" hidden>
+    <button type="button" role="menuitem" data-cact="sync-all">同步全部图表</button>
+    <button type="button" role="menuitem" data-cact="metrics">查看指标</button>
+    <button type="button" role="menuitem" data-cact="reset-axis">演化轴归位</button>
+    <button type="button" role="menuitem" data-cact="live-one">此图实时</button>
+    <button type="button" role="menuitem" data-cact="live-all">全部实时</button>
+  </div>
+
+  <!-- 1 层非模态实时浮窗：单图计算指标（随 SSE 与拖动演化轴实时计算） -->
+  <dialog class="console-dialog dialog-live-panel" id="channel-metrics-dialog" aria-labelledby="cm-title">
+    <header class="dialog-header">
+      <h2 id="cm-title">通道指标</h2>
+      <button type="button" class="icon-btn" id="close-cm-btn" aria-label="关闭">✕</button>
+    </header>
+    <div class="dialog-body">
+      <p class="muted num" id="cm-range-label"></p>
+      <div class="cm-grid num" id="cm-grid"></div>
+    </div>
+  </dialog>
+
+  <!-- 1 层弹窗：人工上报 -->
+  <dialog class="console-dialog" id="report-dialog" closedby="any" aria-labelledby="report-title">
+    <header class="dialog-header">
+      <h2 id="report-title">人工上报</h2>
+      <button type="button" class="icon-btn" id="close-report-btn" aria-label="关闭">✕</button>
+    </header>
+    <form class="dialog-body" id="report-form">
+      <label class="field" for="rep-device">
+        <span>设备位号</span>
+        <input type="text" id="rep-device" autofocus required list="known-device-options" />
+        <datalist id="known-device-options"></datalist>
+      </label>
+      <div class="form-row-2">
+        <label class="field" for="rep-severity">
+          <span>严重程度</span>
+          <select id="rep-severity">
+            <option value="CRITICAL">严重</option>
+            <option value="WARNING">警告</option>
+          </select>
+        </label>
+        <label class="field" for="rep-reporter">
+          <span>上报人</span>
+          <input type="text" id="rep-reporter" value="值班安全员" />
+        </label>
+      </div>
+      <label class="field" for="rep-title">
+        <span>异常描述</span>
+        <input type="text" id="rep-title" required />
+      </label>
+      <label class="field" for="rep-detail">
+        <span>补充说明</span>
+        <textarea id="rep-detail" rows="2"></textarea>
+      </label>
+      <p class="form-error" id="report-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-secondary" id="cancel-report-btn">取消</button>
+        <button type="submit" class="btn-primary">提交</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 1 层弹窗：单台真实设备编辑 -->
+  <dialog class="console-dialog" id="device-reg-dialog" closedby="any" aria-labelledby="devreg-title">
+    <header class="dialog-header">
+      <h2 id="devreg-title">设备配置</h2>
+      <button type="button" class="icon-btn" id="close-devreg-btn" aria-label="关闭">✕</button>
+    </header>
+    <form class="dialog-body" id="device-reg-form">
+      <div class="form-row-2">
+        <label class="field" for="reg-device-id">
+          <span>设备位号</span>
+          <input type="text" id="reg-device-id" autofocus required />
+        </label>
+        <label class="field" for="reg-display-name">
+          <span>设备名称</span>
+          <input type="text" id="reg-display-name" />
+        </label>
+      </div>
+      <div class="form-row-2">
+        <label class="field" for="reg-location">
+          <span>安装位置</span>
+          <input type="text" id="reg-location" />
+        </label>
+        <label class="field" for="reg-op-mode">
+          <span>运行模式</span>
+          <select id="reg-op-mode">
+            <option value="ACTIVE">正常监测</option>
+            <option value="MAINTENANCE">检修挂牌</option>
+            <option value="STANDBY">备用停机</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-row-2">
+        <label class="field" for="reg-source-url">
+          <span>数据库地址</span>
+          <input type="text" id="reg-source-url" placeholder="SQLite / postgresql://..." />
+        </label>
+        <label class="field" for="reg-source-table">
+          <span>源数据表名</span>
+          <input type="text" id="reg-source-table" value="scada_telemetry" />
+        </label>
+      </div>
+      <div class="form-row-2">
+        <label class="field" for="reg-sync-interval">
+          <span>周期 (秒)</span>
+          <input type="number" id="reg-sync-interval" min="2" max="3600" value="5" />
+        </label>
+        <label class="checkbox-field" for="reg-sync-enabled">
+          <input type="checkbox" id="reg-sync-enabled" />
+          <span>定时增量拉取</span>
+        </label>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn-secondary" id="test-db-conn-btn">测试连接</button>
+        <span class="muted num" id="test-db-status"></span>
+      </div>
+      <p class="form-error" id="devreg-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-secondary" id="cancel-devreg-btn">取消</button>
+        <button type="submit" class="btn-primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 1 层弹窗：更换密钥 -->
+  <dialog class="console-dialog" id="rotate-dialog" closedby="any" aria-labelledby="rotate-title">
+    <header class="dialog-header">
+      <h2 id="rotate-title">更换密钥</h2>
+      <button type="button" class="icon-btn" id="close-rotate-btn" aria-label="关闭">✕</button>
+    </header>
+    <div class="dialog-body">
+      <label class="field" for="custom-key-input">
+        <span>新密钥</span>
+        <input type="text" id="custom-key-input" class="num" autocomplete="off" placeholder="留空自动生成" />
+      </label>
+      <p class="form-error" id="rotate-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-secondary" id="cancel-rotate-btn" autofocus>取消</button>
+        <button type="button" class="btn-danger" id="confirm-rotate-btn">确认</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 1 层弹窗：手机诊断存档详情 -->
+  <dialog class="console-dialog dialog-wide" id="archive-detail-dialog" closedby="any" aria-labelledby="arcdet-title">
+    <header class="dialog-header">
+      <h2 id="arcdet-title">诊断存档详情</h2>
+      <button type="button" class="icon-btn" id="close-arcdet-btn" aria-label="关闭">✕</button>
+    </header>
+    <div class="dialog-body" id="archive-detail-body"></div>
+  </dialog>
+
+  <!-- 测试模式专属圆形线画工具箱按钮 + 1 层展开控制面板（真实模式下严格隐藏） -->
+  <div class="sim-floating-widget" id="sim-floating-widget" hidden>
+    <section class="simw-panel" id="simw-panel" aria-label="测试工具箱控制面板" hidden>
+      <header class="simw-head">
+        <strong>测试工具箱</strong>
+        <button type="button" class="icon-btn btn-sm" id="simw-close-btn" aria-label="关闭测试工具箱">✕</button>
+      </header>
+      <div class="simw-body" id="simw-body">
+        <div class="simw-section">
+          <div class="simw-row-between">
+            <span class="simw-section-label">事件演进预设</span>
+            <button type="button" class="btn-secondary btn-sm" id="simw-reset-btn">重置</button>
+          </div>
+          <div class="simw-chips" id="simw-scenario-chips"></div>
+        </div>
+        <div class="simw-section">
+          <span class="simw-section-label">外部系统报警预设</span>
+          <div class="simw-chips" id="simw-sis-chips"></div>
+          <div class="simw-active-sis" id="simw-active-sis"></div>
+        </div>
+        <p class="muted num simw-msg" id="simw-msg" hidden></p>
+      </div>
+    </section>
+
+    <button
+      type="button"
+      class="simw-fab"
+      id="simw-fab"
+      aria-label="测试工具箱"
+      aria-expanded="false"
+      aria-controls="simw-panel"
+      title="测试工具箱（点击展开，可拖动）"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+        <rect x="3" y="7" width="18" height="13" rx="2" />
+        <path d="M3 12h18" />
+        <path d="M10 12v2.5h4V12" />
+      </svg>
+      <span class="simw-fab-dot" id="simw-fab-dot" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <script type="module" src="/console/console.js"></script>
+</body>
+</html>

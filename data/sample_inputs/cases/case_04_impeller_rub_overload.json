@@ -1,0 +1,111 @@
+{
+  "context": {
+    "trace_id": "case-04-impeller-rub-overload",
+    "device_id": "PUMP-IS100-80-160-01",
+    "start_time": "2026-09-15T15:00:00",
+    "end_time": "2026-09-15T15:40:00",
+    "alarm_code": "IAH-106;FAL-104",
+    "user_query": "午后电机运行电流持续飙升突破 29A 触发 IAH-106 过载报警，但泵出口流量却逆势跌破 85 m³/h 并报 FAL-104，泵体有低沉刮擦异响，请排查口环卡阻及过载。",
+    "image_refs": [],
+    "telemetry_uri": "data/sample_inputs/full_day_2026-09-15_scada.csv"
+  },
+  "engineer_text": {
+    "status": "PENDING",
+    "text": "",
+    "summary": "",
+    "observations": [],
+    "requests": [],
+    "error": ""
+  },
+  "data": {
+    "telemetry_ref": {
+      "source": "",
+      "artifact_id": "",
+      "trace_id": "",
+      "device_id": "",
+      "start_time": "",
+      "end_time": ""
+    },
+    "quality": {
+      "status": "PENDING",
+      "total_points": 0,
+      "reason": ""
+    },
+    "measurements": [],
+    "segments": [],
+    "threshold_flags": [],
+    "alarms": {
+      "effective": [],
+      "last": [],
+      "all": []
+    },
+    "descriptions": [],
+    "semantic_status": "PENDING",
+    "semantic_error": ""
+  },
+  "vision": {
+    "status": "PENDING",
+    "findings": [],
+    "summary": "",
+    "failed_images": [],
+    "artifact_ids": []
+  },
+  "manual": {
+    "status": "PENDING",
+    "evidences": [],
+    "mechanism": "",
+    "requirements": [],
+    "actions": [],
+    "error": "",
+    "query": "",
+    "sub_questions": [],
+    "refused_queries": [],
+    "retrieval_rounds": 0,
+    "reranked": false,
+    "reviewed": false,
+    "degraded": false,
+    "generation_status": "PENDING",
+    "embedding_model": "",
+    "reranker_model": "",
+    "retrieval_artifact_id": ""
+  },
+  "reasoning": {
+    "proposal": null,
+    "hypotheses": [],
+    "evidence_sources": [],
+    "summary": "",
+    "insufficient_evidence": false,
+    "conflicts": [],
+    "limitations": [],
+    "error": ""
+  },
+  "alert": {
+    "severity": "NONE",
+    "popup_required": false,
+    "has_ai_conflict": false,
+    "alert_id": "",
+    "title": "",
+    "hard_triggers": [],
+    "safety_measures": [],
+    "handling_and_diagnosis_guide": [],
+    "disclaimer": "智能助理意见仅供参考，不可作为权威信源；若智能助理建议与硬性安全要求冲突，一律以硬性安全要求与现场实测为准。"
+  },
+  "session": {
+    "turn_count": 0,
+    "repair_steps": [],
+    "turns": []
+  },
+  "archive": {
+    "archived_at": "",
+    "archive_sha256": "",
+    "traceability": []
+  },
+  "workflow": {
+    "schema_version": "5.0",
+    "degraded_steps": [],
+    "evidence_sources": [],
+    "evidence_refs": [],
+    "evidence_summary": "",
+    "issues": []
+  }
+}

@@ -13,6 +13,7 @@ class TelemetryRef(StateModel):
     """原始遥测数据引用。原始 SCADA 数据不进入 checkpoint。"""
 
     source: str = ""
+    artifact_id: str = ""
     trace_id: str = ""
     device_id: str = ""
     start_time: str = ""
@@ -85,6 +86,8 @@ class DataState(StateModel):
     threshold_flags: list[str] = Field(default_factory=list)
     alarms: AlarmState = Field(default_factory=AlarmState)
     descriptions: list[DataDescription] = Field(default_factory=list)
+    semantic_status: Literal["PENDING", "OK", "FAILED", "SKIPPED"] = "PENDING"
+    semantic_error: str = ""
 
 
 __all__ = [

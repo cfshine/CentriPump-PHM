@@ -5,9 +5,9 @@
 1. **同一物理量在不同标准中限值不同**（轴承温度：GB 50275 上限 80℃，
    IOM 文本写 85℃），现场必须以「更严者优先」并显式标注出处，
    不能散落在判断语句里靠人记。
-2. **Step 2 的规则判定与 Step 6 的安全门禁共用同一批阈值**。
+2. **Step 2 的规则判定与硬性安全提醒引擎共用同一批阈值**。
    放两处必然漂移 —— 一处调了另一处没调，两份结论就打架。
-3. 所有判定结论都要回填出处（rule_id / source），供报告 100% 溯源。
+3. 所有判定结论都要回填出处（rule_id / source），供报告与弹窗提醒 100% 溯源。
 
 取值依据
 ========
@@ -144,7 +144,7 @@ THRESHOLD_PROFILE_ID: Final[str] = "SCADA-SPEC-2026-V1 + GB50275-2010"
 # 用途：
 #   1. Step 2 的 data.threshold_flags 只存**机器码**（短、稳定、可溯源）；
 #   2. 拼大模型提示词时，由 render_rule_hits 把码翻回中文事实句（只活在 prompt 里）；
-#   3. 下游（Step 6 门禁 / 报告溯源）直接吃码，不用正则解析中文。
+#   3. 下游（硬性安全提醒引擎 / 规则复审 / 报告溯源）直接吃码，不用正则解析中文。
 #
 # 命名规范（本项目自定）：<测点>_<位置>_<性质>
 #   · 测点：BEARING_TEMP / VIB / FLOW / PRESS / CURRENT / CV
@@ -159,11 +159,15 @@ THRESHOLD_PROFILE_ID: Final[str] = "SCADA-SPEC-2026-V1 + GB50275-2010"
 # =============================================================================
 
 RULE_CATALOG: Final[dict[str, dict]] = {
-    # —— 温度（只判驱动端）——
+    # —— 温度（驱动端与非驱动端）——
     "BEARING_TEMP_DE_TRIP": dict(
         label="驱动端温度超停机线", source="GB 50275-2010 / 规范第三节"),
     "BEARING_TEMP_DE_WARN": dict(
         label="驱动端温度超预警线", source="规范第三节"),
+    "BEARING_TEMP_NDE_TRIP": dict(
+        label="非驱动端温度超停机线", source="GB 50275-2010 / 规范第三节"),
+    "BEARING_TEMP_NDE_WARN": dict(
+        label="非驱动端温度超预警线", source="规范第三节"),
     "BEARING_TEMP_DE_RAMP_SHARP": dict(
         label="驱动端温度急剧恶化", source="规范 5.2",
         extra_field="ramp_start_time", extra_template="，约从 {v} 开始"),

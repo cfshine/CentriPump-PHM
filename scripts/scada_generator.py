@@ -1,32 +1,28 @@
-#scripts/scada_generator.py
-"""
-SCADA 时序数据生成器
-=================================
-关键修复：
-  1. operating_state 改为由 alarm_code 反推，保证两者一致
-     （Bug: 流量<85 但状态标 NORMAL）
-  2. scenario_cavitation 加 WARNING 过渡段
-     （Bug: 气蚀→NORMAL 无过渡，5 秒内振动从 5.6 掉到 1.5）
-  3. 启动过渡末期的 NORMAL 自动被推导为 WARNING
-     （Bug: 流量仍<85 但状态变 NORMAL）
+"""工业离心泵 SCADA 时序数据生成器。
+
+核心约束：
+  1. operating_state 由阈值报警码与阶段意图带迟滞推导，确保 NORMAL 与 TRIP_SHUTDOWN 段无活跃报警码。
+  2. 气蚀、干磨、过载、密封磨损等异常段均设置物理连续的过渡斜坡。
 
 用法：
     python -m scripts.scada_generator --scenario bearing_dry
-    python -m scripts.scada_generator --scenario full_day --clean
+    python -m scripts.scada_generator --scenario full_day --seed 20260915 --clean --csv-out data/sample_inputs/full_day_2026-09-15_scada.csv
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import sys
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from pathlib import Path
 from typing import List, Tuple
 
 import numpy as np
 from sqlalchemy import delete
 
-from src.utils.database import session_creater
+from src.utils.database import session_creater, initialize_database
 from src.sub_agents.data_agent.repository import OperatingState, ScadaTelemetry
 
 
@@ -742,6 +738,198 @@ def scenario_stress_test() -> List[Phase]:
     return phases
 
 
+def scenario_full_day() -> List[Phase]:
+    """
+    24 小时完整班次运行场景（5s 采样共 17,280 条，严格 86,400s）。
+
+    包含 5 类典型工业事件段（覆盖正常、汽蚀前兆、轴承干磨跳机、口环卡阻过载、机封泄漏漂移）：
+      00:00:00 ~ 04:00:00  NORMAL                夜间稳定运行基线
+      04:00:00 ~ 04:15:00  DEGRADING             吸入滤网渐堵
+      04:15:00 ~ 04:50:00  CRITICAL_CAVITATION   滤网堵塞伴泵腔初生汽蚀波动（CV>=12%, PAL-103）
+      04:50:00 ~ 05:00:00  WARNING               在线切换双联滤网并排气恢复
+      05:00:00 ~ 09:30:00  NORMAL                早班稳定运行
+      09:30:00 ~ 10:00:00  DEGRADING             驱动端轴承缺脂早期温升
+      10:00:00 ~ 10:10:00  WARNING               驱动端轴承干磨急剧恶化破红线（TAHH-101 + VAHH-102）
+      10:10:00 ~ 10:10:20  TRIP_SHUTDOWN         保护联锁跳机瞬间
+      10:10:20 ~ 12:30:00  TRIP_SHUTDOWN         LOTO 挂牌冷却与换轴承检修
+      12:30:00 ~ 13:00:00  NORMAL                检修后灌泵启动过渡
+      13:00:00 ~ 15:00:00  NORMAL                午间稳定运行
+      15:00:00 ~ 15:10:00  DEGRADING             叶轮口环异物擦碰早期
+      15:10:00 ~ 15:35:00  WARNING               口环卡阻致电机过载伴低流量冲突（IAH-106 + FAL-104）
+      15:35:00 ~ 15:45:00  WARNING               反冲洗排渣恢复过渡
+      15:45:00 ~ 19:00:00  NORMAL                傍晚稳定运行
+      19:00:00 ~ 19:30:00  DEGRADING             机械密封初期磨损
+      19:30:00 ~ 20:30:00  WARNING               机械密封泄漏致流量/压头显著偏离
+      20:30:00 ~ 21:00:00  WARNING               机封冲洗调节恢复过渡
+      21:00:00 ~ 24:00:00  NORMAL                夜班稳定运行收尾
+    """
+    return [
+        # 00:00:00 ~ 04:00:00 (14400s)
+        Phase(state="NORMAL", duration_sec=14400),
+        # 04:00:00 ~ 04:15:00 (900s): 滤网渐堵
+        Phase(
+            state="DEGRADING",
+            duration_sec=900,
+            flow_rate=(100.0, 86.0, 0.5),
+            press_out=(0.312, 0.298, 0.002),
+            press_in=(0.020, -0.032, 0.002),
+            motor_current=(22.5, 20.5, 0.3),
+        ),
+        # 04:15:00 ~ 04:50:00 (2100s): 滤网堵塞伴初生汽蚀（严格压低 vib < 3.5 与 press_in > -0.055）
+        Phase(
+            state="CRITICAL_CAVITATION",
+            duration_sec=2100,
+            flow_rate=(74.0, 74.0, 11.5),
+            press_out=(0.255, 0.255, 0.035),
+            press_in=(-0.048, -0.048, 0.0015),
+            temp_de=(45.5, 47.0, 0.3),
+            temp_nde=(43.5, 44.5, 0.3),
+            vib_rms_de=(2.75, 3.05, 0.08),
+            vib_rms_nde=(2.55, 2.85, 0.08),
+            motor_current=(19.2, 19.2, 0.6),
+        ),
+        # 04:50:00 ~ 05:00:00 (600s): 切换滤网恢复
+        Phase(
+            state="WARNING",
+            duration_sec=600,
+            flow_rate=(76.0, 99.0, 0.8),
+            press_out=(0.260, 0.312, 0.004),
+            press_in=(-0.042, 0.020, 0.002),
+            vib_rms_de=(2.90, 1.50, 0.08),
+            vib_rms_nde=(2.70, 1.40, 0.08),
+            motor_current=(19.5, 22.5, 0.3),
+        ),
+        # 05:00:00 ~ 09:30:00 (16200s)
+        Phase(state="NORMAL", duration_sec=16200),
+        # 09:30:00 ~ 10:00:00 (1800s): 驱动端轴承缺脂早期温升
+        Phase(
+            state="DEGRADING",
+            duration_sec=1800,
+            temp_de=(45.5, 67.5, 0.35),
+            temp_nde=(43.0, 46.5, 0.3),
+            vib_rms_de=(1.50, 2.75, 0.07),
+            vib_rms_nde=(1.35, 1.75, 0.06),
+        ),
+        # 10:00:00 ~ 10:10:00 (600s): 干磨急剧恶化破红线
+        Phase(
+            state="WARNING",
+            duration_sec=600,
+            temp_de=(68.5, 86.5, 0.4),
+            temp_nde=(46.5, 52.0, 0.4),
+            vib_rms_de=(2.85, 5.35, 0.10),
+            vib_rms_nde=(1.75, 2.45, 0.08),
+            motor_current=(22.6, 24.2, 0.3),
+        ),
+        # 10:10:00 ~ 10:10:20 (20s): 跳机瞬间
+        Phase(
+            state="TRIP_SHUTDOWN",
+            duration_sec=20,
+            flow_rate=(50.0, 0.5, 1.0),
+            press_out=(0.155, 0.005, 0.003),
+            press_in=(0.010, 0.000, 0.002),
+            temp_de=(80.0, 60.0, 1.0),
+            temp_nde=(52.0, 46.0, 0.8),
+            vib_rms_de=(4.5, 0.5, 0.3),
+            vib_rms_nde=(2.3, 0.3, 0.2),
+            motor_current=(11.0, 0.1, 0.2),
+        ),
+        # 10:10:20 ~ 12:30:00 (8380s): 冷却检修
+        Phase(
+            state="TRIP_SHUTDOWN",
+            duration_sec=8380,
+            flow_rate=(0.05, 0.05, 0.03),
+            press_out=(0.001, 0.001, 0.002),
+            press_in=(0.0, 0.0, 0.002),
+            temp_de=(60.0, 26.0, 0.4),
+            temp_nde=(46.0, 24.0, 0.4),
+            vib_rms_de=(0.1, 0.05, 0.03),
+            vib_rms_nde=(0.05, 0.03, 0.02),
+            motor_current=(0.05, 0.05, 0.03),
+        ),
+        # 12:30:00 ~ 13:00:00 (1800s): 检修后启动过渡
+        Phase(
+            state="NORMAL",
+            duration_sec=1800,
+            flow_rate=(0.0, 100.0, 1.0),
+            press_out=(0.0, 0.312, 0.004),
+            press_in=(0.0, 0.020, 0.002),
+            temp_de=(36.0, 45.0, 0.3),
+            temp_nde=(35.0, 43.0, 0.3),
+            vib_rms_de=(0.1, 1.45, 0.10),
+            vib_rms_nde=(0.1, 1.35, 0.10),
+            motor_current=(0.0, 22.5, 0.6),
+        ),
+        # 13:00:00 ~ 15:00:00 (7200s)
+        Phase(state="NORMAL", duration_sec=7200),
+        # 15:00:00 ~ 15:10:00 (600s): 口环异物擦碰早期
+        Phase(
+            state="DEGRADING",
+            duration_sec=600,
+            flow_rate=(100.0, 86.5, 0.5),
+            press_out=(0.312, 0.285, 0.003),
+            motor_current=(22.5, 27.8, 0.3),
+            temp_de=(45.0, 48.5, 0.3),
+            vib_rms_de=(1.45, 2.20, 0.07),
+        ),
+        # 15:10:00 ~ 15:35:00 (1500s): 口环卡阻导致电机过载伴低流量
+        Phase(
+            state="WARNING",
+            duration_sec=1500,
+            flow_rate=(76.0, 73.5, 0.7),
+            press_out=(0.262, 0.252, 0.003),
+            press_in=(0.016, 0.014, 0.002),
+            temp_de=(48.5, 54.0, 0.35),
+            temp_nde=(44.0, 47.0, 0.3),
+            vib_rms_de=(2.25, 2.95, 0.08),
+            vib_rms_nde=(1.95, 2.45, 0.08),
+            motor_current=(29.8, 31.6, 0.3),
+        ),
+        # 15:35:00 ~ 15:45:00 (600s): 反冲洗排渣恢复
+        Phase(
+            state="WARNING",
+            duration_sec=600,
+            flow_rate=(75.0, 100.0, 0.8),
+            press_out=(0.255, 0.312, 0.003),
+            motor_current=(30.0, 22.5, 0.4),
+            temp_de=(53.5, 45.5, 0.3),
+            vib_rms_de=(2.85, 1.50, 0.08),
+        ),
+        # 15:45:00 ~ 19:00:00 (11700s)
+        Phase(state="NORMAL", duration_sec=11700),
+        # 19:00:00 ~ 19:30:00 (1800s): 机械密封初期磨损
+        Phase(
+            state="DEGRADING",
+            duration_sec=1800,
+            flow_rate=(100.0, 88.0, 0.5),
+            press_out=(0.312, 0.278, 0.003),
+            motor_current=(22.5, 21.2, 0.3),
+        ),
+        # 19:30:00 ~ 20:30:00 (3600s): 机封泄漏致流量压头显著偏离
+        Phase(
+            state="WARNING",
+            duration_sec=3600,
+            flow_rate=(83.0, 77.5, 0.6),
+            press_out=(0.252, 0.232, 0.003),
+            press_in=(0.018, 0.015, 0.002),
+            temp_de=(46.0, 50.5, 0.35),
+            temp_nde=(43.5, 46.0, 0.3),
+            vib_rms_de=(1.60, 2.15, 0.07),
+            vib_rms_nde=(1.45, 1.85, 0.07),
+            motor_current=(21.0, 19.6, 0.3),
+        ),
+        # 20:30:00 ~ 21:00:00 (1800s): 机封冲洗调节恢复
+        Phase(
+            state="WARNING",
+            duration_sec=1800,
+            flow_rate=(78.5, 100.0, 0.7),
+            press_out=(0.238, 0.312, 0.003),
+            motor_current=(19.8, 22.5, 0.3),
+        ),
+        # 21:00:00 ~ 24:00:00 (10800s)
+        Phase(state="NORMAL", duration_sec=10800),
+    ]
+
+
 SCENARIOS = {
     # 单场景
     "normal":           scenario_normal,
@@ -752,6 +940,7 @@ SCENARIOS = {
     "seal_leak":        scenario_seal_leak, 
     # 长时间线（真实密度）
     "realistic_day":    scenario_realistic_day,
+    "full_day":         scenario_full_day,
     "persistent_alarm": scenario_persistent_alarm,
     # 压力测试（高故障密度，非现实）
     "stress_test":      scenario_stress_test,
@@ -761,6 +950,7 @@ SCENARIOS = {
 # ==================== 持久化 ====================
 
 def persist(rows: List[dict], device_id: str, clean: bool = False) -> int:
+    initialize_database()
     db = session_creater()
     try:
         if clean:
@@ -793,6 +983,35 @@ def persist(rows: List[dict], device_id: str, clean: bool = False) -> int:
         raise
     finally:
         db.close()
+
+
+def export_csv(rows: List[dict], device_id: str, csv_path: Path) -> Path:
+    """将生成的遥测数据导出为标准 12 列 CSV 文件。"""
+    csv_path.parent.mkdir(parents=True, exist_ok=True)
+    fields = [
+        "timestamp", "device_id", "flow_rate", "press_out", "press_in",
+        "temp_de", "temp_nde", "vib_rms_de", "vib_rms_nde",
+        "motor_current", "operating_state", "alarm_code",
+    ]
+    with csv_path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        for r in rows:
+            writer.writerow({
+                "timestamp": r["timestamp"].isoformat(),
+                "device_id": device_id,
+                "flow_rate": r["flow_rate"],
+                "press_out": r["press_out"],
+                "press_in": r["press_in"],
+                "temp_de": r["temp_de"],
+                "temp_nde": r["temp_nde"],
+                "vib_rms_de": r["vib_rms_de"],
+                "vib_rms_nde": r["vib_rms_nde"],
+                "motor_current": r["motor_current"],
+                "operating_state": r["operating_state"],
+                "alarm_code": r["alarm_code"],
+            })
+    return csv_path
 
 
 # ==================== CLI ====================
@@ -871,7 +1090,7 @@ def _summarize(rows: List[dict]) -> None:
 
 def main(argv: List[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="生成工业离心泵 SCADA 时序数据并写入 MySQL",
+        description="生成工业离心泵 SCADA 时序数据并写入 SQLite",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="\n".join([
             "可用场景：",
@@ -882,6 +1101,7 @@ def main(argv: List[str] | None = None) -> int:
             "  unbalance         转子动不平衡",
             "  seal_leak         机械密封泄漏（24h 完整周期）",   
             "  realistic_day     真实一天（24h，1 次故障）",
+            "  full_day          一整天综合班次（24h，17280 条，覆盖 5 类工况）",
             "  persistent_alarm  故障未修复（持续报警数小时）",
             "  stress_test       ⚠ 压力测试（83min 4 类故障，非现实密度）",
         ]),
@@ -899,6 +1119,10 @@ def main(argv: List[str] | None = None) -> int:
                         help="插入前清空该设备的历史数据")
     parser.add_argument("--seed", type=int, default=None,
                         help="随机种子（用于复现）")
+    parser.add_argument("--csv-out", default=None,
+                        help="同时导出标准 12 列 CSV 到指定路径")
+    parser.add_argument("--no-db", action="store_true",
+                        help="跳过写入 SQLite，仅输出统计或导出 CSV")
 
     args = parser.parse_args(argv)
 
@@ -917,8 +1141,12 @@ def main(argv: List[str] | None = None) -> int:
     rows = generate_scenario(phases, start_dt)
     _summarize(rows)
 
-    n = persist(rows, device_id=args.device, clean=args.clean)
-    print(f"[DB] 已写入 {n} 条记录到 scada_telemetry\n")
+    if not args.no_db:
+        n = persist(rows, device_id=args.device, clean=args.clean)
+        print(f"[DB] 已写入 {n} 条记录到 scada_telemetry\n")
+    if args.csv_out:
+        out_path = export_csv(rows, device_id=args.device, csv_path=Path(args.csv_out))
+        print(f"[CSV] 已导出 {len(rows)} 条记录到 {out_path}\n")
     return 0
 
 

@@ -1,10 +1,10 @@
 [project]
 name = "centripump-phm"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.30.0"
+description = "Centrifugal pump diagnosis intelligent assistant with evidence-bound logic chains, multi-turn repair archiving, and hard-rule alerts"
 readme = "README.md"
 authors = [
-    { name = "cfshine", email = "17773303593@139.com" }
+    { name = "cfshine" }
 ]
 requires-python = ">=3.11"
 dependencies = [
@@ -12,7 +12,25 @@ dependencies = [
     "langchain>=1.4.0",
     "langgraph>=1.2.11",
     "langgraph-checkpoint-sqlite>=3.1.1",
+    "langchain-deepseek>=1.1.0",
+    "langchain-openai>=1.6.0",
+    "langchain-huggingface>=1.2.2",
+    "langchain-chroma>=1.1.0",
+    "sentence-transformers>=6.0.0",
+    "pandas>=2.2",
+    "scipy>=1.15,<1.18; python_version < '3.12'",
+    "scipy>=1.15; python_version >= '3.12'",
+    "sqlalchemy>=2.0",
+    "pydantic-settings>=2.9",
+    "python-dotenv>=1.2.3",
+    "pyyaml>=6.0.2",
+    "pillow>=11",
+    "pytesseract>=0.3.13",
 ]
+
+[project.optional-dependencies]
+test = ["pytest>=9.1.1"]
+documents = ["pypdf", "openpyxl"]
 
 [project.scripts]
 centripump-phm = "centripump_phm:main"

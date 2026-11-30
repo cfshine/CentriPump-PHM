@@ -22,7 +22,7 @@ from src.schemas.state import (
     DataQuality,
     DataSegment,
     DataState,
-    DiagnosisState,
+    DataAgentState,
     Measurement,
     TelemetryRef,
     node_output,
@@ -59,7 +59,7 @@ def _load_prompt_template() -> ChatPromptTemplate:
     ])
 
 
-def _data_update(state: DiagnosisState, **updates) -> dict:
+def _data_update(state: DataAgentState, **updates) -> dict:
     """把本次要改的字段合并进 ``state.data``，返回**只含 data 一个键**的回写字典。
 
     参数：
@@ -284,12 +284,11 @@ def _evidence_whitelist(overall: dict, phases: list[dict], rule_codes: list[str]
 
 # ==================== 节点 1: 取数 + 确定性计算 ====================
 
-@node_output("analyze")
-def analyze_node(state: DiagnosisState) -> dict:
+def _analyze_impl(state: DataAgentState) -> dict:
     """节点1：取时间窗口内的原始遥测，并做确定性计算（纯 pandas，无大模型）。
 
     参数：
-        state: 全局状态；读 ``state.context`` 的 device_id / start_time / end_time / trace_id。
+        state: 私有 DataAgentState；读 ``state.request`` 的 device_id / start_time / end_time / trace_id。
 
     返回：
         ``{"data": DataState}``，三种出口：
@@ -297,13 +296,14 @@ def analyze_node(state: DiagnosisState) -> dict:
           没有时间窗口 → quality=EMPTY + reason（**不查库**）
           窗口内无数据 → quality=EMPTY + reason
     """
-    ctx = state.context
+    ctx = state.request
     telemetry_ref = TelemetryRef(
-        source=ctx.telemetry_uri or "scada_db.scada_telemetry",
+        source=ctx.telemetry_uri or "sqlite.scada_telemetry",
         trace_id=ctx.trace_id,
         device_id=ctx.device_id,
         start_time=ctx.start_time,
         end_time=ctx.end_time,
+        artifact_id=state.raw_artifact_id,
     )
 
     if not (ctx.start_time.strip() and ctx.end_time.strip()):
@@ -316,12 +316,9 @@ def analyze_node(state: DiagnosisState) -> dict:
             threshold_flags=[], alarms=AlarmState(),
         )
 
-    if ctx.analysis_mode == "offline" and not ctx.telemetry_uri:
-        raise ValueError("离线时序分析必须显式提供 telemetry_uri CSV 路径")
-
     print(f"[analyze] 拉取 {ctx.device_id} 在 {ctx.start_time} ~ {ctx.end_time} 的数据")
-    raw = query_scada_telemetry(ctx.device_id, ctx.start_time, ctx.end_time,
-                               csv_path=ctx.telemetry_uri)
+    from src.utils.execution_store import load_artifact
+    raw = load_artifact(state.raw_artifact_id, trace_id=ctx.trace_id)
     print(f"[analyze] 获取到 {len(raw)} 条记录")
 
     df = pd.DataFrame(raw)
@@ -389,86 +386,222 @@ def analyze_node(state: DiagnosisState) -> dict:
     )
 
 
-# ==================== 节点 2: LLM 语义化 ====================
+# ==================== 节点 2: 纯确定性模板现象汇总 ====================
 
-@node_output("summarize")
-def summarize_node(state: DiagnosisState) -> dict:
-    """节点2：把 Python 算好的数字交给大模型，产出数据现象描述（写进 ``data.descriptions``）。
+def _summarize_impl(state: DataAgentState) -> dict:
+    """节点2：用确定性规则与统计模板汇总时序现象（零大模型、零数字幻觉）。
 
     参数：
-        state: 全局状态；读 ``state.context``（提示词用）与 ``state.data``（材料）。
+        state: 私有 DataAgentState；读 ``state.request`` 与 ``state.data``。
 
     返回：
-        正常          → ``{"data": DataState}``，``descriptions`` 里装 1~6 条按 kind 分类的现象描述
-        没窗口 / 没数据 → ``{}``（什么都不写，也**不调大模型**）
+        正常          → ``{"data": DataState}``，``descriptions`` 含 1~6 条现象描述
+        没窗口 / 没数据 → ``{}``（由外层标记 SKIPPED）
     """
-    ctx = state.context
+    ctx = state.request
     if not (ctx.start_time.strip() and ctx.end_time.strip()):
-        print("[summarize] 未提供时间窗口 → 跳过语义化（不调用大模型）")
         return {}
 
     data = state.data
     if data.quality.status == "EMPTY":
-        print(f"[summarize] 数据质量 {data.quality.status} → 跳过语义化（不调用大模型）")
         return {}
-
-    if ctx.analysis_mode == "offline":
-        descriptions = [DataDescription(
-            kind="THRESHOLD",
-            description=f"离线规则计算命中 {code}；未调用语言模型。",
-            evidence=[code],
-        ) for code in data.threshold_flags]
-        if not descriptions:
-            descriptions = [DataDescription(kind="OTHER", description="离线规则计算未命中阈值；未调用语言模型。")]
-        return _data_update(state, descriptions=descriptions)
 
     phases = _phase_views(data)
     overall = _overall_view(data, ctx)
-
-    # 阈值命中材料：把机器码渲染成中文事实句给大模型看（渲染只发生在这里，不进 state）
-    rule_hits_text = render_rule_hits(phases)
-
-    prompt = _load_prompt_template()
-    from src.utils.llm_client import model
-    chain = prompt | model.with_structured_output(SemanticizeOutput)
-
-    result: SemanticizeOutput = chain.invoke({
-        "device_id": ctx.device_id,
-        "time_window": f"{ctx.start_time} ~ {ctx.end_time}",
-        "overall_summary": _format_overall(overall),
-        "phases_text": _format_phases_for_llm(phases),
-        "flags": rule_hits_text,
-    })
-
-    if result is None:
-        raise RuntimeError(
-            "大模型结构化输出解析失败（返回 None）；通常是输出被 max_tokens 截断，"
-            "请调大 src/utils/llm_client.py 里的 max_tokens，或收紧提示词的长度要求"
-        )
-
-    # 映射成大模型的返回值 → 过滤掉编造的 evidence
     allowed_evidence = _evidence_whitelist(overall, phases, data.threshold_flags)
-    descriptions = [
-        DataDescription(
-            kind=d.kind,
-            description=d.description,
-            evidence=[e for e in d.evidence if e in allowed_evidence],
-        )
-        for d in result.descriptions
+
+    def _keep_ev(candidates: list[str]) -> list[str]:
+        return [e for e in dict.fromkeys(candidates) if e in allowed_evidence]
+
+    descriptions: list[DataDescription] = []
+
+    # 1. 整体趋势与运行统计（TREND）
+    max_t_de = overall.get("max_temp_de")
+    max_v_de = overall.get("max_vib_de")
+    max_t_nde = overall.get("max_temp_nde")
+    max_v_nde = overall.get("max_vib_nde")
+    avg_flow = overall.get("avg_flow")
+    slope_t_de_peak = max((float(ph.get("slope_temp_de") or 0.0) for ph in phases), default=0.0)
+    max_curr = max((float(ph.get("max_motor_current") or 0.0) for ph in phases), default=0.0)
+
+    trend_parts = [
+        f"窗口内共 {overall.get('total_points', 0)} 点、{overall.get('phase_count', 0)} 个阶段"
+        f"（{overall.get('start_state', 'UNKNOWN')} → {overall.get('end_state', 'UNKNOWN')}"
+        f"{'，含停机阶段' if overall.get('has_shutdown') else ''}）"
     ]
-    if any(not d.description.strip() for d in descriptions):
-        raise RuntimeError("大模型返回了空描述；请检查提示词或 max_tokens 设置")
+    stat_bits: list[str] = []
+    trend_evs: list[str] = []
+    if max_t_de is not None:
+        bit = f"驱动端最高温度 {max_t_de:.1f}℃"
+        if slope_t_de_peak > 0.15:
+            bit += f"（峰值温升斜率 {slope_t_de_peak:.2f}℃/min）"
+            trend_evs.append("slope_temp_de")
+        stat_bits.append(bit)
+        trend_evs.append("max_temp_de")
+    if max_v_de is not None:
+        stat_bits.append(f"驱动端最高振动 {max_v_de:.2f}mm/s")
+        trend_evs.append("max_vib_de")
+    if max_t_nde is not None or max_v_nde is not None:
+        nde_txt = " / ".join(
+            p
+            for p in (
+                f"{max_t_nde:.1f}℃" if max_t_nde is not None else "",
+                f"{max_v_nde:.2f}mm/s" if max_v_nde is not None else "",
+            )
+            if p
+        )
+        if nde_txt:
+            stat_bits.append(f"非驱动端峰值 {nde_txt}")
+            if max_t_nde is not None:
+                trend_evs.append("max_temp_nde")
+            if max_v_nde is not None:
+                trend_evs.append("max_vib_nde")
+    if avg_flow is not None:
+        stat_bits.append(f"平均流量 {avg_flow:.1f}m³/h")
+        trend_evs.append("avg_flow")
+    if max_curr > 0:
+        stat_bits.append(f"峰值电机电流 {max_curr:.1f}A")
+        trend_evs.append("max_motor_current")
+    if stat_bits:
+        trend_parts.append("；".join(stat_bits))
+    descriptions.append(
+        DataDescription(
+            kind="TREND",
+            description="，".join(trend_parts) + "。",
+            evidence=_keep_ev(trend_evs),
+        )
+    )
 
-    # 预警线：按**事件数**算（口径见 README；这条只是日志提醒，不影响断言）
-    state_switches = max(0, len(phases) - 1)
-    alarm_code_count = len(data.alarms.effective)
-    warn_threshold = min(1000, 500 + 40 * state_switches + 20 * alarm_code_count)
-    total_len = sum(len(d.description) for d in descriptions)
-    if total_len > warn_threshold:
-        print(
-            f"[summarize] ⚠ LLM 描述较长 ({total_len} 字 / {len(descriptions)} 条，"
-            f"{state_switches} 次状态切换 + {alarm_code_count} 种报警码 → 预警线 {warn_threshold})，"
-            f"请检查是否违反'连续同状态段合并'原则"
+    # 2. 阈值规则命中（THRESHOLD）
+    if data.threshold_flags:
+        hits_text = render_rule_hits(phases)
+        flag_lines = [ln.lstrip("- ").strip() for ln in hits_text.splitlines() if ln.strip() and ln.strip() != "无"]
+        if not flag_lines:
+            flag_lines = list(data.threshold_flags)
+        descriptions.append(
+            DataDescription(
+                kind="THRESHOLD",
+                description="触发阈值判定：" + "；".join(flag_lines[:4]) + "。",
+                evidence=_keep_ev(list(data.threshold_flags)),
+            )
+        )
+    else:
+        descriptions.append(
+            DataDescription(
+                kind="THRESHOLD",
+                description="窗口内未触发温升、超温、超振、汽蚀或电机过载规则。",
+                evidence=_keep_ev(["max_temp_de", "max_vib_de", "avg_flow"]),
+            )
         )
 
-    return _data_update(state, descriptions=descriptions)
+    # 3. 测点关联与异常特征（CORRELATION / ANOMALY）
+    corr_bits: list[str] = []
+    corr_evs: list[str] = []
+    if (
+        max_t_de is not None
+        and max_t_nde is not None
+        and (max_t_de - max_t_nde >= 12.0 or max_t_de >= 70.0)
+    ):
+        corr_bits.append(f"驱动端峰值温度（{max_t_de:.1f}℃）高于非驱动端（{max_t_nde:.1f}℃）")
+        corr_evs.extend(["max_temp_de", "max_temp_nde"])
+    if (
+        max_v_de is not None
+        and max_v_nde is not None
+        and (max_v_de - max_v_nde >= 1.0 or max_v_de >= 2.8)
+    ):
+        corr_bits.append(f"驱动端振动（{max_v_de:.2f}mm/s）高于非驱动端（{max_v_nde:.2f}mm/s）")
+        corr_evs.extend(["max_vib_de", "max_vib_nde"])
+    if corr_bits:
+        descriptions.append(
+            DataDescription(
+                kind="CORRELATION",
+                description="；".join(corr_bits) + "。",
+                evidence=_keep_ev(corr_evs),
+            )
+        )
+
+    peak_cv_flow = max((float(ph.get("cv_flow") or 0.0) for ph in phases), default=0.0)
+    peak_cv_press = max((float(ph.get("cv_press") or 0.0) for ph in phases), default=0.0)
+    min_press_in = overall.get("min_press_in")
+    anom_bits: list[str] = []
+    anom_evs: list[str] = []
+    if peak_cv_flow >= 5.0 or peak_cv_press >= 5.0:
+        anom_bits.append(f"水力波动偏大（峰值流量 CV {peak_cv_flow:.1f}%、压力 CV {peak_cv_press:.1f}%）")
+        anom_evs.extend(["cv_flow", "cv_press"])
+    if min_press_in is not None and min_press_in < 0:
+        anom_bits.append(f"入口最低压力降至 {min_press_in:.3f}MPa（负压工况）")
+        anom_evs.append("min_press_in")
+    if anom_bits:
+        descriptions.append(
+            DataDescription(
+                kind="ANOMALY",
+                description="；".join(anom_bits) + "。",
+                evidence=_keep_ev(anom_evs),
+            )
+        )
+
+    # 4. 报警码记录（ALARM）
+    if data.alarms.effective:
+        last_txt = f"；末态仍有效报警：{','.join(data.alarms.last)}" if data.alarms.last else ""
+        descriptions.append(
+            DataDescription(
+                kind="ALARM",
+                description=f"窗口内记录有效报警码：{','.join(data.alarms.effective)}{last_txt}。",
+                evidence=_keep_ev(list(data.threshold_flags)),
+            )
+        )
+
+    # 5. 数据完整性说明（PARTIAL 时保留）
+    if data.quality.status == "PARTIAL" and data.quality.reason:
+        descriptions.append(
+            DataDescription(
+                kind="OTHER",
+                description=data.quality.reason,
+                evidence=_keep_ev(["total_points"]),
+            )
+        )
+
+    return _data_update(state, descriptions=descriptions[:6], semantic_status="OK")
+
+
+@node_output("data_fetch")
+def fetch_node(state: DataAgentState) -> dict:
+    from src.utils.execution_store import save_artifact, stage_record, invocation_id
+    req = state.request.model_copy(update={"invocation_id": invocation_id(state.request.trace_id, "data")})
+    with stage_record(req.trace_id, req.invocation_id, "data", "fetch") as event:
+        raw = query_scada_telemetry(req.device_id, req.start_time, req.end_time,
+                                    csv_path=req.telemetry_uri)
+        ref = save_artifact(req.trace_id, req.invocation_id, "data", "fetch", "telemetry", raw)
+        event.update(artifact_id=ref, records_count=len(raw))
+        return {"request": req, "raw_artifact_id": ref, "records_count": len(raw)}
+
+
+@node_output("analyze")
+def analyze_node(state: DataAgentState) -> dict:
+    from src.utils.execution_store import stage_record
+    req = state.request
+    with stage_record(req.trace_id, req.invocation_id, "data", "analyze") as event:
+        result = _analyze_impl(state)
+        event.update(quality=result["data"].quality.status)
+        return result
+
+
+@node_output("summarize")
+def summarize_node(state: DataAgentState) -> dict:
+    from src.utils.execution_store import stage_record
+    from langgraph.errors import GraphBubbleUp
+    req = state.request
+    with stage_record(req.trace_id, req.invocation_id, "data", "summarize") as event:
+        try:
+            result = _summarize_impl(state)
+            result = result or _data_update(state, semantic_status="SKIPPED")
+            if result["data"].semantic_status == "SKIPPED":
+                event["status"] = "SKIPPED"
+            return result
+        except GraphBubbleUp:
+            raise
+        except Exception as exc:
+            from src.core.logger import get_logger
+            get_logger(__name__).exception("时序语义化失败，保留确定性统计")
+            event.update(status="FAILED", error_type=type(exc).__name__)
+            return _data_update(state, semantic_status="FAILED", semantic_error=type(exc).__name__)

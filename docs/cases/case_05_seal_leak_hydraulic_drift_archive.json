@@ -1,0 +1,1815 @@
+{
+  "context": {
+    "trace_id": "case_05_seal_leak_hydraulic_drift-dbc62da7",
+    "device_id": "PUMP-IS100-80-160-01",
+    "start_time": "2026-09-15T19:00:00",
+    "end_time": "2026-09-15T20:30:00",
+    "alarm_code": "FAL-104",
+    "user_query": "晚间巡检发现机械密封压盖下方出现渗液滴水痕迹，同时出口压力与输送流量明显低于额定工况触发 FAL-104，轴承温度和振动尚未越预警线，请给出机械密封与水力排查方案。",
+    "image_refs": [
+      {
+        "image_id": "seal-leak-close",
+        "uri": "E:\\vscode\\CentriPump-PHM\\data\\sample_inputs\\vision\\leak_close.png",
+        "source": "repository-sample",
+        "captured_at": ""
+      }
+    ],
+    "telemetry_uri": ""
+  },
+  "engineer_text": {
+    "status": "RECORDED",
+    "text": "晚间巡检发现机械密封压盖下方出现渗液滴水痕迹，同时出口压力与输送流量明显低于额定工况触发 FAL-104，轴承温度和振动尚未越预警线，请给出机械密封与水力排查方案。",
+    "summary": "晚间巡检发现机械密封压盖下方有渗液滴水痕迹，出口压力与输送流量明显低于额定工况并触发 FAL-104，轴承温度和振动未越预警线；用户请求给出机械密封与水力排查方案。",
+    "observations": [
+      "晚间巡检发现机械密封压盖下方出现渗液滴水痕迹",
+      "出口压力与输送流量明显低于额定工况触发 FAL-104",
+      "轴承温度和振动尚未越预警线"
+    ],
+    "requests": [
+      "请给出机械密封与水力排查方案"
+    ],
+    "error": ""
+  },
+  "data": {
+    "telemetry_ref": {
+      "source": "sqlite.scada_telemetry",
+      "artifact_id": "b40cf0ae5ace5d28f2302b67a2e83565fb08453ca801c6b808f0da5c5cdc0d8a",
+      "trace_id": "case_05_seal_leak_hydraulic_drift-dbc62da7",
+      "device_id": "PUMP-IS100-80-160-01",
+      "start_time": "2026-09-15T19:00:00",
+      "end_time": "2026-09-15T20:30:00"
+    },
+    "quality": {
+      "status": "OK",
+      "total_points": 1081,
+      "reason": ""
+    },
+    "measurements": [
+      {
+        "name": "duration_sec",
+        "value": 1795.0,
+        "unit": "s",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T19:29:55"
+      },
+      {
+        "name": "data_points",
+        "value": 360.0,
+        "unit": "count",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T19:29:55"
+      },
+      {
+        "name": "avg_flow",
+        "value": 94.0,
+        "unit": "m³/h",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T19:29:55"
+      },
+      {
+        "name": "avg_press_out",
+        "value": 0.295,
+        "unit": "MPa",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T19:29:55"
+      },
+      {
+        "name": "avg_press_in",
+        "value": 0.02,
+        "unit": "MPa",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T19:29:55"
+      },
+      {
+        "name": "cv_flow",
+        "value": 3.76,
+        "unit": "%",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T19:29:55"
+      },
+      {
+        "name": "cv_press",
+        "value": 3.47,
+        "unit": "%",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T19:29:55"
+      },
+      {
+        "name": "slope_temp_de",
+        "value": -0.003,
+        "unit": "℃/min",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T19:29:55"
+      },
+      {
+        "name": "max_temp_de",
+        "value": 46.0,
+        "unit": "℃",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T19:29:55"
+      },
+      {
+        "name": "max_temp_nde",
+        "value": 44.3,
+        "unit": "℃",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T19:29:55"
+      },
+      {
+        "name": "slope_vib_de",
+        "value": -0.0,
+        "unit": "mm/s/min",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T19:29:55"
+      },
+      {
+        "name": "max_vib_de",
+        "value": 1.61,
+        "unit": "mm/s",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T19:29:55"
+      },
+      {
+        "name": "max_vib_nde",
+        "value": 1.51,
+        "unit": "mm/s",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T19:29:55"
+      },
+      {
+        "name": "avg_motor_current",
+        "value": 21.83,
+        "unit": "A",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T19:29:55"
+      },
+      {
+        "name": "max_motor_current",
+        "value": 23.13,
+        "unit": "A",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T19:29:55"
+      },
+      {
+        "name": "cv_flow_peak",
+        "value": 0.82,
+        "unit": "%",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T19:29:55"
+      },
+      {
+        "name": "cv_press_peak",
+        "value": 1.48,
+        "unit": "%",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T19:29:55"
+      },
+      {
+        "name": "duration_sec",
+        "value": 3600.0,
+        "unit": "s",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T19:30:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "data_points",
+        "value": 721.0,
+        "unit": "count",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T19:30:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "avg_flow",
+        "value": 80.21,
+        "unit": "m³/h",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T19:30:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "avg_press_out",
+        "value": 0.242,
+        "unit": "MPa",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T19:30:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "avg_press_in",
+        "value": 0.016,
+        "unit": "MPa",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T19:30:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "cv_flow",
+        "value": 2.17,
+        "unit": "%",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T19:30:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "cv_press",
+        "value": 2.66,
+        "unit": "%",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T19:30:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "slope_temp_de",
+        "value": 0.075,
+        "unit": "℃/min",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T19:30:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "max_temp_de",
+        "value": 51.2,
+        "unit": "℃",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T19:30:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "max_temp_nde",
+        "value": 46.9,
+        "unit": "℃",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T19:30:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "slope_vib_de",
+        "value": 0.009,
+        "unit": "mm/s/min",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T19:30:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "max_vib_de",
+        "value": 2.29,
+        "unit": "mm/s",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T19:30:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "max_vib_nde",
+        "value": 1.98,
+        "unit": "mm/s",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T19:30:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "avg_motor_current",
+        "value": 20.3,
+        "unit": "A",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T19:30:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "max_motor_current",
+        "value": 21.71,
+        "unit": "A",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T19:30:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "cv_flow_peak",
+        "value": 0.97,
+        "unit": "%",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T19:30:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "cv_press_peak",
+        "value": 1.79,
+        "unit": "%",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T19:30:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "total_points",
+        "value": 1081.0,
+        "unit": "count",
+        "segment": "overall",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "phase_count",
+        "value": 2.0,
+        "unit": "count",
+        "segment": "overall",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "max_temp_de",
+        "value": 51.2,
+        "unit": "℃",
+        "segment": "overall",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "max_vib_de",
+        "value": 2.29,
+        "unit": "mm/s",
+        "segment": "overall",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "max_temp_nde",
+        "value": 46.9,
+        "unit": "℃",
+        "segment": "overall",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "max_vib_nde",
+        "value": 1.98,
+        "unit": "mm/s",
+        "segment": "overall",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "avg_flow",
+        "value": 84.80450508788161,
+        "unit": "m³/h",
+        "segment": "overall",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T20:30:00"
+      },
+      {
+        "name": "min_press_in",
+        "value": 0.008,
+        "unit": "MPa",
+        "segment": "overall",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T20:30:00"
+      }
+    ],
+    "segments": [
+      {
+        "index": 0,
+        "state": "DEGRADING",
+        "start_time": "2026-09-15T19:00:00",
+        "end_time": "2026-09-15T19:29:55",
+        "duration_sec": 1795,
+        "data_points": 360,
+        "rule_hits": [],
+        "ramp_start_time": "2026-09-15T19:02:45"
+      },
+      {
+        "index": 1,
+        "state": "WARNING",
+        "start_time": "2026-09-15T19:30:00",
+        "end_time": "2026-09-15T20:30:00",
+        "duration_sec": 3600,
+        "data_points": 721,
+        "rule_hits": [
+          "FLOW_DEV",
+          "PRESS_OUT_DEV"
+        ],
+        "ramp_start_time": "2026-09-15T19:52:10"
+      }
+    ],
+    "threshold_flags": [
+      "FLOW_DEV",
+      "PRESS_OUT_DEV"
+    ],
+    "alarms": {
+      "effective": [
+        "FAL-104"
+      ],
+      "last": [
+        "FAL-104"
+      ],
+      "all": [
+        "FAL-104"
+      ]
+    },
+    "descriptions": [
+      {
+        "kind": "THRESHOLD",
+        "description": "19:30 起进入 WARNING 段，流量与出口压力同时偏离额定工况：流量均值由 94.0 m³/h 降至 80.21 m³/h，出口压力均值由 0.295 MPa 降至 0.242 MPa，两条偏离规则在 19:30~20:30 全程命中。",
+        "evidence": [
+          "avg_flow",
+          "PRESS_OUT_DEV",
+          "FLOW_DEV"
+        ]
+      },
+      {
+        "kind": "TREND",
+        "description": "19:30 之后驱动端温度由平稳转为持续爬升，斜率由 -0.003 ℃/min 变为 0.075 ℃/min，窗口内最高达 51.2 ℃；非驱动端温度同步走高至 46.9 ℃。",
+        "evidence": [
+          "slope_temp_de",
+          "max_temp_de"
+        ]
+      },
+      {
+        "kind": "CORRELATION",
+        "description": "驱动端振动与温度在 WARNING 段同步上行，振动斜率由 -0.0 转为 0.009 mm/s/min，最高 2.29 mm/s，非驱动端振动最高 1.98 mm/s。",
+        "evidence": [
+          "max_vib_de",
+          "slope_temp_de"
+        ]
+      },
+      {
+        "kind": "ALARM",
+        "description": "窗口内出现过报警码 FAL-104，与 19:30 起的状态切换同时段存在。",
+        "evidence": []
+      },
+      {
+        "kind": "OTHER",
+        "description": "全程未发生停机，电机电流由 21.83 A 小幅降至 20.3 A，流量与压力离散度（CV）均保持在 4% 以内。",
+        "evidence": [
+          "avg_flow",
+          "cv_flow_peak"
+        ]
+      }
+    ],
+    "semantic_status": "OK",
+    "semantic_error": ""
+  },
+  "vision": {
+    "status": "DEFECT_FOUND",
+    "findings": [
+      {
+        "image_id": "seal-leak-close",
+        "defect_type": "LEAK",
+        "severity": "MODERATE",
+        "location": "泵体密封压盖（填料压盖）下方",
+        "confidence": "HIGH",
+        "evidence": "压盖下缘至泵体下部有一条连续的深褐色湿润液流带，末端在底座上形成积液"
+      },
+      {
+        "image_id": "seal-leak-close",
+        "defect_type": "LEAK",
+        "severity": "MODERATE",
+        "location": "泵底座上表面",
+        "confidence": "HIGH",
+        "evidence": "底座钢板表面呈湿润反光的深色区域，边缘不规则，与上方液流痕迹相连"
+      },
+      {
+        "image_id": "seal-leak-close",
+        "defect_type": "SCALE",
+        "severity": "MINOR",
+        "location": "密封压盖及泵体表面",
+        "confidence": "MEDIUM",
+        "evidence": "压盖外圆与泵体下缘可见褐色污渍与锈斑，表面不洁"
+      }
+    ],
+    "summary": "[图1] leak_close.png\n画面为室内泵组近景，左侧是深灰色铸铁泵体（蜗壳），中部为带螺栓的填料压盖/密封压盖区域，右侧为蓝色电机与联轴器护罩。压盖下方及泵体下部可见明显的深褐色油状液体痕迹，沿泵体与底座向下流淌，底座上表面有大片积液并反光。泵体与压盖表面有油污、锈迹和积垢。背景可见蓝色管道与阀门，画面整体光线偏暗，局部有反光。\n本图未核验：画面中未见压力表、温度计等表计，无法读取任何读数；铭牌未出现在画面内，无法核对设备型号与参数；无 OCR 结果，画面内无可辨识文字；液体颜色偏深褐，仅凭图像无法区分是润滑油还是输送介质；泵体下部与底座部分区域被阴影和反光遮挡，细节不清；未拍到电机接线盒、告警指示灯等电气部位，无法核对告警码对应指示；OCR 未生效（未安装 pytesseract（pip install pytesseract））：本图未经文字提取，结论全部来自视觉模型\n\n未核验汇总：\n- [图1] leak_close.png：画面中未见压力表、温度计等表计，无法读取任何读数；铭牌未出现在画面内，无法核对设备型号与参数；无 OCR 结果，画面内无可辨识文字；液体颜色偏深褐，仅凭图像无法区分是润滑油还是输送介质；泵体下部与底座部分区域被阴影和反光遮挡，细节不清；未拍到电机接线盒、告警指示灯等电气部位，无法核对告警码对应指示；OCR 未生效（未安装 pytesseract（pip install pytesseract））：本图未经文字提取，结论全部来自视觉模型",
+    "failed_images": [],
+    "artifact_ids": [
+      "286a1ac9e6e0e185ac4c8c650a2bc972b38d00243955b0324ab38a570fc2d645"
+    ]
+  },
+  "manual": {
+    "status": "HIT",
+    "evidences": [
+      {
+        "doc_id": "cf933182abe162fd2722397681991329",
+        "chunk_id": "3a549187feeb3b3c1bd5bb79471d9c8e",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第一篇 零基础入门：30分钟看懂离心泵工作原理与解剖结构 > 1.7 读懂离心泵四大性能曲线与“关出口阀启泵”铁律",
+        "page": 0,
+        "quote": "- **Q-H（流量-扬程）曲线——一路下坡**：出水量越大，出口压力（扬程）越低；零流量闭阀时扬程最高。额定流量 **100.0 m³/h** 时对应出口压力 **0.312 MPa**。\n- **Q-P（流量-轴功率）曲线——一路爬坡**：这是离心泵最重要的“反向规律”——**流量越大，电机干活越重，电流和功率越高！** 关闭出口阀零流量时功率反而**最小**（仅额定功率的 **30%~40%**），全开大流时最易过载跳闸。\n- **Q-η（流量-效率）曲线——单峰小山包**：山顶最高点就是额定设计点（100.0 m³/h、0.312 MPa、22.5 A），此时水流最稳、省电且振动最小；长期偏离 91.0~109.0 m³/h 绿区会导致效率暴跌、温振升高。\n- **Q-NPSHr（流量-必须汽蚀余量）曲线——越往右越上翘**：流量越大，泵越需要更高的入口富余压力防汽化；超流大开阀门极易把入口压拉低到 **-0.040 MPa 预警线**以下爆发汽蚀。",
+        "score": 0.7107836604118347,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.9508566856384277
+      },
+      {
+        "doc_id": "6a761b7c004d92903c1dd2c6a8a20e05",
+        "chunk_id": "72f8e5a587540f54a93a82c20be40d71",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.3 故障二：吸入滤网堵塞与泵腔汽蚀脱流（CAVITATION） > 典型现象组合与时间演进特征",
+        "page": 0,
+        "quote": "1. **入口压力暴跌进深负压区**：正常运行时泵入口压力为微正压 `0.020 MPa`（绿区下限 `-0.020 MPa`）。当吸入不畅发生时，`press_in` 跌破 `-0.040 MPa` 预警线，触发 `PAL-103` 报警码及 `PRESS_IN_LOW` 规则判据；若继续恶化至 `press_in ≤ -0.055 MPa`，则立即触发 `PRESS_IN_TRIP` 停机拦截，防止叶轮被彻底拉穿报废。\n2. **流量骤降与 2 分钟滑窗剧烈锯齿抖动（CV 失稳）**：泵送流量跌破 `85.0 m³/h`（触发 `FAL-104` 报警码及 `FLOW_DEV` 偏离判据），同时在最近连续 2 分钟（`120 秒`、不少于 `12 个`采样点）的滚动时间窗内，流量与出口压力呈现出剧烈的上下锯齿状暴跳，导致离散度变异系数 `CV ≥ 12.0%`，触发 `CV_UNSTABLE` 规则码。",
+        "score": 0.7332753539085388,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.9357256293296814
+      },
+      {
+        "doc_id": "c938ee87d676c04949e21d0d657a4b69",
+        "chunk_id": "58edeaa014eff818a4a18e10548c500c",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.6 故障五：叶轮口环磨损内漏与水力工况失衡（HYDRAULIC_IMBALANCE） > 典型现象组合与“内漏 vs 管网憋压”两张脸辨析",
+        "page": 0,
+        "quote": "1. **叶轮口环磨损内漏的典型 SCADA 特征**：泵体运行表面看似平稳，驱动端温度 `temp_de` 维持在 `45~52℃`，两端振动 `vib_rms` 处于 `1.5~2.8 mm/s` 绿区，入口压力 `press_in` 也稳稳停在 `0.00~0.020 MPa` 正常范围内（没有吸入堵塞也没有严重汽蚀）。然而，无论操作工怎么把出口调节阀开到 100%，实际流量就是徘徊在 `85.0 m³/h` 以下（偏离额定 `100.0 m³/h` 超过 `±15%` 阈值，触发 `FLOW_DEV` 与 `FAL-104`），同时出口压力 `press_out` 持续偏低（偏离额定 `0.312 MPa` 超过 `±20%` 阈值，触发 `PRESS_OUT_DEV`，或长期跌破绿区下限 `0.290 MPa`），电机电流略低于额定值或出现小幅无力漂移。\n2. **与管网系统工况漂移的准确区分方法**：新手面对 `FLOW_DEV` 流量偏低时，必须养成同时看一眼 `press_out` 出口压力表的好习惯，切不可把外部管网问题当成口环磨损拆泵：",
+        "score": 0.7107397615909576,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.9115309715270996
+      },
+      {
+        "doc_id": "ad676bbc3a00e78a92729c06869cedfc",
+        "chunk_id": "9e825491d92bea7a8cbd36adc566a833",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第七篇 机械密封与填料密封（盘根）原理、防损压装、试漏与冲洗系统维护 > 7.1 机械密封为什么能“滴水不漏”：四道密封点与微米级液膜原理 > 7.1.2 机械密封四道密封点（A、B、C、D 泄漏点反推法）",
+        "page": 0,
+        "quote": "现场排查泄漏时，应在安全停机确认后用洁净干纸巾擦干压盖周边，配合手电筒观察第一滴水的冒出源头：若水从轴套外壁与压盖中心孔缝隙渗出且运转时伴随甩水，应重点检查 A 点端面镜面损伤及 B 点胶圈浮动性；若水从压盖内孔里侧稳步渗流而轴套干燥，应拆检 C 点静环 O 形圈及防转销对位；若水从压盖外缘法兰缝隙渗出，则应优先检查 D 点静垫片及压盖螺栓受力均匀度。\n---",
+        "score": 0.7558704614639282,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.9006205797195435
+      },
+      {
+        "doc_id": "5117e99da81f03a3c0b045d275070aaa",
+        "chunk_id": "0ad0e10844016fbd8927ef0a28e5ca62",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第七篇 机械密封与填料密封（盘根）原理、防损压装、试漏与冲洗系统维护 > 7.6 机封静态气密/水压试漏与运行前排气验证 > 7.6.1 充液排气与静态保压试漏（0.2~0.3 MPa 保压 15 分钟）",
+        "page": 0,
+        "quote": "1. **充液与高点排气**：电机保持断电上锁，微开进口阀或接入试压清水缓慢灌满泵壳与密封腔，打开泵体高点及冲洗管路高点排气阀，直至排出口稳定喷出连续无气泡的饱满液柱后关闭。严禁密封腔存留气囊时试验或启动。\n2. **静态保压试漏**：使用系统静压或手压试压泵稳步加压至 `0.2~0.3 MPa`（不得超过设备允许静压上限），关闭进压阀稳压保压 `15` 分钟；对严禁进水工况，应按规程改用干燥洁净氮气或无油压缩空气加压至 `0.15~0.20 MPa` 气密保压，用中性肥皂水刷涂压盖接缝、轴套环隙与管接头查漏，确认无连续气泡。保压期间应用干纸巾擦干压盖周边，借助手电观察压盖正下方外缘（D 点）与底部泄流孔/轴套下沿（A/B/C 点汇流处），应完全干燥无挂滴、无渗漏且无明显掉压。禁止静态试漏出现渗漏时幻想“开车磨合止漏”而强行启动，发现渗漏应立即泄压拆检。",
+        "score": 0.7003079056739807,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.8754809498786926
+      },
+      {
+        "doc_id": "887d4902fc48f1f9d2f0261fd1faf516",
+        "chunk_id": "6cefa628c399e6a0014d403cd82a1e0e",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.1 不用仪表的现场“望闻问切”五步感官巡检法 > 第一步：望（用眼观察外观、油位与仪表）",
+        "page": 0,
+        "quote": "1. **检查密封腔与压盖周围**：巡检人员应仔细查看机械密封压盖四周、轴套外露段、泵壳中分面及法兰接口处有无渗漏水迹、油渍、结晶颗粒或白色碱霜结垢。即使地面表面干燥，只要压盖下方或支架凹槽残留干涸白霜、盐渍或水锈流痕，即提示该处曾发生微漏或蒸汽逸散，应记录追踪。\n2. **核验轴承箱恒位油杯与视油镜**：观察稀油润滑轴承箱时，应俯身平视视油镜与恒位油杯，核验润滑油液位是否处于视油镜 **1/2 ~ 2/3** 的居中红线位置；液位过低易致油膜破裂干磨，过高则会搅油发热。同时应观察油质颜色：正常新油呈清澈淡黄或琥珀色；若润滑油乳化变白如牛奶状，提示冷却水或蒸汽窜入轴承箱；若油色发黑发臭、混有炭渣或金属闪光碎屑，提示油脂氧化变质或轴承磨损剥落，应及时取样核验并安排换油。\n3. **观察就地入口与出口压力表指针**：巡检人员应正对表盘读取入口真空压力表和出口压力表。正常运行指针应平稳微颤；若指针出现剧烈左右抖动或高频跳针，提示泵腔发生汽蚀、吸入管漏气或上游液位过低导致吸空；若指针完全卡死不动，应检查导压管是否堵塞、根部针阀是否误关或表计损坏。",
+        "score": 0.6795281171798706,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.8693745136260986
+      },
+      {
+        "doc_id": "32f19031d6b065a80bb7d6a86b1aa18f",
+        "chunk_id": "57a233465b33fee0258fec94475c08e6",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第十篇 新手实战速查工具箱——全症状速查大表、公差力矩表、六大现场抢修复盘实录与三十大禁忌 > 10.1 现场二十大常见症状→SCADA特征→根因→3分钟应急动作总表",
+        "page": 0,
+        "quote": "| 序号 | 现场症状 | SCADA 时序与报警特征 | 核心根因与排查指向 | 3分钟应急处置动作（含安全门槛） |\n| :--- | :--- | :--- | :--- | :--- |\n| 3 | 出口压力偏低（扬程不足） | `press_out < 0.290 MPa`（偏离 `> 20%`），常伴 `flow_rate < 85 m³/h` 报 `FAL-104`。 | 叶轮口环磨大内回流；机封或盖垫渗漏；叶轮半堵或电机反转。 | 核对就地压力表与转速，查泵体外漏。轻微堵塞可反冲洗，确认内磨应切备泵解体换口环。 |\n| 4 | 电流超 29 A 伴低流量冲突 | `motor_current ≥ 29.0 A` 报 `IAH-106`，同时 `flow_rate < 85 m³/h` 报 `FAL-104`。 | 口环夹入焊渣硬物卡阻；泵轴弯曲碰摩；介质粘度突增。 | 禁开大出口阀强拉流量，立即切机挂 LOTO 锁（停电锁死防误启）。冷却后盘车清渣测轴跳动。 |",
+        "score": 0.6188675761222839,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.8162354230880737
+      },
+      {
+        "doc_id": "1bbe2e0ca920cc677c53b00e770e2c30",
+        "chunk_id": "5450c5edd642573e821439df6891ce1d",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.3 必须死记硬背的绿区、预警线、停机红线与 ISA-5.1 / 诊断规则码全表",
+        "page": 0,
+        "quote": "| 监控维度 | 测点或计算指标 | 额定值 | 绿区（正常运行） | 预警线（黄色干预） | 停机红线（红色强制阻断） | ISA-5.1 报警代号 | 诊断规则码与依据出处 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **水力** | 瞬时流量 `flow_rate` | `100.0 m³/h` | `91.0 ~ 109.0 m³/h`（`GB/T 3216` ±9%） | 低报 `< 85.0 m³/h`；偏离额定 `> 15%` | 有效运行门槛 `20.0 m³/h`（低于此值且停机态不报偏离） | 低报 `FAL-104` | `FLOW_DEV`（规范 5.1 节；流量 `> 20.0 m³/h` 激活） |\n| **水力** | 出口压力 `press_out` | `0.312 MPa` | `0.290 ~ 0.334 MPa`（±7%） | 偏离额定 `> 20%`（超出 `0.250~0.374 MPa`） | 联动失压停机排查 | 常与 `FAL-104` / `PAL-103` 并发 | `PRESS_OUT_DEV`（规范 5.1 节；流量 `> 20.0 m³/h` 激活） |",
+        "score": 0.5982930660247803,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.5541754364967346
+      },
+      {
+        "doc_id": "c938ee87d676c04949e21d0d657a4b69",
+        "chunk_id": "8c972be338f8b812b5f95a0e532c80c9",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.6 故障五：叶轮口环磨损内漏与水力工况失衡（HYDRAULIC_IMBALANCE） > 典型现象组合与“内漏 vs 管网憋压”两张脸辨析",
+        "page": 0,
+        "quote": "- **低流量 + 低出口压（`flow < 85 m³/h` 且 `press_out < 0.250 MPa`）**：如果确认进口阀门全开且进口压力正常、电机转向正确，则高度指向**泵内部件磨损（叶轮前后口环间隙超标内漏、叶轮叶片严重腐蚀变短）**，导致泵本身的扬程-流量曲线整体塌陷。\n- **低流量 + 高出口压（`flow < 85 m³/h` 且 `press_out > 0.334 MPa` 甚至逼近 `0.36~0.38 MPa` 关死点扬程）**：这绝不是泵自身磨损，而是**下游管网憋压阻滞**（例如出口手动阀没开全、出口止回阀卡在半开位、下游换热器或工艺管线结垢堵塞），导致液体憋在泵出口出不去，压力顶高而流量暴跌、电流同时下跌。\n- **大流量 + 低出口压 + 高电流（`flow > 109 m³/h`、`press_out < 0.290 MPa`、`motor_current` 接近或超过 `26~29 A`）**：则往往是下游工艺管线爆管泄压、旁通阀误打开或储罐背压骤降，导致离心泵偏离高效区向右端大流量区飞奔，极易引发电机过载跳闸或伴生汽蚀。",
+        "score": 0.6762784123420715,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.4701375663280487
+      },
+      {
+        "doc_id": "922078f8156e99b52a72b7ee143f6dc6",
+        "chunk_id": "8125b379f68b02b049185c1749cae440",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第十篇 新手实战速查工具箱——全症状速查大表、公差力矩表、六大现场抢修复盘实录与三十大禁忌 > 10.2 IS100-80-160 关键配合公差、振动温度限值与螺栓力矩速查表 > 表 10.2-2 SCADA 运行状态、振动与温度国标限值速查表",
+        "page": 0,
+        "quote": "| 监测物理量 | 额定基准 | 绿区正常范围 | 预警线与报警码 | 停机线与拦截码 | 补充判据 |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| 轴承温度 `temp_de` | `45.0℃`（NDE `43.0℃`） | `35.0 ~ 65.0℃` | `≥ 70.0℃`（`TAH-101`） | `≥ 80.0℃`（`TAHH-101`） | `≥ 60℃` 计斜率：`0.2~0.8℃/min` 慢爬；`≥ 0.8℃/min` 急剧恶化。 |\n| 振动有效值 `vib_rms` | `1.45` / `1.35 mm/s` | `0.50 ~ 2.80 mm/s` | `> 3.5 mm/s`（`VAH-102`） | `> 4.5 mm/s`（`VAHH-102`） | 双端 `> 5.0 mm/s` 判同步高；单端超标对端 `< 3.0 mm/s` 判单端主导。 |\n| 输送流量 `flow_rate` | `100.0 m³/h` | `91.0 ~ 109.0 m³/h` | `< 85.0 m³/h`（`FAL-104`） | 停机段门槛 `< 20.0 m³/h` | 偏离 `> 15%` 报工况漂移；2 min 窗 `CV ≥ 12%` 判气蚀失稳。 |\n| 出口压力 `press_out` | `0.312 MPa` | `0.290 ~ 0.334 MPa` | 偏离 `> 20%`（`PRESS_OUT_DEV`） | 配合管道超压联锁 | 压头降伴电流高查卡阻，压头降伴渗滴查密封磨损。 |\n| 入口压力 `press_in` | `0.020 MPa` | `-0.020 ~ +0.050 MPa` | `< -0.040 MPa`（`PAL-103`） | `≤ -0.055 MPa`（`PRESS_IN_TRIP`） | 负压超限叠加大波动即确认为滤网堵塞或吸上高度不足汽蚀。 |\n| 电机电流 `motor_current` | `22.5 A` | `18.0 ~ 26.0 A` | `< 16.0 A`（`IAL-105`） | `≥ 29.0 A`（`IAH-106`） | 电流 `≥ 29 A` 伴流量 `< 85 m³/h` 触发证据冲突人工复核。 |",
+        "score": 0.6189550459384918,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.3254554271697998
+      },
+      {
+        "doc_id": "eaba3bdebf3332467da87e9f07d95a9d",
+        "chunk_id": "ece54b8a7ebc2df013408a22819118c9",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第十篇 新手实战速查工具箱——全症状速查大表、公差力矩表、六大现场抢修复盘实录与三十大禁忌 > 10.3 常见运维与故障处置真实复盘实录（六大典型现场工单） > 复盘五：晚间机械密封磨损泄漏导致水力效率偏离（`19:00 ~ 20:30`）",
+        "page": 0,
+        "quote": "1. **现象与 SCADA 告警**：`19:00 ~ 20:30` 期间流量逐步跌至 `76.57 m³/h`（`FAL-104`），出口压力跌至 `0.221 MPa`（偏离超 `20%`），而温振保持绿区（`temp_de ≤ 51.2℃`、`vib_rms_de ≤ 2.29 mm/s`）；现场巡检照片拍到机封压盖下方连续滴水渗液。\n2. **安全门禁处置态度**：结合现场照片确认模式 `SEAL_LEAK`，一般渗滴判 `MANUAL_REVIEW` 切泵换封；若照片检出易燃有毒介质喷淋级 `SEVERE` 泄漏，则门禁立即升级 `CRITICAL` 触发 `BLOCK` 急停。\n3. **现场排查步骤**：切备泵并执行 LOTO 隔离泄压排空后拆解机封，核验动静环摩擦副端面存在颗粒划槽及偏磨，O 形圈弹性退化，同时查出 Plan 11 自冲洗管（从出口引介质降温冲洗密封面的细管）孔板半堵。",
+        "score": 0.6378242373466492,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.3153115212917328
+      },
+      {
+        "doc_id": "75b2930e98b418b66ddcffb39aef2830",
+        "chunk_id": "23bb81f09e057c4cc9f148cceb5da504",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第九篇 灌泵排气、点动试转向、分级带载试车验收与预防性维护（PM）体系 > 9.2 灌泵彻底排气与点动试转向操作规范",
+        "page": 0,
+        "quote": "### 9.2 灌泵彻底排气与点动试转向操作规范\n离心泵依靠叶轮高速甩动液体产生离心力来吸液增压。空气密度仅为水的约八百分之一，若泵腔内滞留空气，叶轮高速旋转时只能甩动中心空气空转，无法形成吸力与出口压力，这种故障称为**“气缚”**（如同用破洞的吸管无法吸上饮料）。发生气缚时泵无流量输出，机械密封更会在数十秒内因缺液干磨烧毁，因此开机前必须彻底灌泵排气。",
+        "score": 0.6585016250610352,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.17964458465576172
+      }
+    ],
+    "mechanism": "",
+    "requirements": [],
+    "actions": [],
+    "error": "规程提炼失败：ValueError",
+    "query": "{\"engineer\": \"晚间巡检发现机械密封压盖下方有渗液滴水痕迹，出口压力与输送流量明显低于额定工况并触发 FAL-104，轴承温度和振动未越预警线；用户请求给出机械密封与水力排查方案。\", \"data_status\": \"OK\", \"flags\": [\"FLOW_DEV\", \"PRESS_OUT_DEV\"], \"descriptions\": [\"19:30 起进入 WARNING 段，流量与出口压力同时偏离额定工况：流量均值由 94.0 m³/h 降至 80.21 m³/h，出口压力均值由 0.295 MPa 降至 0.242 MPa，两条偏离规则在 19:30~20:30 全程命中。\", \"19:30 之后驱动端温度由平稳转为持续爬升，斜率由 -0.003 ℃/min 变为 0.075 ℃/min，窗口内最高达 51.2 ℃；非驱动端温度同步走高至 46.9 ℃。\", \"驱动端振动与温度在 WARNING 段同步上行，振动斜率由 -0.0 转为 0.009 mm/s/min，最高 2.29 mm/s，非驱动端振动最高 1.98 mm/s。\", \"窗口内出现过报警码 FAL-104，与 19:30 起的状态切换同时段存在。\", \"全程未发生停机，电机电流由 21.83 A 小幅降至 20.3 A，流量与压力离散度（CV）均保持在 4% 以内。\"], \"vision\": \"[图1] leak_close.png\\n画面为室内泵组近景，左侧是深灰色铸铁泵体（蜗壳），中部为带螺栓的填料压盖/密封压盖区域，右侧为蓝色电机与联轴器护罩。压盖下方及泵体下部可见明显的深褐色油状液体痕迹，沿泵体与底座向下流淌，底座上表面有大片积液并反光。泵体与压盖表面有油污、锈迹和积垢。背景可见蓝色管道与阀门，画面整体光线偏暗，局部有反光。\\n本图未核验：画面中未见压力表、温度计等表计，无法读取任何读数；铭牌未出现在画面内，无法核对设备型号与参数；无 OCR 结果，画面内无可辨识文字；液体颜色偏深褐，仅凭图像无法区分是润滑油还是输送介质；泵体下部与底座部分区域被阴影和反光遮挡，细节不清；未拍到电机接线盒、告警指示灯等电气部位，无法核对告警码对应指示；OCR 未生效（未安装 pytesseract（pip install pytesseract））：本图未经文字提取，结论全部来自视觉模型\\n\\n未核验汇总：\\n- [图1] leak_close.png：画面中未见压力表、温度计等表计，无法读取任何读数；铭牌未出现在画面内，无法核对设备型号与参数；无 OCR 结果，画面内无可辨识文字；液体颜色偏深褐，仅凭图像无法区分是润滑油还是输送介质；泵体下部与底座部分区域被阴影和反光遮挡，细节不清；未拍到电机接线盒、告警指示灯等电气部位，无法核对告警码对应指示；OCR 未生效（未安装 pytesseract（pip install pytesseract））：本图未经文字提取，结论全部来自视觉模型\"}",
+    "sub_questions": [
+      "机械密封压盖下方渗液滴漏的排查方案：如何判断是机械密封泄漏还是填料密封泄漏，密封泄漏的常见原因与处理步骤",
+      "离心泵出口压力与输送流量同时低于额定工况（流量由 94.0 m³/h 降至 80.21 m³/h，出口压力由 0.295 MPa 降至 0.242 MPa）的水力故障排查步骤与原因分析",
+      "报警码 FAL-104 的含义、触发条件与处理措施",
+      "机械密封泄漏与流量、出口压力下降同时出现时，密封泄漏是否会导致泵性能下降，两者的关联排查顺序"
+    ],
+    "refused_queries": [],
+    "retrieval_rounds": 1,
+    "reranked": true,
+    "reviewed": false,
+    "degraded": true,
+    "generation_status": "FAILED",
+    "embedding_model": "BAAI/bge-small-zh-v1.5",
+    "reranker_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "retrieval_artifact_id": "1f226c14584be1e51096e2169a4754d1081f7dd9eb3ca54fb6d35d5fea8e813c"
+  },
+  "reasoning": {
+    "proposal": {
+      "failure_mode": "SEAL_LEAK",
+      "confidence": "MEDIUM",
+      "support_refs": [
+        {
+          "kind": "VISION",
+          "id": "seal-leak-close",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\sample_inputs\\vision\\leak_close.png"
+        },
+        {
+          "kind": "ENGINEER_TEXT",
+          "id": "engineer_text",
+          "locator": "context.user_query"
+        },
+        {
+          "kind": "THRESHOLD",
+          "id": "FLOW_DEV",
+          "locator": "data.threshold_flags"
+        },
+        {
+          "kind": "THRESHOLD",
+          "id": "PRESS_OUT_DEV",
+          "locator": "data.threshold_flags"
+        },
+        {
+          "kind": "MEASUREMENT",
+          "id": "avg_flow",
+          "locator": "data.measurements/overall"
+        },
+        {
+          "kind": "MANUAL",
+          "id": "eaba3bdebf3332467da87e9f07d95a9d#ece54b8a7ebc2df013408a22819118c9",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        {
+          "kind": "MANUAL",
+          "id": "922078f8156e99b52a72b7ee143f6dc6#8125b379f68b02b049185c1749cae440",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        {
+          "kind": "MANUAL",
+          "id": "ad676bbc3a00e78a92729c06869cedfc#9e825491d92bea7a8cbd36adc566a833",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        {
+          "kind": "MANUAL",
+          "id": "5117e99da81f03a3c0b045d275070aaa#0ad0e10844016fbd8927ef0a28e5ca62",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      ],
+      "explanation": "视觉在密封压盖下方与底座检出连续液流与积液（HIGH），现场巡检亦报告压盖下方渗液滴水；同时流量由 94.0 降至 80.21 m³/h（低于 85.0 预警线，FLOW_DEV/FAL-104）、出口压力由 0.295 降至 0.242 MPa（低于 0.290 绿区下限且偏离额定 0.312 MPa 超 20%，PRESS_OUT_DEV），而温振仍在绿区（51.2℃ < 70℃、2.29 mm/s < 3.5 mm/s），与手册复盘五及表10.2-2“压头降伴渗滴查密封磨损”的模式一致。但液体性质（润滑油/介质）未核验，泄漏点归属（A/B/C/D 点）未定位，口环内漏等竞争假设未排除，故置信度取 MEDIUM。"
+    },
+    "hypotheses": [
+      {
+        "failure_mode": "SEAL_LEAK",
+        "confidence": "MEDIUM",
+        "support_refs": [
+          {
+            "kind": "VISION",
+            "id": "seal-leak-close",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\sample_inputs\\vision\\leak_close.png"
+          },
+          {
+            "kind": "ENGINEER_TEXT",
+            "id": "engineer_text",
+            "locator": "context.user_query"
+          },
+          {
+            "kind": "THRESHOLD",
+            "id": "FLOW_DEV",
+            "locator": "data.threshold_flags"
+          },
+          {
+            "kind": "THRESHOLD",
+            "id": "PRESS_OUT_DEV",
+            "locator": "data.threshold_flags"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "eaba3bdebf3332467da87e9f07d95a9d#ece54b8a7ebc2df013408a22819118c9",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "ad676bbc3a00e78a92729c06869cedfc#9e825491d92bea7a8cbd36adc566a833",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [],
+        "status": "SUPPORTED",
+        "explanation": "外漏有视觉与巡检双重指向，且与流量/出口压力同步下降的水力偏离模式吻合；但泄漏点归属与液体性质待核验。"
+      },
+      {
+        "failure_mode": "HYDRAULIC_IMBALANCE",
+        "confidence": "MEDIUM",
+        "support_refs": [
+          {
+            "kind": "THRESHOLD",
+            "id": "FLOW_DEV",
+            "locator": "data.threshold_flags"
+          },
+          {
+            "kind": "THRESHOLD",
+            "id": "PRESS_OUT_DEV",
+            "locator": "data.threshold_flags"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "avg_flow",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "min_press_in",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "c938ee87d676c04949e21d0d657a4b69#58edeaa014eff818a4a18e10548c500c",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "c938ee87d676c04949e21d0d657a4b69#8c972be338f8b812b5f95a0e532c80c9",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [],
+        "status": "INSUFFICIENT",
+        "explanation": "低流量+低出口压（0.242 MPa < 0.250 MPa）且入口压力最低 0.008 MPa 未跌破 -0.040 MPa 预警线，符合口环内漏/叶轮磨损的曲线塌陷特征；但缺少口环间隙、拆检与出口阀开度信息，无法与密封泄漏区分，属未排除的竞争假设。"
+      },
+      {
+        "failure_mode": "CAVITATION",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "MEASUREMENT",
+            "id": "min_press_in",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "6a761b7c004d92903c1dd2c6a8a20e05#72f8e5a587540f54a93a82c20be40d71",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [
+          {
+            "kind": "MEASUREMENT",
+            "id": "min_press_in",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "ENGINEER_TEXT",
+            "id": "engineer_text",
+            "locator": "context.user_query"
+          }
+        ],
+        "status": "INSUFFICIENT",
+        "explanation": "入口压力最低 0.008 MPa 仍处绿区（-0.020~0.050 MPa），未触发 PAL-103；流量与压力 CV 均 < 4%，远低于 12% 汽蚀失稳判据，故汽蚀证据不足。"
+      },
+      {
+        "failure_mode": "BEARING_DEGRADATION",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_temp_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "922078f8156e99b52a72b7ee143f6dc6#8125b379f68b02b049185c1749cae440",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_temp_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_temp_nde",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_nde",
+            "locator": "data.measurements/overall"
+          }
+        ],
+        "status": "INSUFFICIENT",
+        "explanation": "驱动端温度 51.2℃、振动 2.29 mm/s，非驱动端 46.9℃/1.98 mm/s，均在绿区（35~65℃、0.5~2.8 mm/s）内，未达 70℃/3.5 mm/s 预警线；温度斜率 0.075 ℃/min 亦低于 0.2 ℃/min 慢爬判据。温振同步小幅上行属待核验趋势，不足以证明轴承损伤。"
+      },
+      {
+        "failure_mode": "MOTOR_OVERLOAD",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "ENGINEER_TEXT",
+            "id": "engineer_text",
+            "locator": "context.user_query"
+          }
+        ],
+        "contradicting_refs": [
+          {
+            "kind": "ENGINEER_TEXT",
+            "id": "engineer_text",
+            "locator": "context.user_query"
+          }
+        ],
+        "status": "INSUFFICIENT",
+        "explanation": "电流由 21.83 A 降至 20.3 A，处于 18~26 A 绿区，远离 29 A 过载线；低流量下电流下降符合 Q-P 曲线规律，不支持过载。"
+      },
+      {
+        "failure_mode": "NORMAL",
+        "confidence": "LOW",
+        "support_refs": [],
+        "contradicting_refs": [
+          {
+            "kind": "THRESHOLD",
+            "id": "FLOW_DEV",
+            "locator": "data.threshold_flags"
+          },
+          {
+            "kind": "THRESHOLD",
+            "id": "PRESS_OUT_DEV",
+            "locator": "data.threshold_flags"
+          },
+          {
+            "kind": "VISION",
+            "id": "seal-leak-close",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\sample_inputs\\vision\\leak_close.png"
+          }
+        ],
+        "status": "INSUFFICIENT",
+        "explanation": "流量与出口压力双项偏离规则全程命中，且视觉检出外漏，不能判为正常。"
+      }
+    ],
+    "evidence_sources": [
+      "DATA",
+      "MANUAL",
+      "VISION",
+      "ENGINEER_TEXT"
+    ],
+    "summary": "视觉在密封压盖下方与底座检出连续液流与积液（HIGH），现场巡检亦报告压盖下方渗液滴水；同时流量由 94.0 降至 80.21 m³/h（低于 85.0 预警线，FLOW_DEV/FAL-104）、出口压力由 0.295 降至 0.242 MPa（低于 0.290 绿区下限且偏离额定 0.312 MPa 超 20%，PRESS_OUT_DEV），而温振仍在绿区（51.2℃ < 70℃、2.29 mm/s < 3.5 mm/s），与手册复盘五及表10.2-2“压头降伴渗滴查密封磨损”的模式一致。但液体性质（润滑油/介质）未核验，泄漏点归属（A/B/C/D 点）未定位，口环内漏等竞争假设未排除，故置信度取 MEDIUM。",
+    "insufficient_evidence": false,
+    "conflicts": [],
+    "limitations": [
+      "视觉仅凭颜色无法区分深褐色液体是润滑油、密封冲洗液还是输送介质，泄漏介质性质待取样核验。",
+      "泄漏点归属（A 点端面/B 点胶圈/C 点静环 O 圈/D 点压盖垫片）未定位，需按 7.1.2 四道密封点反推法在停机泄压后擦干观察首滴源头。",
+      "FAL-104 报警码定义未在本次证据中给出正式码表，仅按手册 2.3/10.2 与 FLOW_DEV（流量 < 85.0 m³/h）对应理解，需核对现场报警系统定义。",
+      "口环磨损内漏与密封泄漏两种模式均可解释低流量+低出口压，尚未通过拆检、口环间隙测量或出口阀开度确认排除。",
+      "未提供出口调节阀开度、下游管网背压与泵转速数据，无法排除管网憋压/工况漂移。",
+      "温振虽在绿区但呈同步小幅上行（温度斜率 0.075 ℃/min、振动斜率 0.009 mm/s/min），属待核验趋势，需持续监测并核对传感器口径与校验状态。",
+      "OCR 未生效、画面无表计与铭牌，图像无法与 SCADA 读数交叉核对；泵体下部与底座部分区域被阴影遮挡。",
+      "规程提炼环节报错（ValueError），manual 通道处于降级状态，检索结论完整性受限。",
+      "未发生停机不等于联锁失效，本系统不做控制与联锁判定。"
+    ],
+    "error": ""
+  },
+  "alert": {
+    "severity": "NOTICE",
+    "popup_required": false,
+    "has_ai_conflict": false,
+    "alert_id": "2cfa9fea89f07141",
+    "title": "安全操作注意事项",
+    "hard_triggers": [
+      "视觉检出异常观测【LEAK / MODERATE】（位置：泵体密封压盖（填料压盖）下方）。",
+      "视觉检出异常观测【LEAK / MODERATE】（位置：泵底座上表面）。",
+      "视觉检出异常观测【SCALE / MINOR】（位置：密封压盖及泵体表面）。",
+      "触发预警指标【FLOW_DEV】：流量工况偏离额定值（规范 5.1）。",
+      "触发预警指标【PRESS_OUT_DEV】：出口压力工况偏离额定值（规范 5.1）。"
+    ],
+    "safety_measures": [
+      "执行拆解或检漏前，必须先停机断电并完成 LOTO，严密关闭泵进出口隔离阀、打开泵腔排液阀确认内部压力彻底泄放至 0 MPa。",
+      "现场处置介质泄漏或拆开压盖时须站在侧面并佩戴防护面罩与防腐蚀/隔热手套，严防残余带压介质喷溅伤人。"
+    ],
+    "handling_and_diagnosis_guide": [
+      "核查外冲洗管路（API Plan）流量与压力是否通畅，检查动静环密封面有无热裂、划痕；注意乙丙橡胶（EPDM）密封圈严禁涂抹矿物油润滑。"
+    ],
+    "disclaimer": "智能助理意见仅供参考，不可作为权威信源；若智能助理建议与硬性安全要求冲突，一律以硬性安全要求与现场实测为准。"
+  },
+  "session": {
+    "turn_count": 1,
+    "repair_steps": [
+      {
+        "step_id": "step-1",
+        "instruction": "先落实安全前提再动手：停机断电并完成挂牌上锁，关闭进出口隔离阀、打开泵腔排液阀确认压力泄放至零，待泵体自然冷却；处置泄漏与拆压盖时站在侧面，佩戴防护面罩与耐介质手套，防止残余带压介质喷溅。同时取样确认渗漏液体性质（介质、冲洗液或润滑油），并核对出口调节阀开度、下游背压与泵转向，排除管网憋压与工况漂移。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "ENGINEER_TEXT",
+          "id": "engineer_text",
+          "locator": "context.user_query"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N6",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-2",
+        "instruction": "按四道密封点反推法定位泄漏源头：用洁净干纸巾擦干压盖周边，手电筒观察第一滴水的冒出位置——若从轴套外壁与压盖中心孔缝隙渗出且运转时甩水，重点查端面镜面损伤与动环胶圈浮动性；若从压盖内孔里侧稳步渗流而轴套干燥，拆检静环 O 形圈与防转销对位；若从压盖外缘法兰缝隙渗出，优先查静垫片与压盖螺栓受力均匀度。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "ad676bbc3a00e78a92729c06869cedfc#9e825491d92bea7a8cbd36adc566a833",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N7",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-3",
+        "instruction": "拆检密封时同步核查外冲洗管路流量与压力是否通畅，检查动静环密封面有无热裂、划痕与端面偏磨；更换密封圈时注意乙丙橡胶材质严禁涂抹矿物油润滑，应按厂家要求使用相容润滑剂，压盖螺栓对角均匀分次紧固，避免单侧过紧导致端面偏斜再漏。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "ad676bbc3a00e78a92729c06869cedfc#9e825491d92bea7a8cbd36adc566a833",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N8",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-4",
+        "instruction": "回装后必须做充液排气与静态保压试漏：断电上锁状态下缓慢灌满泵壳与密封腔，打开泵体与冲洗管路高点排气阀，直至连续无气泡液柱后关闭，严禁密封腔存气启动；随后加压至 0.2~0.3 MPa 稳压保压 15 分钟，压降与渗漏均合格方可进入点动试转向与分级带载试车。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "5117e99da81f03a3c0b045d275070aaa#0ad0e10844016fbd8927ef0a28e5ca62",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N9",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-5",
+        "instruction": "若密封修复后流量与出口压力仍低于 85 m³/h 与 0.290 MPa，则转入水力侧排查：解体检查叶轮前后口环间隙是否超标、叶片有无腐蚀变短与堵塞，测量口环配合间隙并与图纸公差比对，必要时更换口环或叶轮；同时复核出口阀实际开度与管网背压，确认不是憋压或工况漂移造成的假性低扬程。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "c938ee87d676c04949e21d0d657a4b69#8c972be338f8b812b5f95a0e532c80c9",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N10",
+        "completed": false,
+        "completed_at": ""
+      }
+    ],
+    "turns": [
+      {
+        "turn_index": 1,
+        "created_at": "2026-11-21T19:38:49",
+        "engineer_input": "晚间巡检发现机械密封压盖下方出现渗液滴水痕迹，同时出口压力与输送流量明显低于额定工况触发 FAL-104，轴承温度和振动尚未越预警线，请给出机械密封与水力排查方案。",
+        "checked_step_ids": [],
+        "telemetry_window": "2026-09-15T19:00:00 ~ 2026-09-15T20:30:00",
+        "added_image_ids": [
+          "seal-leak-close"
+        ],
+        "lead_in": "本轮现象指向机械密封磨损泄漏叠加水力效率下降：压盖下方连续渗液与流量、出口压力同步跌破预警线，而温振仍在绿区。建议先停机断电挂牌、隔离泄压并自然冷却，再按四道密封点反推定位漏源，修复后做保压试漏，并保留口环内漏的并行排查。",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "kind": "OBSERVATION",
+            "claim": "现场巡检与照片均确认机械密封压盖下方存在连续渗液：压盖下缘至泵体下部有一条深褐色湿润液流带，末端在底座上形成积液，压盖外圆与泵体下缘另有褐色污渍与锈斑，属中等程度泄漏。",
+            "parent_ids": [],
+            "bindings": [
+              {
+                "source_id": "vision:seal-leak-close:0",
+                "target_kind": "vision_finding",
+                "target_label": "照片 seal-leak-close LEAK(MODERATE)",
+                "quote_span": "压盖下缘至泵体下部有一条连续的深褐色湿润液流带，末端在底座上形成积液",
+                "char_start": 49,
+                "char_end": 83
+              },
+              {
+                "source_id": "vision:seal-leak-close:1",
+                "target_kind": "vision_finding",
+                "target_label": "照片 seal-leak-close LEAK(MODERATE)",
+                "quote_span": "底座钢板表面呈湿润反光的深色区域",
+                "char_start": 41,
+                "char_end": 57
+              },
+              {
+                "source_id": "vision:seal-leak-close:2",
+                "target_kind": "vision_finding",
+                "target_label": "照片 seal-leak-close SCALE(MINOR)",
+                "quote_span": "压盖外圆与泵体下缘可见褐色污渍与锈斑",
+                "char_start": 42,
+                "char_end": 60
+              },
+              {
+                "source_id": "turn:1:engineer",
+                "target_kind": "engineer_text",
+                "target_label": "第1轮现场输入",
+                "quote_span": "机械密封压盖下方出现渗液滴水痕迹",
+                "char_start": 6,
+                "char_end": 22
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N2",
+            "kind": "OBSERVATION",
+            "claim": "同期水力参数明显下滑：平均流量由约 94 m³/h 降至 80.21 m³/h，已跌破 85 m³/h 的流量预警线；平均出口压力由 0.295 MPa 降至 0.242 MPa，低于 0.290 MPa 绿区下限，相对额定 0.312 MPa 偏离超过 20%，触发流量与出口压力工况偏离规则及 FAL-104 报警。",
+            "parent_ids": [],
+            "bindings": [
+              {
+                "source_id": "metric:phase:0:avg_flow",
+                "target_kind": "measurement",
+                "target_label": "分段0 平均输送流量",
+                "quote_span": "平均输送流量: 94 m³/h",
+                "char_start": 0,
+                "char_end": 15
+              },
+              {
+                "source_id": "metric:phase:1:avg_flow",
+                "target_kind": "measurement",
+                "target_label": "分段1 平均输送流量",
+                "quote_span": "平均输送流量: 80.21 m³/h",
+                "char_start": 0,
+                "char_end": 18
+              },
+              {
+                "source_id": "metric:phase:1:avg_press_out",
+                "target_kind": "measurement",
+                "target_label": "分段1 平均出口压力",
+                "quote_span": "平均出口压力: 0.242 MPa",
+                "char_start": 0,
+                "char_end": 17
+              },
+              {
+                "source_id": "flag:FLOW_DEV",
+                "target_kind": "threshold_flag",
+                "target_label": "规则 FLOW_DEV",
+                "quote_span": "流量工况偏离额定值",
+                "char_start": 21,
+                "char_end": 30
+              },
+              {
+                "source_id": "flag:PRESS_OUT_DEV",
+                "target_kind": "threshold_flag",
+                "target_label": "规则 PRESS_OUT_DEV",
+                "quote_span": "出口压力工况偏离额定值",
+                "char_start": 26,
+                "char_end": 37
+              },
+              {
+                "source_id": "alarm:FAL-104",
+                "target_kind": "alarm",
+                "target_label": "报警 FAL-104",
+                "quote_span": "ISA-5.1 报警码 FAL-104",
+                "char_start": 0,
+                "char_end": 19
+              },
+              {
+                "source_id": "manual:32f19031d6b065a80bb7d6a86b1aa18f#57a233465b33fee0258fec94475c08e6",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第十篇 新手实战速查工具箱——全症状速查大表、公差力矩表、六大现场抢修复盘实录与三十大禁忌 > 10.1 现场二十大常见症状→SCADA特征→根因→3分钟应急动作总表",
+                "quote_span": "【工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第十篇 新手实战速查工具",
+                "char_start": null,
+                "char_end": null
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N3",
+            "kind": "OBSERVATION",
+            "claim": "轴承与振动仍处绿区但呈小幅上行趋势：驱动端最高轴承温度 51.2 ℃、非驱动端 46.9 ℃，驱动端最高振动 2.29 mm/s、非驱动端 1.98 mm/s，均未触及 70 ℃ 温度预警线与振动预警线；入口压力最低 0.008 MPa，仍在 0.00~0.020 MPa 正常区间，未见吸入侧深度负压。",
+            "parent_ids": [],
+            "bindings": [
+              {
+                "source_id": "metric:overall:max_temp_de",
+                "target_kind": "measurement",
+                "target_label": "全窗口 驱动端最高轴承温度",
+                "quote_span": "驱动端最高轴承温度: 51.2 ℃",
+                "char_start": 0,
+                "char_end": 17
+              },
+              {
+                "source_id": "metric:overall:max_vib_de",
+                "target_kind": "measurement",
+                "target_label": "全窗口 驱动端最高振动 RMS",
+                "quote_span": "驱动端最高振动 RMS: 2.29 mm/s",
+                "char_start": 0,
+                "char_end": 22
+              },
+              {
+                "source_id": "metric:overall:min_press_in",
+                "target_kind": "measurement",
+                "target_label": "全窗口 最低入口压力",
+                "quote_span": "最低入口压力: 0.008 MPa",
+                "char_start": 0,
+                "char_end": 17
+              },
+              {
+                "source_id": "metric:phase:1:slope_temp_de",
+                "target_kind": "measurement",
+                "target_label": "分段1 驱动端轴承温升斜率",
+                "quote_span": "驱动端轴承温升斜率: 0.075 ℃/min",
+                "char_start": 0,
+                "char_end": 22
+              },
+              {
+                "source_id": "manual:922078f8156e99b52a72b7ee143f6dc6#8125b379f68b02b049185c1749cae440",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第十篇 新手实战速查工具箱——全症状速查大表、公差力矩表、六大现场抢修复盘实录与三十大禁忌 > 10.2 IS100-80-160 关键配合公差、振动温度限值与螺栓力矩速查表 > 表 10.2-2 SCADA 运行状态、振动与温度国标限值速查表",
+                "quote_span": "轴承温度 `temp_de`",
+                "char_start": 270,
+                "char_end": 284
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N4",
+            "kind": "INFERENCE",
+            "claim": "“压盖下方渗滴 + 流量与出口压力同步塌陷 + 温振保持绿区”这一组合，与机械密封磨损泄漏导致水力效率偏离的典型模式高度吻合：密封端面磨损后泄漏量增大、密封腔压力损失，泵的有效输出流量与扬程整体下移，而轴承负荷与振动尚未明显恶化。",
+            "parent_ids": [],
+            "bindings": [
+              {
+                "source_id": "manual:eaba3bdebf3332467da87e9f07d95a9d#ece54b8a7ebc2df013408a22819118c9",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第十篇 新手实战速查工具箱——全症状速查大表、公差力矩表、六大现场抢修复盘实录与三十大禁忌 > 10.3 常见运维与故障处置真实复盘实录（六大典型现场工单） > 复盘五：晚间机械密封磨损泄漏导致水力效率偏离（`19:00 ~ 20:30`）",
+                "quote_span": "现场巡检照片拍到机封压盖下方连续滴水渗液",
+                "char_start": 320,
+                "char_end": 340
+              },
+              {
+                "source_id": "manual:eaba3bdebf3332467da87e9f07d95a9d#ece54b8a7ebc2df013408a22819118c9",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第十篇 新手实战速查工具箱——全症状速查大表、公差力矩表、六大现场抢修复盘实录与三十大禁忌 > 10.3 常见运维与故障处置真实复盘实录（六大典型现场工单） > 复盘五：晚间机械密封磨损泄漏导致水力效率偏离（`19:00 ~ 20:30`）",
+                "quote_span": "温振保持绿区（`temp_de ≤ 51.2℃`、`vib_rms_de ≤ 2.29 mm/s`）",
+                "char_start": 269,
+                "char_end": 319
+              },
+              {
+                "source_id": "manual:32f19031d6b065a80bb7d6a86b1aa18f#57a233465b33fee0258fec94475c08e6",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第十篇 新手实战速查工具箱——全症状速查大表、公差力矩表、六大现场抢修复盘实录与三十大禁忌 > 10.1 现场二十大常见症状→SCADA特征→根因→3分钟应急动作总表",
+                "quote_span": "叶轮口环磨大内回流；机封或",
+                "char_start": 327,
+                "char_end": 340
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N5",
+            "kind": "INFERENCE",
+            "claim": "尚不能把低流量低扬程全部归因于密封：叶轮口环磨损内漏同样表现为入口压力正常、温振绿区而流量与出口压力双低，属必须并行排除的竞争假设；此外深褐色液体究竟是输送介质、密封冲洗液还是轴承箱润滑油尚未取样确认，泄漏点归属也未定位，故当前结论置信度只能定为中等。",
+            "parent_ids": [],
+            "bindings": [
+              {
+                "source_id": "manual:c938ee87d676c04949e21d0d657a4b69#8c972be338f8b812b5f95a0e532c80c9",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.6 故障五：叶轮口环磨损内漏与水力工况失衡（HYDRAULIC_IMBALANCE） > 典型现象组合与“内漏 vs 管网憋压”两张脸辨析",
+                "quote_span": "低流量 + 低出口压（`flow < 85 m³/h` 且 `press_out < 0.250 MPa`）",
+                "char_start": 159,
+                "char_end": 213
+              },
+              {
+                "source_id": "manual:c938ee87d676c04949e21d0d657a4b69#8c972be338f8b812b5f95a0e532c80c9",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.6 故障五：叶轮口环磨损内漏与水力工况失衡（HYDRAULIC_IMBALANCE） > 典型现象组合与“内漏 vs 管网憋压”两张脸辨析",
+                "quote_span": "高度指向**泵内部件磨损（叶轮前后口环间隙超标内漏、叶轮叶片严重腐蚀变短）**",
+                "char_start": 242,
+                "char_end": 281
+              },
+              {
+                "source_id": "manual:c938ee87d676c04949e21d0d657a4b69#58edeaa014eff818a4a18e10548c500c",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.6 故障五：叶轮口环磨损内漏与水力工况失衡（HYDRAULIC_IMBALANCE） > 典型现象组合与“内漏 vs 管网憋压”两张脸辨析",
+                "quote_span": "入口压力 `press_in` 也稳稳停在 `0.00~0.020 MPa` 正常范围内",
+                "char_start": 259,
+                "char_end": 303
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N6",
+            "kind": "ACTION",
+            "claim": "先落实安全前提再动手：停机断电并完成挂牌上锁，关闭进出口隔离阀、打开泵腔排液阀确认压力泄放至零，待泵体自然冷却；处置泄漏与拆压盖时站在侧面，佩戴防护面罩与耐介质手套，防止残余带压介质喷溅。同时取样确认渗漏液体性质（介质、冲洗液或润滑油），并核对出口调节阀开度、下游背压与泵转向，排除管网憋压与工况漂移。",
+            "parent_ids": [],
+            "bindings": [
+              {
+                "source_id": "turn:1:engineer",
+                "target_kind": "engineer_text",
+                "target_label": "第1轮现场输入",
+                "quote_span": "机械密封压盖下方出现渗液滴水痕迹",
+                "char_start": 6,
+                "char_end": 22
+              },
+              {
+                "source_id": "vision:seal-leak-close:0",
+                "target_kind": "vision_finding",
+                "target_label": "照片 seal-leak-close LEAK(MODERATE)",
+                "quote_span": "LEAK（MODERATE）",
+                "char_start": 18,
+                "char_end": 32
+              },
+              {
+                "source_id": "manual:887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.1 不用仪表的现场“望闻问切”五步感官巡检法 > 第一步：望（用眼观察外观、油位与仪表）",
+                "quote_span": "检查密封腔与压盖周围",
+                "char_start": 137,
+                "char_end": 147
+              }
+            ],
+            "linked_step_id": "step-1"
+          },
+          {
+            "node_id": "N7",
+            "kind": "ACTION",
+            "claim": "按四道密封点反推法定位泄漏源头：用洁净干纸巾擦干压盖周边，手电筒观察第一滴水的冒出位置——若从轴套外壁与压盖中心孔缝隙渗出且运转时甩水，重点查端面镜面损伤与动环胶圈浮动性；若从压盖内孔里侧稳步渗流而轴套干燥，拆检静环 O 形圈与防转销对位；若从压盖外缘法兰缝隙渗出，优先查静垫片与压盖螺栓受力均匀度。",
+            "parent_ids": [],
+            "bindings": [
+              {
+                "source_id": "manual:ad676bbc3a00e78a92729c06869cedfc#9e825491d92bea7a8cbd36adc566a833",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第七篇 机械密封与填料密封（盘根）原理、防损压装、试漏与冲洗系统维护 > 7.1 机械密封为什么能“滴水不漏”：四道密封点与微米级液膜原理 > 7.1.2 机械密封四道密封点（A、B、C、D 泄漏点反推法）",
+                "quote_span": "若水从轴套外壁与压盖中心孔缝隙渗出且运转时伴随甩水，应重点检查 A 点端面镜面损伤及 B 点胶圈浮动性",
+                "char_start": 199,
+                "char_end": 250
+              },
+              {
+                "source_id": "manual:ad676bbc3a00e78a92729c06869cedfc#9e825491d92bea7a8cbd36adc566a833",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第七篇 机械密封与填料密封（盘根）原理、防损压装、试漏与冲洗系统维护 > 7.1 机械密封为什么能“滴水不漏”：四道密封点与微米级液膜原理 > 7.1.2 机械密封四道密封点（A、B、C、D 泄漏点反推法）",
+                "quote_span": "若水从压盖内孔里侧稳步渗流而轴套干燥，应拆检 C 点静环 O 形圈及防转销对位",
+                "char_start": 251,
+                "char_end": 290
+              },
+              {
+                "source_id": "manual:ad676bbc3a00e78a92729c06869cedfc#9e825491d92bea7a8cbd36adc566a833",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第七篇 机械密封与填料密封（盘根）原理、防损压装、试漏与冲洗系统维护 > 7.1 机械密封为什么能“滴水不漏”：四道密封点与微米级液膜原理 > 7.1.2 机械密封四道密封点（A、B、C、D 泄漏点反推法）",
+                "quote_span": "若水从压盖外缘法兰缝隙渗出，则应优先检查 D 点静垫片及压盖螺栓受力均匀度",
+                "char_start": 291,
+                "char_end": 328
+              }
+            ],
+            "linked_step_id": "step-2"
+          },
+          {
+            "node_id": "N8",
+            "kind": "ACTION",
+            "claim": "拆检密封时同步核查外冲洗管路流量与压力是否通畅，检查动静环密封面有无热裂、划痕与端面偏磨；更换密封圈时注意乙丙橡胶材质严禁涂抹矿物油润滑，应按厂家要求使用相容润滑剂，压盖螺栓对角均匀分次紧固，避免单侧过紧导致端面偏斜再漏。",
+            "parent_ids": [],
+            "bindings": [
+              {
+                "source_id": "manual:ad676bbc3a00e78a92729c06869cedfc#9e825491d92bea7a8cbd36adc566a833",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第七篇 机械密封与填料密封（盘根）原理、防损压装、试漏与冲洗系统维护 > 7.1 机械密封为什么能“滴水不漏”：四道密封点与微米级液膜原理 > 7.1.2 机械密封四道密封点（A、B、C、D 泄漏点反推法）",
+                "quote_span": "压盖螺栓受力均匀度",
+                "char_start": 319,
+                "char_end": 328
+              },
+              {
+                "source_id": "vision:seal-leak-close:2",
+                "target_kind": "vision_finding",
+                "target_label": "照片 seal-leak-close SCALE(MINOR)",
+                "quote_span": "SCALE（MINOR）",
+                "char_start": 18,
+                "char_end": 30
+              }
+            ],
+            "linked_step_id": "step-3"
+          },
+          {
+            "node_id": "N9",
+            "kind": "ACTION",
+            "claim": "回装后必须做充液排气与静态保压试漏：断电上锁状态下缓慢灌满泵壳与密封腔，打开泵体与冲洗管路高点排气阀，直至连续无气泡液柱后关闭，严禁密封腔存气启动；随后加压至 0.2~0.3 MPa 稳压保压 15 分钟，压降与渗漏均合格方可进入点动试转向与分级带载试车。",
+            "parent_ids": [],
+            "bindings": [
+              {
+                "source_id": "manual:5117e99da81f03a3c0b045d275070aaa#0ad0e10844016fbd8927ef0a28e5ca62",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第七篇 机械密封与填料密封（盘根）原理、防损压装、试漏与冲洗系统维护 > 7.6 机封静态气密/水压试漏与运行前排气验证 > 7.6.1 充液排气与静态保压试漏（0.2~0.3 MPa 保压 15 分钟）",
+                "quote_span": "稳步加压至 `0.2~0.3 MPa`（不得超过设备允许静压上限），关闭进压阀稳压保压 `15` 分钟",
+                "char_start": 281,
+                "char_end": 332
+              },
+              {
+                "source_id": "manual:5117e99da81f03a3c0b045d275070aaa#0ad0e10844016fbd8927ef0a28e5ca62",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第七篇 机械密封与填料密封（盘根）原理、防损压装、试漏与冲洗系统维护 > 7.6 机封静态气密/水压试漏与运行前排气验证 > 7.6.1 充液排气与静态保压试漏（0.2~0.3 MPa 保压 15 分钟）",
+                "quote_span": "严禁密封腔存留气囊时试验或启动",
+                "char_start": 238,
+                "char_end": 253
+              },
+              {
+                "source_id": "manual:75b2930e98b418b66ddcffb39aef2830#23bb81f09e057c4cc9f148cceb5da504",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第九篇 灌泵排气、点动试转向、分级带载试车验收与预防性维护（PM）体系 > 9.2 灌泵彻底排气与点动试转向操作规范",
+                "quote_span": "机械密封更会在数十秒内因缺液干磨烧毁，因此开机前必须彻底灌泵排气",
+                "char_start": 253,
+                "char_end": 285
+              }
+            ],
+            "linked_step_id": "step-4"
+          },
+          {
+            "node_id": "N10",
+            "kind": "ACTION",
+            "claim": "若密封修复后流量与出口压力仍低于 85 m³/h 与 0.290 MPa，则转入水力侧排查：解体检查叶轮前后口环间隙是否超标、叶片有无腐蚀变短与堵塞，测量口环配合间隙并与图纸公差比对，必要时更换口环或叶轮；同时复核出口阀实际开度与管网背压，确认不是憋压或工况漂移造成的假性低扬程。",
+            "parent_ids": [],
+            "bindings": [
+              {
+                "source_id": "manual:c938ee87d676c04949e21d0d657a4b69#8c972be338f8b812b5f95a0e532c80c9",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.6 故障五：叶轮口环磨损内漏与水力工况失衡（HYDRAULIC_IMBALANCE） > 典型现象组合与“内漏 vs 管网憋压”两张脸辨析",
+                "quote_span": "叶轮前后口环间隙超标内漏、叶轮叶片严重腐蚀变短",
+                "char_start": 255,
+                "char_end": 278
+              },
+              {
+                "source_id": "metric:phase:1:avg_flow",
+                "target_kind": "measurement",
+                "target_label": "分段1 平均输送流量",
+                "quote_span": "平均输送流量: 80.21 m³/h",
+                "char_start": 0,
+                "char_end": 18
+              },
+              {
+                "source_id": "metric:phase:1:avg_press_out",
+                "target_kind": "measurement",
+                "target_label": "分段1 平均出口压力",
+                "quote_span": "平均出口压力: 0.242 MPa",
+                "char_start": 0,
+                "char_end": 17
+              },
+              {
+                "source_id": "manual:cf933182abe162fd2722397681991329#3a549187feeb3b3c1bd5bb79471d9c8e",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第一篇 零基础入门：30分钟看懂离心泵工作原理与解剖结构 > 1.7 读懂离心泵四大性能曲线与“关出口阀启泵”铁律",
+                "quote_span": "额定流量 **100.0 m³/h** 时对应出口压力 **0.312 MPa**",
+                "char_start": 159,
+                "char_end": 200
+              }
+            ],
+            "linked_step_id": "step-5"
+          }
+        ],
+        "assistant_reply": "本轮现象指向机械密封磨损泄漏叠加水力效率下降：压盖下方连续渗液与流量、出口压力同步跌破预警线，而温振仍在绿区。建议先停机断电挂牌、隔离泄压并自然冷却，再按四道密封点反推定位漏源，修复后做保压试漏，并保留口环内漏的并行排查。\n现场巡检与照片均确认机械密封压盖下方存在连续渗液：压盖下缘至泵体下部有一条深褐色湿润液流带，末端在底座上形成积液，压盖外圆与泵体下缘另有褐色污渍与锈斑，属中等程度泄漏。\n同期水力参数明显下滑：平均流量由约 94 m³/h 降至 80.21 m³/h，已跌破 85 m³/h 的流量预警线；平均出口压力由 0.295 MPa 降至 0.242 MPa，低于 0.290 MPa 绿区下限，相对额定 0.312 MPa 偏离超过 20%，触发流量与出口压力工况偏离规则及 FAL-104 报警。\n轴承与振动仍处绿区但呈小幅上行趋势：驱动端最高轴承温度 51.2 ℃、非驱动端 46.9 ℃，驱动端最高振动 2.29 mm/s、非驱动端 1.98 mm/s，均未触及 70 ℃ 温度预警线与振动预警线；入口压力最低 0.008 MPa，仍在 0.00~0.020 MPa 正常区间，未见吸入侧深度负压。\n“压盖下方渗滴 + 流量与出口压力同步塌陷 + 温振保持绿区”这一组合，与机械密封磨损泄漏导致水力效率偏离的典型模式高度吻合：密封端面磨损后泄漏量增大、密封腔压力损失，泵的有效输出流量与扬程整体下移，而轴承负荷与振动尚未明显恶化。\n尚不能把低流量低扬程全部归因于密封：叶轮口环磨损内漏同样表现为入口压力正常、温振绿区而流量与出口压力双低，属必须并行排除的竞争假设；此外深褐色液体究竟是输送介质、密封冲洗液还是轴承箱润滑油尚未取样确认，泄漏点归属也未定位，故当前结论置信度只能定为中等。\n先落实安全前提再动手：停机断电并完成挂牌上锁，关闭进出口隔离阀、打开泵腔排液阀确认压力泄放至零，待泵体自然冷却；处置泄漏与拆压盖时站在侧面，佩戴防护面罩与耐介质手套，防止残余带压介质喷溅。同时取样确认渗漏液体性质（介质、冲洗液或润滑油），并核对出口调节阀开度、下游背压与泵转向，排除管网憋压与工况漂移。\n按四道密封点反推法定位泄漏源头：用洁净干纸巾擦干压盖周边，手电筒观察第一滴水的冒出位置——若从轴套外壁与压盖中心孔缝隙渗出且运转时甩水，重点查端面镜面损伤与动环胶圈浮动性；若从压盖内孔里侧稳步渗流而轴套干燥，拆检静环 O 形圈与防转销对位；若从压盖外缘法兰缝隙渗出，优先查静垫片与压盖螺栓受力均匀度。\n拆检密封时同步核查外冲洗管路流量与压力是否通畅，检查动静环密封面有无热裂、划痕与端面偏磨；更换密封圈时注意乙丙橡胶材质严禁涂抹矿物油润滑，应按厂家要求使用相容润滑剂，压盖螺栓对角均匀分次紧固，避免单侧过紧导致端面偏斜再漏。\n回装后必须做充液排气与静态保压试漏：断电上锁状态下缓慢灌满泵壳与密封腔，打开泵体与冲洗管路高点排气阀，直至连续无气泡液柱后关闭，严禁密封腔存气启动；随后加压至 0.2~0.3 MPa 稳压保压 15 分钟，压降与渗漏均合格方可进入点动试转向与分级带载试车。\n若密封修复后流量与出口压力仍低于 85 m³/h 与 0.290 MPa，则转入水力侧排查：解体检查叶轮前后口环间隙是否超标、叶片有无腐蚀变短与堵塞，测量口环配合间隙并与图纸公差比对，必要时更换口环或叶轮；同时复核出口阀实际开度与管网背压，确认不是憋压或工况漂移造成的假性低扬程。",
+        "cited_refs": [
+          {
+            "kind": "VISION",
+            "id": "seal-leak-close",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\sample_inputs\\vision\\leak_close.png"
+          },
+          {
+            "kind": "ENGINEER_TEXT",
+            "id": "engineer_text",
+            "locator": "context.user_query"
+          },
+          {
+            "kind": "THRESHOLD",
+            "id": "FLOW_DEV",
+            "locator": "data.threshold_flags"
+          },
+          {
+            "kind": "THRESHOLD",
+            "id": "PRESS_OUT_DEV",
+            "locator": "data.threshold_flags"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "32f19031d6b065a80bb7d6a86b1aa18f#57a233465b33fee0258fec94475c08e6",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_temp_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "min_press_in",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "922078f8156e99b52a72b7ee143f6dc6#8125b379f68b02b049185c1749cae440",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "eaba3bdebf3332467da87e9f07d95a9d#ece54b8a7ebc2df013408a22819118c9",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "c938ee87d676c04949e21d0d657a4b69#8c972be338f8b812b5f95a0e532c80c9",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "c938ee87d676c04949e21d0d657a4b69#58edeaa014eff818a4a18e10548c500c",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "ad676bbc3a00e78a92729c06869cedfc#9e825491d92bea7a8cbd36adc566a833",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "5117e99da81f03a3c0b045d275070aaa#0ad0e10844016fbd8927ef0a28e5ca62",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "75b2930e98b418b66ddcffb39aef2830#23bb81f09e057c4cc9f148cceb5da504",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "cf933182abe162fd2722397681991329#3a549187feeb3b3c1bd5bb79471d9c8e",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "rule_review": {
+          "status": "ALIGNED",
+          "reviewer_model": "deepseek-flash",
+          "conflicts_with_hard_rules": [],
+          "flagged_node_ids": [],
+          "review_notes": [
+            "未发现硬性规则冲突，仅供现场核实后参考：回复在拆检机械密封前明确要求停机断电挂牌上锁、关闭进出口隔离阀并泄压至 0 MPa、自然冷却，符合硬性底线第 1、2 条；未出现带压拆检、运行中紧固/盘车、关小入口阀调流量或跳闸后直接合闸点动等禁忌建议。",
+            "实测温振（DE 51.2℃/2.29 mm/s、NDE 46.9℃/1.98 mm/s）均未越 70℃/3.5 mm/s 预警线，视觉为 LEAK MODERATE 非 SEVERE，逻辑节点 N1~N3 引用数值与 ground_truth 一致，N4/N5 已把口环内漏列为并行竞争假设、置信度定为中等，未出现“设备正常可直接放行”的越线放行表述。",
+            "现场需留意：N2 中“由约 94 m³/h 降至 80.21 m³/h”与“0.295→0.242 MPa”的对比基准取自分段数据，本轮 measurements 仅给出全窗口 avg_flow 84.80 m³/h，建议现场以就地流量计/压力表复核分段均值与出口阀开度、下游背压后再定论；另需先取样确认深褐色渗液性质（介质/冲洗液/润滑油），避免误判漏源。"
+          ]
+        },
+        "alert_severity": "NOTICE"
+      }
+    ]
+  },
+  "archive": {
+    "archived_at": "2026-11-21T19:38:52",
+    "archive_sha256": "3fd6970667aa601bdcda82e4d798e0203efa5a38d42935aa3e69b84069a2ab6b",
+    "traceability": [
+      {
+        "kind": "ENGINEER_TEXT",
+        "id": "engineer_text",
+        "locator": "context.user_query"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "FLOW_DEV",
+        "locator": "data.threshold_flags"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "PRESS_OUT_DEV",
+        "locator": "data.threshold_flags"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "total_points",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "phase_count",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_temp_de",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_vib_de",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_temp_nde",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_vib_nde",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "avg_flow",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "min_press_in",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "VISION",
+        "id": "seal-leak-close",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\sample_inputs\\vision\\leak_close.png"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "cf933182abe162fd2722397681991329#3a549187feeb3b3c1bd5bb79471d9c8e",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "6a761b7c004d92903c1dd2c6a8a20e05#72f8e5a587540f54a93a82c20be40d71",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "c938ee87d676c04949e21d0d657a4b69#58edeaa014eff818a4a18e10548c500c",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "ad676bbc3a00e78a92729c06869cedfc#9e825491d92bea7a8cbd36adc566a833",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "5117e99da81f03a3c0b045d275070aaa#0ad0e10844016fbd8927ef0a28e5ca62",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "32f19031d6b065a80bb7d6a86b1aa18f#57a233465b33fee0258fec94475c08e6",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "1bbe2e0ca920cc677c53b00e770e2c30#5450c5edd642573e821439df6891ce1d",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "c938ee87d676c04949e21d0d657a4b69#8c972be338f8b812b5f95a0e532c80c9",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "922078f8156e99b52a72b7ee143f6dc6#8125b379f68b02b049185c1749cae440",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "eaba3bdebf3332467da87e9f07d95a9d#ece54b8a7ebc2df013408a22819118c9",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "75b2930e98b418b66ddcffb39aef2830#23bb81f09e057c4cc9f148cceb5da504",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "OTHER",
+        "id": "b40cf0ae5ace5d28f2302b67a2e83565fb08453ca801c6b808f0da5c5cdc0d8a",
+        "locator": "SQLite diagnosis_artifacts"
+      },
+      {
+        "kind": "OTHER",
+        "id": "1f226c14584be1e51096e2169a4754d1081f7dd9eb3ca54fb6d35d5fea8e813c",
+        "locator": "SQLite diagnosis_artifacts"
+      },
+      {
+        "kind": "OTHER",
+        "id": "286a1ac9e6e0e185ac4c8c650a2bc972b38d00243955b0324ab38a570fc2d645",
+        "locator": "SQLite diagnosis_artifacts"
+      },
+      {
+        "kind": "RULE",
+        "id": "alert:2cfa9fea89f07141",
+        "locator": "rules/safety_notice.py"
+      }
+    ]
+  },
+  "workflow": {
+    "schema_version": "5.0",
+    "degraded_steps": [
+      "manual"
+    ],
+    "evidence_sources": [
+      "ENGINEER_TEXT",
+      "DATA",
+      "VISION",
+      "MANUAL"
+    ],
+    "evidence_refs": [
+      {
+        "kind": "ENGINEER_TEXT",
+        "id": "engineer_text",
+        "locator": "context.user_query"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "FLOW_DEV",
+        "locator": "data.threshold_flags"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "PRESS_OUT_DEV",
+        "locator": "data.threshold_flags"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "total_points",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "phase_count",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_temp_de",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_vib_de",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_temp_nde",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_vib_nde",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "avg_flow",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "min_press_in",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "VISION",
+        "id": "seal-leak-close",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\sample_inputs\\vision\\leak_close.png"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "cf933182abe162fd2722397681991329#3a549187feeb3b3c1bd5bb79471d9c8e",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "6a761b7c004d92903c1dd2c6a8a20e05#72f8e5a587540f54a93a82c20be40d71",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "c938ee87d676c04949e21d0d657a4b69#58edeaa014eff818a4a18e10548c500c",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "ad676bbc3a00e78a92729c06869cedfc#9e825491d92bea7a8cbd36adc566a833",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "5117e99da81f03a3c0b045d275070aaa#0ad0e10844016fbd8927ef0a28e5ca62",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "32f19031d6b065a80bb7d6a86b1aa18f#57a233465b33fee0258fec94475c08e6",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "1bbe2e0ca920cc677c53b00e770e2c30#5450c5edd642573e821439df6891ce1d",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "c938ee87d676c04949e21d0d657a4b69#8c972be338f8b812b5f95a0e532c80c9",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "922078f8156e99b52a72b7ee143f6dc6#8125b379f68b02b049185c1749cae440",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "eaba3bdebf3332467da87e9f07d95a9d#ece54b8a7ebc2df013408a22819118c9",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "75b2930e98b418b66ddcffb39aef2830#23bb81f09e057c4cc9f148cceb5da504",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      }
+    ],
+    "evidence_summary": "{\"engineer\": \"晚间巡检发现机械密封压盖下方有渗液滴水痕迹，出口压力与输送流量明显低于额定工况并触发 FAL-104，轴承温度和振动未越预警线；用户请求给出机械密封与水力排查方案。\", \"data_status\": \"OK\", \"flags\": [\"FLOW_DEV\", \"PRESS_OUT_DEV\"], \"descriptions\": [\"19:30 起进入 WARNING 段，流量与出口压力同时偏离额定工况：流量均值由 94.0 m³/h 降至 80.21 m³/h，出口压力均值由 0.295 MPa 降至 0.242 MPa，两条偏离规则在 19:30~20:30 全程命中。\", \"19:30 之后驱动端温度由平稳转为持续爬升，斜率由 -0.003 ℃/min 变为 0.075 ℃/min，窗口内最高达 51.2 ℃；非驱动端温度同步走高至 46.9 ℃。\", \"驱动端振动与温度在 WARNING 段同步上行，振动斜率由 -0.0 转为 0.009 mm/s/min，最高 2.29 mm/s，非驱动端振动最高 1.98 mm/s。\", \"窗口内出现过报警码 FAL-104，与 19:30 起的状态切换同时段存在。\", \"全程未发生停机，电机电流由 21.83 A 小幅降至 20.3 A，流量与压力离散度（CV）均保持在 4% 以内。\"], \"vision\": \"[图1] leak_close.png\\n画面为室内泵组近景，左侧是深灰色铸铁泵体（蜗壳），中部为带螺栓的填料压盖/密封压盖区域，右侧为蓝色电机与联轴器护罩。压盖下方及泵体下部可见明显的深褐色油状液体痕迹，沿泵体与底座向下流淌，底座上表面有大片积液并反光。泵体与压盖表面有油污、锈迹和积垢。背景可见蓝色管道与阀门，画面整体光线偏暗，局部有反光。\\n本图未核验：画面中未见压力表、温度计等表计，无法读取任何读数；铭牌未出现在画面内，无法核对设备型号与参数；无 OCR 结果，画面内无可辨识文字；液体颜色偏深褐，仅凭图像无法区分是润滑油还是输送介质；泵体下部与底座部分区域被阴影和反光遮挡，细节不清；未拍到电机接线盒、告警指示灯等电气部位，无法核对告警码对应指示；OCR 未生效（未安装 pytesseract（pip install pytesseract））：本图未经文字提取，结论全部来自视觉模型\\n\\n未核验汇总：\\n- [图1] leak_close.png：画面中未见压力表、温度计等表计，无法读取任何读数；铭牌未出现在画面内，无法核对设备型号与参数；无 OCR 结果，画面内无可辨识文字；液体颜色偏深褐，仅凭图像无法区分是润滑油还是输送介质；泵体下部与底座部分区域被阴影和反光遮挡，细节不清；未拍到电机接线盒、告警指示灯等电气部位，无法核对告警码对应指示；OCR 未生效（未安装 pytesseract（pip install pytesseract））：本图未经文字提取，结论全部来自视觉模型\"}",
+    "issues": [
+      "manual: 检索或规程提炼存在降级"
+    ]
+  }
+}

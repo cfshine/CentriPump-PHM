@@ -26,7 +26,7 @@
 
 用法：
 
-    from manual_review import assess_retrieval, review_retrieval
+    from .manual_review import assess_retrieval, review_retrieval
 
     hits = assess_retrieval(result)          # 0 次 LLM 调用，返回命中的规则名
     if hits:
@@ -46,9 +46,9 @@ from pydantic import BaseModel, Field
 
 from langchain_core.runnables import Runnable
 
-from knowledge_base import RETRIEVAL_LOW_CONFIDENCE
-from manual_llm import ReviewOutput, get_reviewer
-from retriever import MultiRetrievalResult, format_multi_result
+from .knowledge_base import RETRIEVAL_LOW_CONFIDENCE
+from .manual_llm import ReviewOutput, get_reviewer
+from .retriever import MultiRetrievalResult, format_multi_result
 
 
 # =====================================================================
@@ -60,20 +60,20 @@ from retriever import MultiRetrievalResult, format_multi_result
 GREY_ZONE_LOW = RETRIEVAL_LOW_CONFIDENCE
 GREY_ZONE_HIGH = 0.60
 
+# 明显跨界下界：当所有子问题在向量库中的最高余弦分均低于此线时，属于闲聊/无关内容，
+# 直接结束检索跳过审阅与二次补查，避免为“天气/美食”再白调一次审阅大模型。
+CLEAR_OFFTOPIC_COSINE = 0.42
+
 # 多数方向落空的比例（子问题数 >= 2 时才判）。留成常量是因为它**需要按真实数据标定**：
 # 1/2 是拍的，还没测过触发率。
 MAJORITY_REFUSED_RATIO = 0.5
 
-# 审阅器最多给几条新查询。给多了等于把「换一个角度」变成「再拆一遍」，成本翻倍。
-MAX_NEXT_QUERIES = 3
+# 审阅器最多给几条新查询。控制在 2 条以内降低补查耗时。
+MAX_NEXT_QUERIES = 2
 
 
 def _top1_cosine(result: MultiRetrievalResult) -> float:
-    """合并结果里最高的**余弦**分。
-
-    认余弦而不是重排分：闸门与「相关性高低」的绝对判断都建立在余弦上（二者量纲不同，
-    见 retriever.rerank_documents）。重排分只用于排序，不能拿来和阈值比。
-    """
+    """合并结果里最高的**余弦**分。"""
     scores = [
         float(doc.metadata.get("retrieval_score", 0.0) or 0.0)
         for doc in result.documents
@@ -81,25 +81,23 @@ def _top1_cosine(result: MultiRetrievalResult) -> float:
     return max(scores) if scores else 0.0
 
 
+def _best_report_cosine(result: MultiRetrievalResult) -> Optional[float]:
+    """所有召回评估报告（含被低置信拒答的 query）中的最高 top1 余弦分；无报告时返回 None。"""
+    if not result.reports:
+        return None
+    return max(float(r.top1 or 0.0) for r in result.reports)
+
+
 def assess_retrieval(result: MultiRetrievalResult) -> List[str]:
-    """规则初筛：返回命中的规则名列表，**空列表 = 规则判定充足、不必送审**。
-
-    四条规则各自回答一个不同的问题，命中哪条直接决定了下一步该往哪查：
-
-    | 规则 | 条件 | 说明什么 |
-    | :-- | :-- | :-- |
-    | `empty` | 合并后一条片段都没有 | 一个方向都没查到 |
-    | `all_refused` | 所有 query 都低置信 | 全部方向落空，多半是问的东西库里没有 |
-    | `majority_refused` | 落空比例 >= 1/2 且子问题数 >= 2 | 拆解可能偏了——部分方向根本不存在 |
-    | `grey_zone` | 最高余弦落在 `[0.50, 0.60)` | 过了闸门但只是勉强相关 |
-
-    ⚠️ **刻意不含 `head_gap`**：向量召回的 `head_gap` 实测本来就很小（0.005~0.057），
-    拿它当触发条件会导致几乎每次都命中，规则初筛就失去了「把多数查询挡在 LLM 之外」的
-    意义。等有实测分布再说（设计文档 5.6 / 待定决策点 21）。
-    """
+    """规则初筛：返回命中的规则名列表，**空列表 = 不必送审**（已充足，或明显跨界无需补查）。"""
     hits: List[str] = []
 
     if not result.documents:
+        if not result.queries and not result.reports:
+            return []
+        best_cos = _best_report_cosine(result)
+        if best_cos is not None and best_cos < CLEAR_OFFTOPIC_COSINE:
+            return []
         hits.append("empty")
 
     total = len(result.queries)
@@ -235,7 +233,10 @@ def review_retrieval(
         if not isinstance(output, ReviewOutput):  # 注入自定义链时的宽松兼容
             output = ReviewOutput.model_validate(output)
         next_queries = _clean_queries(output.next_queries, sub_questions)
-    except Exception as exc:  # noqa: BLE001 —— 降级，不能打断整条链路
+    except Exception as exc:  # noqa: BLE001 —— 降级，但致命系统错误直接熔断
+        from src.utils.llm_errors import raise_if_fatal
+
+        raise_if_fatal(exc)
         elapsed_ms = (time.perf_counter() - started) * 1000
         print(f"[WARN] 检索结果审阅失败（{type(exc).__name__}: {exc}），本次保留现有结果")
         return ReviewDecision(

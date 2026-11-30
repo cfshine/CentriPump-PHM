@@ -15,7 +15,7 @@
 
 from __future__ import annotations
 from src.schemas.state import (
-    DiagnosisState,
+    VisionAgentState,
     VisionFinding,
     VisionState,
     confidence_from_score,
@@ -31,16 +31,8 @@ from src.sub_agents.vision_agent.vision_models import VisionImage
 from src.sub_agents.vision_agent.vision_pipeline import analyze_one
 
 
-def _vision_update(state: DiagnosisState, **updates) -> dict:
-    """把本次要改的字段合并进 ``state.vision``，返回**只含 vision 一个键**的回写字典。
-
-    参数：
-        state:   当前全局状态（读它现有的 vision 盒子）。
-        updates: 本次要覆盖的 ``VisionState`` 字段（status / findings / summary）。
-
-    返回：
-        ``{"vision": VisionState}``。
-    """
+def _vision_update(state: VisionAgentState, **updates) -> dict:
+    """合并更新私有 ``VisionAgentState.vision``，返回 ``{"vision": VisionState}``。"""
     return {"vision": VisionState.model_validate({**state.vision.model_dump(), **updates})}
 
 
@@ -66,11 +58,11 @@ def _derive_status(images: list[VisionImage], findings: list[VisionFinding]) -> 
 
 
 @node_output("vision")
-def vision_node(state: DiagnosisState) -> dict:
+def vision_node(state: VisionAgentState) -> dict:
     """**Step 3 的唯一节点**：逐张处理图片，把结果写进 ``state.vision``。
 
     参数：
-        state: 全局状态；读 ``state.context`` 的 ``image_refs``（``list[ImageRef]``）、
+        state: 全局状态；读 ``state.request`` 的 ``image_refs``（``list[ImageRef]``）、
                ``device_id``、``alarm_code``。
 
     返回：
@@ -85,7 +77,7 @@ def vision_node(state: DiagnosisState) -> dict:
         单张图失败不拖垮整批（沿用既有行为）：那一张变成带失败原因的占位结论，
         不产生 finding，但失败原因**仍然出现在 summary 里**（不静默吞掉）。
     """
-    ctx = state.context
+    ctx = state.request
     refs = list(ctx.image_refs or [])
 
     if not refs:
@@ -94,18 +86,27 @@ def vision_node(state: DiagnosisState) -> dict:
 
     print(f"[Vision] 待处理 {len(refs)} 张图")
     images: list[VisionImage] = []
+    artifact_ids: list[str] = []
+    from src.utils.execution_store import stage_record, save_artifact
+    from src.utils.llm_errors import raise_if_fatal
+    from langgraph.errors import GraphBubbleUp
+    failed_images: list[str] = []
     for ref in refs:
-        try:
-            image = analyze_one(ref.uri, state)
-        except Exception as exc:  # noqa: BLE001 单张失败不许拖垮整批
-            image = failed_image(exc)
-            print(f"[Vision] {ref_label(ref.uri)} → 处理失败 {type(exc).__name__}: {exc}")
-        else:
-            abnormal = sum(1 for o in image.observations if o.polarity == "abnormal")
-            print(
-                f"[Vision] {ref_label(ref.uri)} → obs={len(image.observations)} "
-                f"abnormal={abnormal} 限制项={len(image.limitations)}"
-            )
+        with stage_record(state.request.trace_id, state.request.invocation_id, "vision", f"image:{ref.image_id}") as event:
+            try:
+                image = analyze_one(ref.uri, state)
+            except GraphBubbleUp:
+                raise
+            except Exception as exc:
+                raise_if_fatal(exc)
+                failed_images.append(ref.image_id)
+                image = failed_image(exc)
+                event.update(status="FAILED", error_type=type(exc).__name__)
+            artifact = save_artifact(state.request.trace_id, state.request.invocation_id, "vision",
+                f"image:{ref.image_id}", "vision_observations", image.model_dump(mode="json"))
+            artifact_ids.append(artifact)
+            event.update(artifact_id=artifact, image_id=ref.image_id,
+                         observations=len(image.observations), limitations=len(image.limitations))
         images.append(image)
 
     # —— 缺陷映射：每个 abnormal 观测 → 一条 VisionFinding（D3：不完整的跳过并留痕）——
@@ -137,5 +138,7 @@ def vision_node(state: DiagnosisState) -> dict:
         state,
         status=_derive_status(images, findings),
         findings=findings,
+        failed_images=failed_images,
+        artifact_ids=artifact_ids,
         summary=compose_summary([r.uri for r in refs], images),
     )

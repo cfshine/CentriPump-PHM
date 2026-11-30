@@ -14,11 +14,12 @@ from functools import lru_cache
 import yaml
 from langchain_core.messages import HumanMessage, SystemMessage
 
-from src.schemas.state import DiagnosisState
+from src.schemas.state import VisionAgentState
 from src.sub_agents.vision_agent.vision_models import VisionImage
 from src.sub_agents.vision_agent.image_io import to_data_url
 from src.utils.config_loader import PROJECT_PATH
-from src.utils.llm_client import vision_model
+from src.utils import llm_client
+from src.utils.llm_errors import classify_fatal_error, raise_if_fatal
 
 #: 视觉模型**调用次数**上限（含首次）。模型失败通常是网络波动或余额不足：
 #: 前者重试即可，后者重试也没用（见 is_retryable，会立刻失败、不浪费时间）。
@@ -65,17 +66,9 @@ def load_vision_prompt() -> dict:
 
 
 def is_retryable(exc: BaseException) -> bool:
-    """判断这个异常**重试是否有意义**。
-
-    参数：
-        exc: 捕获到的异常。
-
-    返回：
-        False = 硬错误（余额不足、鉴权失败、模型名写错、请求不合法…）——
-                重试只是白等，应当立刻抛出让人看到真正原因。
-        True  = 其余情况（网络抖动、连接重置、超时、限流、5xx…）——
-                退避后重试，多数情况第二次就成功。
-    """
+    """判断这个异常**重试是否有意义**。"""
+    if classify_fatal_error(exc) is not None:
+        return False
     text = f"{type(exc).__name__}: {exc}".lower()
     return not any(hint in text for hint in _FATAL_ERROR_HINTS)
 
@@ -84,7 +77,7 @@ def understand_image(
     data: bytes,
     content_type: str,
     ocr_text: str,
-    state: DiagnosisState,
+    state: VisionAgentState,
 ) -> VisionImage:
     """把一张图（可选带 OCR 文本）发给视觉大模型，拿回三字段结论（**带重试**）。
 
@@ -99,12 +92,13 @@ def understand_image(
     """
     prompt = load_vision_prompt()
     user = prompt["user"].format(
-        device_id=state.context.device_id or "",
-        alarm_code=state.context.alarm_code or "NONE",
+        device_id=state.request.device_id or "",
+        alarm_code=state.request.alarm_code or "NONE",
         ocr_text=ocr_text or "（无 OCR 结果）",
     )
     data_url = to_data_url(data, content_type)
-    chain = vision_model.with_structured_output(VisionImage)
+    active_vision = llm_client.get_vision_model()
+    chain = active_vision.with_structured_output(VisionImage, include_raw=True)
     messages = [
         SystemMessage(content=prompt["system"]),
         HumanMessage(content=[
@@ -116,8 +110,12 @@ def understand_image(
     last_error = ""
     for attempt in range(1, VISION_MAX_ATTEMPTS + 1):
         try:
-            result = chain.invoke(messages)
+            from src.utils.execution_store import invoke_recorded
+            import hashlib
+            result = invoke_recorded(chain, messages, label="vision", model_name=active_vision.model_name,
+                prompt_version=hashlib.sha256(PROMPT_PATH.read_bytes()).hexdigest())
         except Exception as exc:  # noqa: BLE001 交给 is_retryable 分类
+            raise_if_fatal(exc)
             if not is_retryable(exc) or attempt == VISION_MAX_ATTEMPTS:
                 raise
             last_error = f"{type(exc).__name__}: {exc}"

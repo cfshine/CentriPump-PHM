@@ -1,30 +1,31 @@
-"""自制离线案例：原始 CSV → 主图/数据子图 → 本地规程 → 安全裁决 → 报告。
+"""合成轴承退化案例：CSV → SQLite → 智能诊断主图（时序 + 视觉 + 向量 RAG + 逻辑链绑定 + 安全提醒与复审）→ JSON 存档。
 
-从项目根运行：python scripts/run_demo.py
-不需要数据库、API 密钥或下载模型；不预填任何分析结果。
+从项目根运行：.venv/Scripts/python.exe scripts/run_demo.py
 """
 
 import argparse
 import csv
-import json
+from datetime import datetime, timedelta
 import math
 import os
-import sys
-from datetime import datetime, timedelta
 from pathlib import Path
+import sys
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 
-def create_case() -> tuple[Path, Path]:
+def create_case() -> Path:
     csv_path = ROOT / "data/sample_inputs/demo_bearing.csv"
-    manual_path = ROOT / "data/manuals/demo_bearing_manual.json"
+    csv_path.parent.mkdir(parents=True, exist_ok=True)
     start = datetime(2026, 11, 17, 0, 0, 0)
-    fields = ["device_id", "timestamp", "flow_rate", "press_out", "press_in",
-              "temp_de", "temp_nde", "vib_rms_de", "vib_rms_nde", "motor_current",
-              "operating_state", "alarm_code"]
+    fields = [
+        "device_id", "timestamp", "flow_rate", "press_out", "press_in",
+        "temp_de", "temp_nde", "vib_rms_de", "vib_rms_nde", "motor_current",
+        "operating_state", "alarm_code",
+    ]
     with csv_path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
@@ -32,66 +33,118 @@ def create_case() -> tuple[Path, Path]:
             minute = i / 12
             temp = 48 + max(0, minute - 5) * 1.5
             vib = 1.5 + max(0, minute - 5) * 0.15
-            writer.writerow(dict(device_id="PUMP-DEMO-BEARING-01",
-                timestamp=(start + timedelta(seconds=i * 5)).isoformat(),
-                flow_rate=round(100 + math.sin(i / 10) * 0.5, 3),
-                press_out=0.312, press_in=0.02, temp_de=round(temp, 3),
-                temp_nde=45, vib_rms_de=round(vib, 3), vib_rms_nde=1.4,
-                motor_current=22.5,
-                operating_state="NORMAL" if minute < 5 else "DEGRADING",
-                alarm_code="TAHH-101" if temp >= 80 else ""))
-    manual_path.write_text(json.dumps({
-        "title": "自制轴承故障演示规程（仅用于集成测试）",
-        "clauses": [{
-            "doc_id": "DEMO-BEARING-MANUAL", "chunk_id": "bearing-01",
-            "section": "1. 驱动端轴承温振异常（演示资料）",
-            "rule_codes": ["BEARING_TEMP_DE_WARN", "BEARING_TEMP_DE_TRIP", "VIB_DE_WARN", "VIB_DE_TRIP"],
-            "keywords": ["轴承"],
-            "quote": "演示案例采用项目 rules/thresholds.py 的判据：驱动端轴承温度达到80℃或振动达到4.5mm/s触发停机线。温振同步恶化时应优先核验轴承及润滑系统，具体根因须检查确认。",
-            "requirement": "达到停机线时应按现场审批规程隔离设备，禁止带故障继续运行。",
-            "action": "隔离、冷却并确认安全后检查润滑状态、轴承游隙及磨损；复测温振后由责任工程师决定是否恢复运行。",
-            "mechanism": "轴承与润滑异常可伴随驱动端温度、振动同步升高；仅凭时序数据无法确认具体损伤形态。"
-        }, {
-            "doc_id": "DEMO-BEARING-MANUAL", "chunk_id": "cavitation-01",
-            "section": "2. 气蚀对照条款（演示资料）",
-            "rule_codes": ["PRESS_IN_TRIP", "CV_UNSTABLE"], "keywords": ["气蚀"],
-            "quote": "演示气蚀条款：入口压力降低或流量显著波动时应核验吸入条件。"
-        }]
-    }, ensure_ascii=False, indent=2), encoding="utf-8")
-    return csv_path, manual_path
+            writer.writerow(
+                dict(
+                    device_id="PUMP-DEMO-BEARING-01",
+                    timestamp=(start + timedelta(seconds=i * 5)).isoformat(),
+                    flow_rate=round(100 + math.sin(i / 10) * 0.5, 3),
+                    press_out=0.312,
+                    press_in=0.02,
+                    temp_de=round(temp, 3),
+                    temp_nde=45,
+                    vib_rms_de=round(vib, 3),
+                    vib_rms_nde=1.4,
+                    motor_current=22.5,
+                    operating_state="NORMAL" if minute < 5 else "DEGRADING",
+                    alarm_code="TAHH-101" if temp >= 80 else "",
+                )
+            )
+    return csv_path
+
+
+def seed_sqlite(csv_path: Path) -> None:
+    """只替换演示设备在本案例时间窗口内的数据，保留其他设备及窗口。"""
+    from sqlalchemy import delete
+    from src.sub_agents.data_agent.repository import ScadaTelemetry
+    from src.utils.database import get_db_session, initialize_database
+
+    initialize_database()
+    with csv_path.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    with get_db_session() as session:
+        session.execute(
+            delete(ScadaTelemetry).where(
+                ScadaTelemetry.device_id == "PUMP-DEMO-BEARING-01",
+                ScadaTelemetry.timestamp >= datetime(2026, 11, 17, 0, 0),
+                ScadaTelemetry.timestamp <= datetime(2026, 11, 17, 0, 30),
+            )
+        )
+        for row in rows:
+            row["timestamp"] = datetime.fromisoformat(row["timestamp"])
+            for key in (
+                "flow_rate", "press_out", "press_in", "temp_de", "temp_nde",
+                "vib_rms_de", "vib_rms_nde", "motor_current",
+            ):
+                row[key] = float(row[key])
+            session.add(ScadaTelemetry(**row))
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", default=str(ROOT / "docs/demo_diagnosis_report.md"))
+    parser.add_argument("--output", default=str(ROOT / "data/frontend_jobs/demo_bearing_archive.json"))
+    parser.add_argument("--source", choices=["sqlite", "csv"], default="sqlite")
+    parser.add_argument("--image", type=Path, action="append", default=[], help="附加现场演示图片，可重复")
     args = parser.parse_args()
-    os.environ.setdefault("PHM_CHECKPOINT_DB", str(ROOT / "data/demo_checkpoints.db"))
-    from src.orchestrator.runner import run_diagnosis
-    from src.schemas.state import DiagnosisState, create_initial_state
 
-    csv_path, manual_path = create_case()
+    os.environ.setdefault("DATABASE_PATH", str(ROOT / "data/demo_scada.db"))
+    os.environ.setdefault("PHM_CHECKPOINT_DB", str(ROOT / "data/demo_checkpoints.db"))
+    os.environ.setdefault("HF_HOME", str(ROOT / ".venv/cache/huggingface"))
+    os.environ.setdefault("ANONYMIZED_TELEMETRY", "False")
+    if (ROOT / ".venv/cache/huggingface/hub").exists():
+        os.environ.setdefault("HF_HUB_OFFLINE", "1")
+        os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+
+    from src.orchestrator.runner import run_diagnosis
+    from src.schemas.state import DiagnosisState, ImageRef, create_initial_state
+
+    csv_path = create_case()
+    if args.source == "sqlite":
+        seed_sqlite(csv_path)
     state = create_initial_state(
-        trace_id=f"demo-bearing-{uuid4().hex[:12]}", device_id="PUMP-DEMO-BEARING-01",
-        start_time="2026-11-17T00:00:00", end_time="2026-11-17T00:30:00",
-        user_query="合成演示：驱动端轴承逐渐发热并伴随振动升高，请排查。未提供照片。",
+        trace_id=f"demo-bearing-{uuid4().hex[:12]}",
+        device_id="PUMP-DEMO-BEARING-01",
+        start_time="2026-11-17T00:00:00",
+        end_time="2026-11-17T00:30:00",
+        user_query="驱动端轴承逐渐发热并伴随振动升高，请排查。"
+        + ("附演示图片，供多模态证据分析。" if args.image else ""),
+        image_refs=[
+            ImageRef(image_id=f"demo-image-{i}", uri=str(path.resolve()), source="repository-demo")
+            for i, path in enumerate(args.image)
+        ],
+        telemetry_uri=str(csv_path) if args.source == "csv" else "",
     )
-    state = state.model_copy(update={"context": state.context.model_copy(update={
-        "analysis_mode": "offline", "telemetry_uri": str(csv_path), "manual_uri": str(manual_path),
-    })})
-    final = DiagnosisState.model_validate(run_diagnosis(state, report_path=args.output))
+    final = DiagnosisState.model_validate(run_diagnosis(state, archive_path=args.output))
+    latest = final.session.turns[-1] if final.session.turns else None
+    clean_text = bool(
+        latest
+        and not any(tok in latest.assistant_reply for tok in ("metric:", "manual:", "flag:", "vision:", "turn:"))
+    )
     checks = {
         "时序计算成功": final.data.quality.status == "OK" and final.data.quality.total_points == 361,
         "命中温度和振动停机线": {"BEARING_TEMP_DE_TRIP", "VIB_DE_TRIP"}.issubset(final.data.threshold_flags),
-        "检索命中实际演示条款": [e.chunk_id for e in final.manual.evidences] == ["bearing-01"],
-        "未伪造视觉证据": final.vision.status == "NO_IMAGE" and not final.vision.findings,
-        "安全门禁拦截": final.safety.decision == "BLOCK" and final.safety.risk_level == "CRITICAL",
-        "生成交付证据链": bool(final.delivery.report_sha256 and final.delivery.traceability),
+        "向量检索与提炼成功": final.manual.status == "HIT" and bool(final.manual.evidences) and final.manual.generation_status == "OK",
+        "大模型归因成功": not final.reasoning.error and final.reasoning.proposal is not None,
+        "视觉输入状态正确": (
+            final.vision.status in ("DEFECT_FOUND", "NO_DEFECT") and not final.vision.failed_images
+            if args.image
+            else final.vision.status == "NO_IMAGE" and not final.vision.findings
+        ),
+        "触发高危红色弹窗提醒": final.alert.severity == "DANGER" and final.alert.popup_required,
+        "完成逻辑链绑定答复与独立规则复审": bool(
+            latest
+            and latest.logic_chain
+            and any(n.bindings for n in latest.logic_chain)
+            and "assistant_reply" not in final.workflow.degraded_steps
+            and clean_text
+            and latest.rule_review.status in ("ALIGNED", "CONFLICT_NOTED")
+        ),
+        "生成会话结构化存档": bool(final.archive.archive_sha256 and final.archive.traceability),
     }
     for name, passed in checks.items():
         print(f"{'PASS' if passed else 'FAIL'}: {name}")
     if not all(checks.values()):
-        raise RuntimeError("案例验收未通过；请检查报告及日志")
-    print(f"报告：{Path(args.output).resolve()}")
+        raise RuntimeError("案例验收未通过；请检查存档及日志")
+    print(f"会话存档：{Path(args.output).with_suffix('.json').resolve()}")
 
 
 if __name__ == "__main__":
