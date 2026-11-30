@@ -145,13 +145,7 @@ def rewrite_node(state: ManualAgentState) -> dict:
         if not req.query.strip():
             event["status"] = "FAILED"
             return {"request": req, "error": "查询为空"}
-        if req.use_rewrite:
-            rewrite = rewrite_query(req.query, history=req.history, max_sub_questions=req.max_sub_questions)
-        else:
-            from .manual_llm import SubQuestion
-            rewrite = QueryRewriteResult(original_query=req.query,
-                sub_questions=[SubQuestion(question=req.query, intent="显式直接向量检索")])
-            event["status"] = "SKIPPED"
+        rewrite = rewrite_query(req.query, history=req.history, max_sub_questions=req.max_sub_questions)
         if rewrite.degraded:
             event.update(status="DEGRADED", error=rewrite.error)
         event["artifact_id"] = save_artifact(req.trace_id, req.invocation_id, "manual", "rewrite", "queries", rewrite.model_dump(mode="json"))
@@ -176,6 +170,9 @@ def retrieve_node(state: ManualAgentState) -> dict:
         except GraphBubbleUp:
             raise
         except Exception as exc:
+            from src.utils.llm_errors import raise_if_fatal
+
+            raise_if_fatal(exc)
             event.update(status="FAILED", error_type=type(exc).__name__)
             return {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
 
@@ -184,7 +181,7 @@ def retrieve_node(state: ManualAgentState) -> dict:
 def review_node(state: ManualAgentState) -> dict:
     req = state.request
     with stage_record(req.trace_id, req.invocation_id, "manual", "review") as event:
-        if state.error or not req.use_review:
+        if state.error:
             event["status"] = "SKIPPED"
             return {}
         hits = assess_retrieval(_retrieval(state))
@@ -215,6 +212,9 @@ def supplement_node(state: ManualAgentState) -> dict:
         except GraphBubbleUp:
             raise
         except Exception as exc:
+            from src.utils.llm_errors import raise_if_fatal
+
+            raise_if_fatal(exc)
             event.update(status="DEGRADED", error_type=type(exc).__name__)
             return {"supplement_error": f"{type(exc).__name__}: {str(exc)[:200]}"}
 
@@ -230,16 +230,21 @@ def finalize_node(state: ManualAgentState) -> dict:
 
 @node_output("rag_synthesize")
 def synthesize_node(state: ManualAgentState, runtime: Runtime[ManualRuntime]) -> dict:
+    """将 Top-4 精选检索片段直接适配为 ``ManualState``（默认不做大模型规程总结，仅当显式注入 synthesize 时执行）。"""
     req = state.request
-    with stage_record(req.trace_id, req.invocation_id, "manual", "synthesize") as event:
+    with stage_record(req.trace_id, req.invocation_id, "manual", "adapt") as event:
         if not req.include_synthesis:
             event["status"] = "SKIPPED"
             return {}
         from . import adapt_manual_result
         manual = adapt_manual_result(_result(state), query=req.query, evidence_summary=req.evidence_summary,
-            online=req.analysis_mode == "online", synthesize=runtime.context.synthesize)
+            synthesize=runtime.context.synthesize)
         manual = manual.model_copy(update={"retrieval_artifact_id": state.retrieval_ref})
-        event.update(manual_status=manual.status, generation_status=manual.generation_status)
+        event.update(
+            manual_status=manual.status,
+            generation_status=manual.generation_status,
+            evidence_count=len(manual.evidences),
+        )
         if manual.status == "FAILED" or manual.generation_status == "FAILED":
             event["status"] = "FAILED"
         elif manual.degraded:
@@ -265,14 +270,14 @@ manual_agent_graph = build_manual_agent_graph()
 
 
 def run(query: str, history=None, max_sub_questions=DEFAULT_MAX_SUB_QUESTIONS,
-        top_k=DEFAULT_TOP_K_PER_QUERY, use_review=True, use_rewrite=True, *,
-        trace_id=None, evidence_summary="", analysis_mode="online", include_synthesis=False, synthesize=None) -> AgentResult:
+        top_k=DEFAULT_TOP_K_PER_QUERY, *,
+        trace_id=None, evidence_summary="", include_synthesis=False, synthesize=None) -> AgentResult:
     started = time.perf_counter()
     trace_id = trace_id or f"rag-{uuid4().hex}"
     request = ManualRequest(trace_id=trace_id, invocation_id=make_invocation_id(trace_id, "manual"),
         query=query.strip(), history=history or "", max_sub_questions=max(1, min(max_sub_questions, 8)),
-        top_k=max(1, min(top_k, 20)), use_review=use_review, use_rewrite=use_rewrite,
-        evidence_summary=evidence_summary, analysis_mode=analysis_mode, include_synthesis=include_synthesis)
+        top_k=max(1, min(top_k, 20)),
+        evidence_summary=evidence_summary, include_synthesis=include_synthesis)
     out = manual_agent_graph.invoke({"request": request}, context=ManualRuntime(synthesize=synthesize))
     output = ManualAgentOutput.model_validate(out)
     private = ManualAgentState(request=request, **output.model_dump())
@@ -286,7 +291,6 @@ def answer_context(
     history: Optional[str] = None,
     max_sub_questions: int = DEFAULT_MAX_SUB_QUESTIONS,
     top_k: int = DEFAULT_TOP_K_PER_QUERY,
-    use_review: bool = True,
 ) -> str:
     """只要给 LLM 读的那段上下文文本（重写情况、片段、审阅结论都已在其中）。"""
     return run(
@@ -294,7 +298,6 @@ def answer_context(
         history=history,
         max_sub_questions=max_sub_questions,
         top_k=top_k,
-        use_review=use_review,
     ).context
 
 

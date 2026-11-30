@@ -1,0 +1,1693 @@
+{
+  "context": {
+    "trace_id": "case_01_normal_baseline-2ea3cc10",
+    "device_id": "PUMP-IS100-80-160-01",
+    "start_time": "2026-09-15T00:00:00",
+    "end_time": "2026-09-15T01:00:00",
+    "alarm_code": null,
+    "user_query": "夜班例行巡检：IS100-80-160 泵组运行平稳，流量与出口压力维持在额定基准附近，轴承温度与振动无异常爬升，无报警提示，请完成常规健康基线核验。",
+    "image_refs": [],
+    "telemetry_uri": ""
+  },
+  "engineer_text": {
+    "status": "RECORDED",
+    "text": "夜班例行巡检：IS100-80-160 泵组运行平稳，流量与出口压力维持在额定基准附近，轴承温度与振动无异常爬升，无报警提示，请完成常规健康基线核验。",
+    "summary": "夜班例行巡检记录：IS100-80-160 泵组运行平稳，流量与出口压力维持在额定基准附近，轴承温度与振动无异常爬升，无报警提示，需完成常规健康基线核验。",
+    "observations": [
+      "夜班例行巡检",
+      "IS100-80-160 泵组运行平稳",
+      "流量与出口压力维持在额定基准附近",
+      "轴承温度与振动无异常爬升",
+      "无报警提示"
+    ],
+    "requests": [
+      "请完成常规健康基线核验"
+    ],
+    "error": ""
+  },
+  "data": {
+    "telemetry_ref": {
+      "source": "sqlite.scada_telemetry",
+      "artifact_id": "c91c4e93dca3915ab9511435021e2f648b466059a8b1db8f316aa847b805595b",
+      "trace_id": "case_01_normal_baseline-2ea3cc10",
+      "device_id": "PUMP-IS100-80-160-01",
+      "start_time": "2026-09-15T00:00:00",
+      "end_time": "2026-09-15T01:00:00"
+    },
+    "quality": {
+      "status": "OK",
+      "total_points": 721,
+      "reason": ""
+    },
+    "measurements": [
+      {
+        "name": "duration_sec",
+        "value": 3600.0,
+        "unit": "s",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "data_points",
+        "value": 721.0,
+        "unit": "count",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "avg_flow",
+        "value": 99.99,
+        "unit": "m³/h",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "avg_press_out",
+        "value": 0.312,
+        "unit": "MPa",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "avg_press_in",
+        "value": 0.02,
+        "unit": "MPa",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "cv_flow",
+        "value": 0.5,
+        "unit": "%",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "cv_press",
+        "value": 0.66,
+        "unit": "%",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "slope_temp_de",
+        "value": -0.002,
+        "unit": "℃/min",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "max_temp_de",
+        "value": 46.3,
+        "unit": "℃",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "max_temp_nde",
+        "value": 44.4,
+        "unit": "℃",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "slope_vib_de",
+        "value": 0.0,
+        "unit": "mm/s/min",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "max_vib_de",
+        "value": 1.63,
+        "unit": "mm/s",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "max_vib_nde",
+        "value": 1.53,
+        "unit": "mm/s",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "avg_motor_current",
+        "value": 22.51,
+        "unit": "A",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "max_motor_current",
+        "value": 23.54,
+        "unit": "A",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "cv_flow_peak",
+        "value": 0.67,
+        "unit": "%",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "cv_press_peak",
+        "value": 0.96,
+        "unit": "%",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "total_points",
+        "value": 721.0,
+        "unit": "count",
+        "segment": "overall",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "phase_count",
+        "value": 1.0,
+        "unit": "count",
+        "segment": "overall",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "max_temp_de",
+        "value": 46.3,
+        "unit": "℃",
+        "segment": "overall",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "max_vib_de",
+        "value": 1.63,
+        "unit": "mm/s",
+        "segment": "overall",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "max_temp_nde",
+        "value": 44.4,
+        "unit": "℃",
+        "segment": "overall",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "max_vib_nde",
+        "value": 1.53,
+        "unit": "mm/s",
+        "segment": "overall",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "avg_flow",
+        "value": 99.99012482662968,
+        "unit": "m³/h",
+        "segment": "overall",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      },
+      {
+        "name": "min_press_in",
+        "value": 0.014,
+        "unit": "MPa",
+        "segment": "overall",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00"
+      }
+    ],
+    "segments": [
+      {
+        "index": 0,
+        "state": "NORMAL",
+        "start_time": "2026-09-15T00:00:00",
+        "end_time": "2026-09-15T01:00:00",
+        "duration_sec": 3600,
+        "data_points": 721,
+        "rule_hits": [],
+        "ramp_start_time": "2026-09-15T00:02:25"
+      }
+    ],
+    "threshold_flags": [],
+    "alarms": {
+      "effective": [],
+      "last": [],
+      "all": []
+    },
+    "descriptions": [
+      {
+        "kind": "OTHER",
+        "description": "整个 1 小时窗口内设备处于 NORMAL 状态，未发生停机，也未出现任何报警码；流量、出口压力、电流等指标基本恒定（流量均值约 100 m³/h、CV 仅 0.5%），无趋势性变化。",
+        "evidence": [
+          "avg_flow",
+          "cv_flow_peak"
+        ]
+      },
+      {
+        "kind": "THRESHOLD",
+        "description": "驱动端温度全程最高 46.3 ℃、驱动端振动最高 1.63 mm/s，非驱动端温度最高 44.4 ℃、振动最高 1.53 mm/s，均未越过任何规则阈值，窗口内无规则命中。",
+        "evidence": [
+          "max_temp_de",
+          "max_vib_de",
+          "max_temp_nde",
+          "max_vib_nde"
+        ]
+      },
+      {
+        "kind": "TREND",
+        "description": "驱动端温度斜率仅 -0.002 ℃/min、驱动端振动斜率 0.0 mm/s/min，全程无单调爬升或下降趋势。",
+        "evidence": [
+          "slope_temp_de",
+          "slope_vib_de"
+        ]
+      }
+    ],
+    "semantic_status": "OK",
+    "semantic_error": ""
+  },
+  "vision": {
+    "status": "NO_IMAGE",
+    "findings": [],
+    "summary": "无图片：未提供现场图片，跳过视觉分析",
+    "failed_images": [],
+    "artifact_ids": []
+  },
+  "manual": {
+    "status": "HIT",
+    "evidences": [
+      {
+        "doc_id": "47e54b23c1d374e8e7589d5170129da9",
+        "chunk_id": "6ce4830c9cef2c908542e7f14f37eaf9",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.1 新手站到故障泵前的 3 分钟极速诊断决策树 > 第一步（0~30 秒）：优先核验保命红线，命中即立刻停机阻断（BLOCK）",
+        "page": 0,
+        "quote": "1. **轴承温度红线**：驱动端轴承温度 `temp_de` 或非驱动端轴承温度 `temp_nde` 达到或超过 `80.0℃`（触发 `TAHH-101` 报警码及 `BEARING_TEMP_DE_TRIP` 停机判据，依据 GB 50275-2010 滚动轴承温度上限要求）。\n2. **机械振动红线**：驱动端振动速度有效值 `vib_rms_de` 或非驱动端振动速度有效值 `vib_rms_nde` 超过 `4.50 mm/s`（安全门禁按 `≥ 4.50 mm/s` 硬拦截，触发 `VAHH-102` 报警码及 `VIB_DE_TRIP` / `VIB_NDE_TRIP` 停机判据，依据 GB 50275 附录 A 限值）。\n3. **入口失压汽蚀红线**：泵入口吸入压力 `press_in` 跌落至 `-0.055 MPa` 及以下（触发 `PRESS_IN_TRIP` 停机判据，意味着泵腔已逼近严重汽蚀脱流与毁泵临界点）。",
+        "score": 0.7366352677345276,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.9986322522163391
+      },
+      {
+        "doc_id": "09570545d7d84ec16290dd4e96ce921b",
+        "chunk_id": "9a0055d80e76c3caa9b922f697bd688a",
+        "section": "自制离心泵诊断演示手册 > 驱动端轴承温振异常的排查",
+        "page": 0,
+        "quote": "## 驱动端轴承温振异常的排查\n驱动端轴承温度持续上升并伴随驱动端振动同步升高，应将轴承及其润滑系统异常列为候选故障。非驱动端温振稳定时，可优先核验驱动端测点和轴承部位；不能仅据此断言具体损伤、干摩擦或润滑脂耗尽。\n本案例引用项目阈值：轴承温度预警为70℃、停机线为80℃；振动预警为3.5mm/s、停机线为4.5mm/s。达到停机线或急剧恶化判据时，应按现场批准规程停机、隔离并防止意外启动。\n现场工程师应在隔离并确认冷却后核验传感器和安装状态，检查润滑油脂、轴承游隙及磨损证据。需要补充检修记录、润滑记录和现场测量。复测温振并完成责任工程师审核后，方可按现场规程决定是否恢复运行。",
+        "score": 0.7159271240234375,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md",
+        "rerank_score": 0.9937458038330078
+      },
+      {
+        "doc_id": "4047a46214e07828c9ad8b7a2702c99a",
+        "chunk_id": "2883324c33c32284c2723908faf41e48",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.2 故障一：驱动端/非驱动端轴承缺脂干磨与疲劳剥落（BEARING_DEGRADATION）",
+        "page": 0,
+        "quote": "### 3.2 故障一：驱动端/非驱动端轴承缺脂干磨与疲劳剥落（BEARING_DEGRADATION）\n在 `IS100-80-160` 等悬臂式单级离心泵中，泵轴依靠轴承箱内的前、后两套滚动轴承支撑高速旋转（电机额定转速约 `2950 r/min`）。其中靠近联轴器和电机一侧的轴承称为**驱动端轴承（DE，Drive End）**，它既承担部分转子径向载荷，又承受来自联轴器传递扭矩及轴向窜动的附加应力；靠近泵体叶轮一侧的轴承称为**非驱动端轴承（NDE，Non-Drive End）**。正常运行时，滚珠或滚子在内外圈滚道之间依靠一层微米级厚度的润滑油膜实现低摩擦滚动，轴承箱温度稳定在绿区 `35.0~65.0℃`（额定值 `45.0℃`），振动速度有效值维持在 `0.50~2.80 mm/s`（额定值 `1.45 mm/s`）。",
+        "score": 0.7284765839576721,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.9892804026603699
+      },
+      {
+        "doc_id": "7cee4a87917601ff132a391b7ba70bac",
+        "chunk_id": "dc4aa994607dfb692a3ad590f42dab78",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.2 零基础读懂 SCADA 监控画面：9 大核心测点到底代表什么物理意义",
+        "page": 0,
+        "quote": "| SCADA 测点字段 | 中文名称与单位 | 通俗物理意义 | `IS100-80-160` 额定基准 | 重点关联风险 |\n| :--- | :--- | :--- | :--- | :--- |\n| `flow_rate` | 瞬时输送流量（`m³/h`） | 泵每小时往外打出去多少立方米液体（实际出水量） | `100.0 m³/h` | 汽蚀抽空、管路堵塞、阀门误关、断轴 |\n| `press_out` | 泵出口压力（`MPa`） | 泵出口向外推送液体的压力大小（决定扬程能力） | `0.312 MPa` | 叶轮损伤、口环磨损内泄、汽蚀失压 |\n| `press_in` | 泵入口压力（`MPa`） | 泵吸入口的来水压力；数值越负说明吸得越吃力 | `0.020 MPa` | 吸入过滤网堵塞、液位过低、汽蚀 |\n| `temp_de` | 驱动端轴承温度（`℃`） | 靠近联轴器一侧轴承的温度（受力重、受热传导大） | `45.0 ℃` | 轴承缺脂干磨、油脂劣化、对中不良发热 |\n| `temp_nde` | 非驱动端轴承温度（`℃`） | 远离联轴器一侧轴承的温度（与驱动端形成对照参考） | 约 `42.5~43.5 ℃` | 尾端轴承磨损、润滑异常或整体温升 |",
+        "score": 0.7106851637363434,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.9723441004753113
+      },
+      {
+        "doc_id": "ec2033f934965f22f039c27c5ea2078a",
+        "chunk_id": "dd245a8474425c40c5a4a25a8cfd2444",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.4 正常稳定运行工况的例行巡检基线与放行核验标准",
+        "page": 0,
+        "quote": "### 2.4 正常稳定运行工况的例行巡检基线与放行核验标准\n在日常运维中，准确判定“设备处于正常稳定运行工况”并规范放行，与排查故障同样重要。针对 `IS100-80-160` 离心泵，当现场感官检查、SCADA 监控曲线与影像核验同时满足以下全部基线要求时，即应判定为**标准正常稳定运行工况（`NORMAL` / 低风险 `LOW`）**：",
+        "score": 0.7473562359809875,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.8810108304023743
+      },
+      {
+        "doc_id": "ce566894fd87a5b03c1c768aeed75121",
+        "chunk_id": "4c66b34e4ac6d8bdafee30e7bdcf8527",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.7 故障六：叶轮口环异物卡阻、盘根压死与电机过载（MOTOR_OVERLOAD 及“高电流+低流量”冲突判据） > 理解核心物理铁律与“高电流 + 低流量”极端冲突判据",
+        "page": 0,
+        "quote": "#### 理解核心物理铁律与“高电流 + 低流量”极端冲突判据\n正常工作的离心泵遵循一条铁打的能量守恒规律：**水泵送出的液体流量越大，电机做的功越多，运行电流就越大；反过来，当流量降低时（比如关小出口阀或入口堵了），水泵做功变少，电机电流一定会跟着降低**。在 `IS100-80-160` 标准泵上，流量 `100.0 m³/h` 时电流约 `22.5 A`；当入口堵塞流量跌到 `55 m³/h` 时，电流会顺理成章跌到 `16~18 A` 左右。",
+        "score": 0.7089471817016602,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.8282350301742554
+      },
+      {
+        "doc_id": "5afb94a5dfb37ccb88da6bd7d13a2482",
+        "chunk_id": "aece882f4d86dd624cd142f0aec62c18",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第九篇 灌泵排气、点动试转向、分级带载试车验收与预防性维护（PM）体系 > 9.6 五级预防性维护（PM）体系与“备用泵定期盘车 180°”制度 > 9.6.1 五级预防性维护（PM）标准周期表",
+        "page": 0,
+        "quote": "| 维护等级 | 标准周期 | 责任人员 | 核心维护项目与标准动作 | 量化检查判据与闭环要求 |\n| :--- | :--- | :--- | :--- | :--- |\n| **一级：日巡检** | 每班至少 `2` 次 | 当班操作工、巡检员 | 听异响气蚀音；手感/点温初判温升；核对 SCADA 绿区指标；检查恒位油杯油位、机封/盘根渗漏及现场地面跑冒滴漏。 | 轴承温度 `35.0~65.0 ℃`、振动 `0.50~2.80 mm/s`、流量 `91.0~109.0 m³/h`、出口 `0.290~0.334 MPa`、入口 `-0.020~+0.050 MPa`、电流 `18.0~26.0 A`、油位 `1/2~2/3`。 |\n| **二级：周保养** | 每 `7` 天 | 专职点检员、片区维修工 | 手持**测振测温建趋势台账**；核查并**清理入口过滤器差压**；**检查油窗**油质油位；**执行“备用泵手动盘车旋转 `180°`”制度**。 | DE/NDE 三向振动与温度入账比对趋势；过滤器压差超限或 `press_in` 明显下滑即清网；油质清亮无水；备泵每次精确盘转 `180°`（或 `540°`）并画线记录。 |",
+        "score": 0.7258529663085938,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.5731576085090637
+      },
+      {
+        "doc_id": "887d4902fc48f1f9d2f0261fd1faf516",
+        "chunk_id": "6cefa628c399e6a0014d403cd82a1e0e",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.1 不用仪表的现场“望闻问切”五步感官巡检法 > 第一步：望（用眼观察外观、油位与仪表）",
+        "page": 0,
+        "quote": "1. **检查密封腔与压盖周围**：巡检人员应仔细查看机械密封压盖四周、轴套外露段、泵壳中分面及法兰接口处有无渗漏水迹、油渍、结晶颗粒或白色碱霜结垢。即使地面表面干燥，只要压盖下方或支架凹槽残留干涸白霜、盐渍或水锈流痕，即提示该处曾发生微漏或蒸汽逸散，应记录追踪。\n2. **核验轴承箱恒位油杯与视油镜**：观察稀油润滑轴承箱时，应俯身平视视油镜与恒位油杯，核验润滑油液位是否处于视油镜 **1/2 ~ 2/3** 的居中红线位置；液位过低易致油膜破裂干磨，过高则会搅油发热。同时应观察油质颜色：正常新油呈清澈淡黄或琥珀色；若润滑油乳化变白如牛奶状，提示冷却水或蒸汽窜入轴承箱；若油色发黑发臭、混有炭渣或金属闪光碎屑，提示油脂氧化变质或轴承磨损剥落，应及时取样核验并安排换油。\n3. **观察就地入口与出口压力表指针**：巡检人员应正对表盘读取入口真空压力表和出口压力表。正常运行指针应平稳微颤；若指针出现剧烈左右抖动或高频跳针，提示泵腔发生汽蚀、吸入管漏气或上游液位过低导致吸空；若指针完全卡死不动，应检查导压管是否堵塞、根部针阀是否误关或表计损坏。",
+        "score": 0.6979239583015442,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.3728655278682709
+      },
+      {
+        "doc_id": "a177ad1b0e0a40fe35b900eadd39dfd3",
+        "chunk_id": "3d4ae57f73d5f213668e1b7bdf5c7303",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.4 正常稳定运行工况的例行巡检基线与放行核验标准",
+        "page": 0,
+        "quote": "1. **水力参数稳定处于绿区**：瞬时流量 `flow_rate` 平稳保持在 **`91.0 ~ 109.0 m³/h`**（额定基准 `100.0 m³/h`，无 `FLOW_DEV` 偏离告警）；出口压力 `press_out` 稳定在 **`0.290 ~ 0.334 MPa`**（额定基准 `0.312 MPa`，无 `PRESS_OUT_DEV` 告警）；入口压力 `press_in` 维持在 **`-0.020 ~ +0.050 MPa`**（额定基准 `0.020 MPa`）；2 分钟滑窗变异系数 `CV` 远低于 `12.0%`，就地压力表指针平稳无剧烈抖动。\n2. **双端轴承温度稳定且无爬升趋势**：驱动端轴承温度 `temp_de` 与非驱动端轴承温度 `temp_nde` 均稳定处于 **`35.0 ~ 65.0 ℃`** 绿区内（常温典型基线 DE 约 `45.0 ℃`、NDE 约 `42.5~43.5 ℃`），曲线呈平稳运行态势，无持续单调温升斜率。",
+        "score": 0.6797504425048828,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.33407172560691833
+      },
+      {
+        "doc_id": "0ea23767f3633b0edeb6e78061a4a518",
+        "chunk_id": "88f1f04fa87cfce6f76c32186a2eba74",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册）",
+        "page": 0,
+        "quote": "- **第 1 篇（零基础入门）**：通读本篇，用 30 分钟掌握工作原理、铭牌台账、20 个核心零件、DE/NDE 方位及操作铁律，建立设备内部“透视图”。\n- **第 2、3 篇（故障“看病”必先查阅）**：遇到不出水、有异响、轴承发烫或振动超标时，应先翻阅第 2 篇现场五步巡检与 SCADA 指标判读、第 3 篇 3 分钟故障快速判断决策树与八大典型故障剖析，禁止未做诊断就盲目抡锤拆泵。\n- **第 4 篇（动手前必看保命规程）**：拿扳手作业前，必须先执行第 4 篇停机隔离与上锁挂牌（LOTO）规程，核验断电、关阀、泄压、放空、冷却和防误启动，不得跳过任何保命环节。\n- **第 5 至 9 篇（标准化拆装实操）**：安全隔离后，依次参照第 5 篇泵体解体、第 6 篇滚动轴承检修与润滑、第 7 篇机械密封与盘根检修、第 8 篇联轴器找正及第 9 篇回装试车与验收作业。\n- **第 10 篇（参数与备件速查）**：现场查询报警代码、阈值基准、力矩表及易损件规格时，直接翻阅第 10 篇速查附录。",
+        "score": 0.6950025856494904,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.19376541674137115
+      },
+      {
+        "doc_id": "6a761b7c004d92903c1dd2c6a8a20e05",
+        "chunk_id": "a3e4bd97e013396cc92bdab082bc5f36",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.3 故障二：吸入滤网堵塞与泵腔汽蚀脱流（CAVITATION） > 典型现象组合与时间演进特征",
+        "page": 0,
+        "quote": "3. **电流摆动、异响与初期温振分离特征**：由于泵抽进大量气泡导致液体密度变小、做功下降，电机电流 `motor_current` 会伴随流量波动而大幅下跌并来回摆动（可从 `22.5 A` 跌至 `18~19 A` 甚至逼近 `16.0 A`）；站在泵旁可听到泵壳内部发出清晰而密集的“噼啪爆豆音”或像碎石子在铁皮桶里翻滚撞击的声响，进出口压力表指针剧烈来回扫动。特别需要注意的是，在汽蚀发生的初期阶段，驱动端与非驱动端轴承温度往往依然维持在 `45~50℃` 的平稳水平，而高频振动毛刺迅速抬升，重度汽蚀时两端振动甚至会同步突破 `4.50 mm/s` 触发 `VAHH-102`。维修工切忌因为振动高就误判为轴承坏了而急着拆轴承箱，应先核对入口压力与 2 分钟 `CV` 波动率；只有在长时间汽蚀震坏轴承保持架之后，才会继发轴承温升超标。",
+        "score": 0.6665959060192108,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.07227834314107895
+      },
+      {
+        "doc_id": "138279bcb0a040bcdb397b3c0c366d01",
+        "chunk_id": "7ff156c126299fcd3379c54c09928d2f",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.5 用“趋势斜率”和“滑窗波动率（CV）”比别人早半小时发现隐患 > 1. 温度恶化斜率 `k`（`℃/min`）",
+        "page": 0,
+        "quote": "#### 1. 温度恶化斜率 `k`（`℃/min`）\n斜率代表温度每分钟升高多少度，初中数学计算公式为：**`k = (结束温度 - 开始温度) ÷ 经过分钟数`**。举例来说，车间两台相同泵当前的 `temp_de` 都显示 `65.0 ℃`（尚未碰触 `70.0 ℃` 预警线）：A 泵在过去 30 分钟里从 `64.4 ℃` 慢悠悠升到 `65.0 ℃`，斜率 `k = (65.0 - 64.4) ÷ 30 = 0.02 ℃/min`，属于昼夜气温变化带来的正常热平衡；而 B 泵在最近 5 分钟内从 `60.5 ℃` 直线蹿升到 `65.0 ℃`，斜率 `k = (65.0 - 60.5) ÷ 5 = 0.90 ℃/min`，按此爬坡速度只需几分钟就会冲破 `70.0 ℃`、十几分钟即可冲破 `80.0 ℃` 烧毁轴承。",
+        "score": 0.6829622387886047,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.06138637289404869
+      }
+    ],
+    "mechanism": "本次证据为 IS100-80-160 泵组夜班例行巡检的 1 小时窗口数据，设备全程处于 NORMAL 状态，无停机、无报警码、无规则命中，未提供现场图片（跳过视觉分析）。手册给出的正常稳定运行机理为：泵轴由轴承箱内前后两套滚动轴承支撑高速旋转（电机额定转速约 2950 r/min），正常运行时滚珠/滚子在内外圈滚道间依靠微米级厚度的润滑油膜实现低摩擦滚动，轴承箱温度稳定在绿区 35.0~65.0 ℃（额定值 45.0 ℃），振动速度有效值维持在 0.50~2.80 mm/s（额定值 1.45 mm/s）。本次实测驱动端温度最高 46.3 ℃、振动最高 1.63 mm/s，非驱动端温度最高 44.4 ℃、振动最高 1.53 mm/s，均落在上述绿区范围内；流量均值约 100 m³/h、CV 仅 0.5%，与额定基准 100.0 m³/h 一致，出口压力维持在额定基准附近；驱动端温度斜率 -0.002 ℃/min、驱动端振动斜率 0.0 mm/s/min，无单调爬升趋势，符合“无持续单调温升斜率”的正常基线特征。因此本窗口证据支持判定为标准正常稳定运行工况（NORMAL / 低风险 LOW），不构成任何故障判据的命中；手册同时提示，汽蚀初期可能出现轴承温度仍平稳而振动毛刺抬升的分离特征，故仍应以入口压力与滑窗 CV 作为交叉核验项，而非仅凭温振正常即排除隐患。",
+    "requirements": [
+      {
+        "requirement": "判定标准正常稳定运行工况（NORMAL / 低风险 LOW）须同时满足现场感官检查、SCADA 监控曲线与影像核验的全部基线要求，不得仅凭单一指标放行。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "ec2033f934965f22f039c27c5ea2078a#dd245a8474425c40c5a4a25a8cfd2444",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "水力参数应稳定处于绿区：瞬时流量 flow_rate 平稳保持在 91.0~109.0 m³/h（额定基准 100.0 m³/h，无 FLOW_DEV 偏离告警）；出口压力 press_out 稳定在 0.290~0.334 MPa（额定基准 0.312 MPa，无 PRESS_OUT_DEV 告警）；入口压力 press_in 维持在 -0.020~+0.050 MPa（额定基准 0.020 MPa）；2 分钟滑窗变异系数 CV 远低于 12.0%，就地压力表指针平稳无剧烈抖动。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "a177ad1b0e0a40fe35b900eadd39dfd3#3d4ae57f73d5f213668e1b7bdf5c7303",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "双端轴承温度应稳定处于 35.0~65.0 ℃ 绿区内（常温典型基线 DE 约 45.0 ℃、NDE 约 42.5~43.5 ℃），曲线呈平稳运行态势，无持续单调温升斜率。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "a177ad1b0e0a40fe35b900eadd39dfd3#3d4ae57f73d5f213668e1b7bdf5c7303",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "正常运行时轴承箱温度应稳定在绿区 35.0~65.0 ℃（额定值 45.0 ℃），振动速度有效值维持在 0.50~2.80 mm/s（额定值 1.45 mm/s）。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "4047a46214e07828c9ad8b7a2702c99a#2883324c33c32284c2723908faf41e48",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "保命红线核验（命中即立刻停机阻断 BLOCK）：驱动端或非驱动端轴承温度达到或超过 80.0 ℃（TAHH-101 报警码及 BEARING_TEMP_DE_TRIP 停机判据）；驱动端或非驱动端振动速度有效值超过 4.50 mm/s（按 ≥ 4.50 mm/s 硬拦截，VAHH-102 报警码及 VIB_DE_TRIP / VIB_NDE_TRIP 停机判据）；泵入口吸入压力 press_in 跌落至 -0.055 MPa 及以下（PRESS_IN_TRIP 停机判据）。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "47e54b23c1d374e8e7589d5170129da9#6ce4830c9cef2c908542e7f14f37eaf9",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "一级日巡检应每班至少 2 次，核对 SCADA 绿区指标：轴承温度 35.0~65.0 ℃、振动 0.50~2.80 mm/s、流量 91.0~109.0 m³/h、出口 0.290~0.334 MPa、入口 -0.020~+0.050 MPa、电流 18.0~26.0 A、油位 1/2~2/3。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "5afb94a5dfb37ccb88da6bd7d13a2482#aece882f4d86dd624cd142f0aec62c18",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "现场感官巡检应核验：机械密封压盖四周、轴套外露段、泵壳中分面及法兰接口有无渗漏水迹、油渍、结晶颗粒或白色碱霜结垢；俯身平视视油镜与恒位油杯，核验润滑油液位处于视油镜 1/2~2/3 的居中红线位置并观察油质颜色；正对表盘读取入口真空压力表与出口压力表，正常指针应平稳微颤，剧烈抖动或卡死不动均需追查。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "温度恶化斜率按 k =（结束温度 - 开始温度）÷ 经过分钟数 计算，用于区分昼夜气温变化带来的正常热平衡与快速爬坡恶化，不得仅凭瞬时温度值判断。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "138279bcb0a040bcdb397b3c0c366d01#7ff156c126299fcd3379c54c09928d2f",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "汽蚀初期可能出现轴承温度仍维持在 45~50 ℃ 平稳水平而高频振动毛刺迅速抬升的分离特征，不得因振动高即误判轴承损坏并急于拆轴承箱，应先核对入口压力与 2 分钟 CV 波动率。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "6a761b7c004d92903c1dd2c6a8a20e05#a3e4bd97e013396cc92bdab082bc5f36",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "任何拆检作业前必须先执行停机隔离与上锁挂牌（LOTO）规程，核验断电、关阀、泄压、放空、冷却和防误启动，不得跳过任何保命环节；禁止未做诊断就盲目拆泵。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "0ea23767f3633b0edeb6e78061a4a518#88f1f04fa87cfce6f76c32186a2eba74",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      }
+    ],
+    "actions": [
+      {
+        "action": "按正常稳定运行工况基线完成本次健康核验并记录放行结论：确认流量、出口压力、入口压力、双端轴承温度与振动均处于绿区，且无 FLOW_DEV / PRESS_OUT_DEV 告警、无持续单调温升斜率；本窗口证据支持 NORMAL / 低风险判定。",
+        "priority": "LOW",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "ec2033f934965f22f039c27c5ea2078a#dd245a8474425c40c5a4a25a8cfd2444",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "按一级日巡检频次（每班至少 2 次）继续核对 SCADA 绿区指标，重点补核本次证据未覆盖的电流（18.0~26.0 A）、入口压力（-0.020~+0.050 MPa）与油位（1/2~2/3）三项。",
+        "priority": "LOW",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "5afb94a5dfb37ccb88da6bd7d13a2482#aece882f4d86dd624cd142f0aec62c18",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "现场补做感官巡检：查看机械密封压盖、轴套、泵壳中分面及法兰接口有无渗漏、油渍或白色碱霜结垢；平视视油镜与恒位油杯确认液位在 1/2~2/3 并观察油质颜色；正对表盘确认进出口压力表指针平稳微颤、无剧烈抖动或卡死。",
+        "priority": "LOW",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "按二级周保养要求，用手持测振测温仪对 DE/NDE 三向振动与温度建趋势台账入账比对，并核查清理入口过滤器差压、检查油窗油质油位。",
+        "priority": "LOW",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "5afb94a5dfb37ccb88da6bd7d13a2482#aece882f4d86dd624cd142f0aec62c18",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "持续跟踪温度斜率 k 与 2 分钟滑窗 CV：若后续出现温度快速爬坡或 CV 明显放大，应先核对入口压力与 CV 波动率以排除汽蚀，再判断是否为轴承问题，避免误拆轴承箱。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "6a761b7c004d92903c1dd2c6a8a20e05#a3e4bd97e013396cc92bdab082bc5f36",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "若后续任一保命红线被命中（轴承温度 ≥ 80.0 ℃、振动 ≥ 4.50 mm/s、入口压力 ≤ -0.055 MPa），立即按现场批准规程停机阻断，并执行停机、断电挂牌（LOTO）、关阀泄压放空与冷却、防误启动后，方可开展传感器与安装状态核验、润滑油脂与轴承检查。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "47e54b23c1d374e8e7589d5170129da9#6ce4830c9cef2c908542e7f14f37eaf9",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      }
+    ],
+    "error": "",
+    "query": "{\"engineer\": \"夜班例行巡检记录：IS100-80-160 泵组运行平稳，流量与出口压力维持在额定基准附近，轴承温度与振动无异常爬升，无报警提示，需完成常规健康基线核验。\", \"data_status\": \"OK\", \"flags\": [], \"descriptions\": [\"整个 1 小时窗口内设备处于 NORMAL 状态，未发生停机，也未出现任何报警码；流量、出口压力、电流等指标基本恒定（流量均值约 100 m³/h、CV 仅 0.5%），无趋势性变化。\", \"驱动端温度全程最高 46.3 ℃、驱动端振动最高 1.63 mm/s，非驱动端温度最高 44.4 ℃、振动最高 1.53 mm/s，均未越过任何规则阈值，窗口内无规则命中。\", \"驱动端温度斜率仅 -0.002 ℃/min、驱动端振动斜率 0.0 mm/s/min，全程无单调爬升或下降趋势。\"], \"vision\": \"无图片：未提供现场图片，跳过视觉分析\"}",
+    "sub_questions": [
+      "IS100-80-160 离心泵组正常运行时的健康基线指标：额定流量、出口压力、电流、轴承温度与振动速度的正常范围",
+      "离心泵组轴承温度与振动速度的报警阈值与停机阈值（驱动端 / 非驱动端测点）",
+      "离心泵日常巡检项目与检查内容：流量、出口压力、轴承温度、振动、有无报警提示的巡检要点",
+      "离心泵运行参数趋势判断：温度与振动斜率、变异系数 CV 等趋势性变化是否属于异常爬升的判定方法"
+    ],
+    "refused_queries": [],
+    "retrieval_rounds": 1,
+    "reranked": true,
+    "reviewed": false,
+    "degraded": false,
+    "generation_status": "OK",
+    "embedding_model": "BAAI/bge-small-zh-v1.5",
+    "reranker_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "retrieval_artifact_id": "07b0113a4ba5db415eeb177337be5fda22c00d4ae64c9e8b741ffeb77699cfea"
+  },
+  "reasoning": {
+    "proposal": {
+      "failure_mode": "NORMAL",
+      "confidence": "MEDIUM",
+      "support_refs": [
+        {
+          "kind": "MEASUREMENT",
+          "id": "max_temp_de",
+          "locator": "data.measurements/overall"
+        },
+        {
+          "kind": "MEASUREMENT",
+          "id": "max_vib_de",
+          "locator": "data.measurements/overall"
+        },
+        {
+          "kind": "MEASUREMENT",
+          "id": "max_temp_nde",
+          "locator": "data.measurements/overall"
+        },
+        {
+          "kind": "MEASUREMENT",
+          "id": "max_vib_nde",
+          "locator": "data.measurements/overall"
+        },
+        {
+          "kind": "MEASUREMENT",
+          "id": "avg_flow",
+          "locator": "data.measurements/overall"
+        },
+        {
+          "kind": "MEASUREMENT",
+          "id": "min_press_in",
+          "locator": "data.measurements/overall"
+        },
+        {
+          "kind": "MEASUREMENT",
+          "id": "total_points",
+          "locator": "data.measurements/overall"
+        },
+        {
+          "kind": "MANUAL",
+          "id": "a177ad1b0e0a40fe35b900eadd39dfd3#3d4ae57f73d5f213668e1b7bdf5c7303",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        {
+          "kind": "MANUAL",
+          "id": "4047a46214e07828c9ad8b7a2702c99a#2883324c33c32284c2723908faf41e48",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        {
+          "kind": "MANUAL",
+          "id": "ec2033f934965f22f039c27c5ea2078a#dd245a8474425c40c5a4a25a8cfd2444",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        {
+          "kind": "ENGINEER_TEXT",
+          "id": "engineer_text",
+          "locator": "context.user_query"
+        }
+      ],
+      "explanation": "1 小时窗口 721 点、单相运行，驱动端温度最高 46.3 ℃、振动最高 1.63 mm/s，非驱动端 44.4 ℃ / 1.53 mm/s，均落在项目绿区（温度 35.0~65.0 ℃、振动 0.50~2.80 mm/s）内且远离预警/停机线（70/80 ℃、3.5/4.5 mm/s）；流量均值约 100.0 m³/h 与额定 100.0 m³/h 一致，CV 约 0.5% 远低于 12.0% 汽蚀波动判据；入口压力最低 0.014 MPa 仍高于绿区下限 -0.020 MPa，远未触及 -0.055 MPa 停机线；温度斜率 -0.002 ℃/min、振动斜率 0.0，无单调爬升。窗口内无规则命中、无报警码。故首选 NORMAL，但置信度取 MEDIUM：出口压力、电流、油位/油质、密封渗漏、现场感官与影像均未提供实测，正常判定所需的全部基线项未闭环。"
+    },
+    "hypotheses": [
+      {
+        "failure_mode": "NORMAL",
+        "confidence": "MEDIUM",
+        "support_refs": [
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_temp_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_temp_nde",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_nde",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "avg_flow",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "min_press_in",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "a177ad1b0e0a40fe35b900eadd39dfd3#3d4ae57f73d5f213668e1b7bdf5c7303",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [],
+        "status": "SUPPORTED",
+        "explanation": "温振、流量、入口压力均在项目绿区内，无趋势爬升，无规则命中，符合正常稳定运行基线；但出口压力、电流、油位与感官/影像核验缺失，故证据强度为中等而非高。"
+      },
+      {
+        "failure_mode": "BEARING_DEGRADATION",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "MANUAL",
+            "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+          }
+        ],
+        "contradicting_refs": [
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_temp_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_temp_nde",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_nde",
+            "locator": "data.measurements/overall"
+          }
+        ],
+        "status": "INSUFFICIENT",
+        "explanation": "轴承退化通常表现为温振同步持续上升；本窗口双端温度与振动均处绿区、斜率近零，无爬升证据。缺少润滑记录、检修记录与轴承部位专项测点核验，不能断言存在或不存在损伤，仅列为待核验项。"
+      },
+      {
+        "failure_mode": "CAVITATION",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "MANUAL",
+            "id": "6a761b7c004d92903c1dd2c6a8a20e05#a3e4bd97e013396cc92bdab082bc5f36",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [
+          {
+            "kind": "MEASUREMENT",
+            "id": "min_press_in",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "avg_flow",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_de",
+            "locator": "data.measurements/overall"
+          }
+        ],
+        "status": "INSUFFICIENT",
+        "explanation": "入口压力最低 0.014 MPa 高于绿区下限 -0.020 MPa，流量 CV 约 0.5% 远低于 12.0% 波动判据，振动无毛刺抬升，不支持汽蚀。但缺少 2 分钟滑窗 CV 明细、入口过滤器差压与现场异响/压力表指针观察，故保留为待核验项而非排除。"
+      },
+      {
+        "failure_mode": "SEAL_LEAK",
+        "confidence": "UNKNOWN",
+        "support_refs": [
+          {
+            "kind": "MANUAL",
+            "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [],
+        "status": "INSUFFICIENT",
+        "explanation": "无现场图片、无渗漏/结晶/油渍观察记录，也无出口压力与流量偏差数据支撑内泄判断，证据不足。"
+      },
+      {
+        "failure_mode": "MOTOR_OVERLOAD",
+        "confidence": "UNKNOWN",
+        "support_refs": [
+          {
+            "kind": "MANUAL",
+            "id": "ce566894fd87a5b03c1c768aeed75121#4c66b34e4ac6d8bdafee30e7bdcf8527",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [],
+        "status": "INSUFFICIENT",
+        "explanation": "本次测量集未包含电流实测值（仅描述称电流基本恒定），无法与 18.0~26.0 A 绿区及 29.0 A 高限比对，证据不足。"
+      },
+      {
+        "failure_mode": "HYDRAULIC_IMBALANCE",
+        "confidence": "UNKNOWN",
+        "support_refs": [
+          {
+            "kind": "MANUAL",
+            "id": "a177ad1b0e0a40fe35b900eadd39dfd3#3d4ae57f73d5f213668e1b7bdf5c7303",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [
+          {
+            "kind": "MEASUREMENT",
+            "id": "avg_flow",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_de",
+            "locator": "data.measurements/overall"
+          }
+        ],
+        "status": "INSUFFICIENT",
+        "explanation": "流量与额定一致、振动低且两端接近，无水力失衡迹象；但出口压力实测值缺失，无法完成扬程/流量匹配核验，故不作结论。"
+      }
+    ],
+    "evidence_sources": [
+      "DATA",
+      "MANUAL",
+      "ENGINEER_TEXT"
+    ],
+    "summary": "1 小时窗口 721 点、单相运行，驱动端温度最高 46.3 ℃、振动最高 1.63 mm/s，非驱动端 44.4 ℃ / 1.53 mm/s，均落在项目绿区（温度 35.0~65.0 ℃、振动 0.50~2.80 mm/s）内且远离预警/停机线（70/80 ℃、3.5/4.5 mm/s）；流量均值约 100.0 m³/h 与额定 100.0 m³/h 一致，CV 约 0.5% 远低于 12.0% 汽蚀波动判据；入口压力最低 0.014 MPa 仍高于绿区下限 -0.020 MPa，远未触及 -0.055 MPa 停机线；温度斜率 -0.002 ℃/min、振动斜率 0.0，无单调爬升。窗口内无规则命中、无报警码。故首选 NORMAL，但置信度取 MEDIUM：出口压力、电流、油位/油质、密封渗漏、现场感官与影像均未提供实测，正常判定所需的全部基线项未闭环。",
+    "insufficient_evidence": false,
+    "conflicts": [],
+    "limitations": [
+      "未提供现场图片，视觉核验（渗漏、油位、油质、结垢、压力表指针）完全缺失，正常放行所需的影像核验项未闭环。",
+      "测量集未包含出口压力 press_out 与电机电流实测值，仅有文字描述称其维持在额定附近，无法与 0.290~0.334 MPa、18.0~26.0 A 绿区逐项比对。",
+      "未提供 2 分钟滑窗 CV 明细、入口过滤器差压、油位/油质记录与检修润滑记录，汽蚀与轴承退化的交叉核验项不完整。",
+      "无报警码清单与定义说明，'无报警'仅来自巡检记录文字，不能替代报警系统导出核验。",
+      "传感器状态未校验（无校验记录），温振数值的可信度依赖测点有效性。",
+      "窗口仅 1 小时、单相运行，无法覆盖启停、负荷变化与长周期趋势，正常判定仅限本窗口。",
+      "竞争假设（汽蚀、密封微漏、电机过载）因缺少对应实测项未被排除，属证据缺口而非事实冲突。"
+    ],
+    "error": ""
+  },
+  "alert": {
+    "severity": "NOTICE",
+    "popup_required": false,
+    "has_ai_conflict": false,
+    "alert_id": "15482b2b61aef2e4",
+    "title": "安全操作注意事项",
+    "hard_triggers": [
+      "本次问答或操作涉及设备解体、密封或转动部件拆检，作业前须落实物理隔离与安全措施。"
+    ],
+    "safety_measures": [
+      "执行拆解或检漏前，必须先停机断电并完成 LOTO，严密关闭泵进出口隔离阀、打开泵腔排液阀确认内部压力彻底泄放至 0 MPa。",
+      "现场处置介质泄漏或拆开压盖时须站在侧面并佩戴防护面罩与防腐蚀/隔热手套，严防残余带压介质喷溅伤人。"
+    ],
+    "handling_and_diagnosis_guide": [
+      "核查外冲洗管路（API Plan）流量与压力是否通畅，检查动静环密封面有无热裂、划痕；注意乙丙橡胶（EPDM）密封圈严禁涂抹矿物油润滑。"
+    ],
+    "disclaimer": "智能助理意见仅供参考，不可作为权威信源；若智能助理建议与硬性安全要求冲突，一律以硬性安全要求与现场实测为准。"
+  },
+  "session": {
+    "turn_count": 1,
+    "repair_steps": [
+      {
+        "step_id": "step-1",
+        "instruction": "按正常稳定运行工况基线完成本次健康核验并记录放行结论：流量、出口压力、入口压力、双端轴承温度与振动均处绿区，无偏离告警、无持续单调温升斜率，本窗口可判为正常低风险；放行记录中应注明影像与电流、油位项待补核。",
+        "priority": "LOW",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "ec2033f934965f22f039c27c5ea2078a#dd245a8474425c40c5a4a25a8cfd2444",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N7",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-2",
+        "instruction": "按一级日巡检频次（每班至少 2 次）继续核对监控绿区指标，重点补核本次证据未逐项比对的电机电流（18.0~26.0 A，本窗口均值 22.51 A、峰值 23.54 A 可作初判参考）、入口压力（-0.020~+0.050 MPa）与轴承箱油位（视油镜 1/2~2/3）三项。",
+        "priority": "LOW",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "5afb94a5dfb37ccb88da6bd7d13a2482#aece882f4d86dd624cd142f0aec62c18",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N8",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-3",
+        "instruction": "现场补做感官巡检并留存照片：查看机械密封压盖、轴套外露段、泵壳中分面及法兰接口有无渗漏水迹、油渍或白色碱霜结垢；俯身平视视油镜与恒位油杯确认液位在 1/2~2/3 并观察油质颜色；正对表盘确认进出口压力表指针平稳微颤、无剧烈抖动或卡死。此项为纯观察作业，不涉及拆检，无需停机；若需触碰压盖或拆开密封部位，必须先停机断电挂牌、关闭进出口隔离阀并泄压至零、确认冷却后站在侧面佩戴防护面罩与耐腐蚀手套作业。",
+        "priority": "LOW",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N9",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-4",
+        "instruction": "按二级周保养要求，用手持测振测温仪对驱动端与非驱动端做三向振动与温度实测并建趋势台账，与本次在线数据比对；同时核查清理入口过滤器差压、检查油窗油质油位，形成可追溯的基线记录。",
+        "priority": "LOW",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "5afb94a5dfb37ccb88da6bd7d13a2482#aece882f4d86dd624cd142f0aec62c18",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N10",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-5",
+        "instruction": "持续跟踪温度斜率与 2 分钟滑窗波动率：若后续出现温度快速爬坡或波动率明显放大，应先核对入口压力与流量波动率排除汽蚀，再判断是否为轴承问题，避免误拆轴承箱。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "6a761b7c004d92903c1dd2c6a8a20e05#a3e4bd97e013396cc92bdab082bc5f36",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N11",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-6",
+        "instruction": "保留红线阻断预案：若后续任一保命红线被命中（轴承温度 ≥ 80.0 ℃、振动 ≥ 4.50 mm/s、入口压力 ≤ -0.055 MPa），立即按现场批准规程停机阻断，并完成断电挂牌、关闭进出口隔离阀、泵腔排液泄压至零、自然冷却与防误启动措施后，方可开展传感器与安装状态核验、润滑油脂与轴承检查。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "47e54b23c1d374e8e7589d5170129da9#6ce4830c9cef2c908542e7f14f37eaf9",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N12",
+        "completed": false,
+        "completed_at": ""
+      }
+    ],
+    "turns": [
+      {
+        "turn_index": 1,
+        "created_at": "2026-11-21T19:34:48",
+        "engineer_input": "夜班例行巡检：IS100-80-160 泵组运行平稳，流量与出口压力维持在额定基准附近，轴承温度与振动无异常爬升，无报警提示，请完成常规健康基线核验。",
+        "checked_step_ids": [],
+        "telemetry_window": "2026-09-15T00:00:00 ~ 2026-09-15T01:00:00",
+        "added_image_ids": [],
+        "lead_in": "本窗口数据支持正常稳定运行、低风险结论：流量约 100 m³/h、出口压力 0.312 MPa、双端轴承温度 46.3/44.4 ℃、振动 1.63/1.53 mm/s，温升与振动斜率均无爬坡，未触及任何红线；但现场影像、电流与油位项尚未闭环，放行需按清单补核。",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "kind": "OBSERVATION",
+            "claim": "本窗口为连续 1 小时、721 个采样点的单相稳定运行段，全程无规则命中、无报警码，巡检记录描述泵组运行平稳。",
+            "parent_ids": [],
+            "bindings": [
+              {
+                "source_id": "segment:0",
+                "target_kind": "data_segment",
+                "target_label": "分段#0 [NORMAL]",
+                "quote_span": "分段#0 状态=NORMAL",
+                "char_start": 0,
+                "char_end": 14
+              },
+              {
+                "source_id": "metric:phase:0:data_points",
+                "target_kind": "measurement",
+                "target_label": "分段0 data_points",
+                "quote_span": "data_points: 721",
+                "char_start": 0,
+                "char_end": 16
+              },
+              {
+                "source_id": "turn:1:engineer",
+                "target_kind": "engineer_text",
+                "target_label": "第1轮现场输入",
+                "quote_span": "泵组运行平稳",
+                "char_start": 20,
+                "char_end": 26
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N2",
+            "kind": "OBSERVATION",
+            "claim": "水力参数处于绿区：平均流量约 99.99 m³/h，与额定 100.0 m³/h 基本一致；平均出口压力 0.312 MPa 正对额定基准；平均入口压力 0.02 MPa，全窗口最低 0.014 MPa，仍高于绿区下限；流量波动系数仅 0.5%，远低于汽蚀判据的 12%。",
+            "parent_ids": [
+              "N1"
+            ],
+            "bindings": [
+              {
+                "source_id": "metric:phase:0:avg_flow",
+                "target_kind": "measurement",
+                "target_label": "分段0 平均输送流量",
+                "quote_span": "平均输送流量: 99.99 m³/h",
+                "char_start": 0,
+                "char_end": 18
+              },
+              {
+                "source_id": "metric:phase:0:avg_press_out",
+                "target_kind": "measurement",
+                "target_label": "分段0 平均出口压力",
+                "quote_span": "平均出口压力: 0.312 MPa",
+                "char_start": 0,
+                "char_end": 17
+              },
+              {
+                "source_id": "metric:overall:min_press_in",
+                "target_kind": "measurement",
+                "target_label": "全窗口 最低入口压力",
+                "quote_span": "最低入口压力: 0.014 MPa",
+                "char_start": 0,
+                "char_end": 17
+              },
+              {
+                "source_id": "metric:phase:0:cv_flow",
+                "target_kind": "measurement",
+                "target_label": "分段0 流量波动系数",
+                "quote_span": "流量波动系数: 0.5 %",
+                "char_start": 0,
+                "char_end": 13
+              },
+              {
+                "source_id": "manual:a177ad1b0e0a40fe35b900eadd39dfd3#3d4ae57f73d5f213668e1b7bdf5c7303",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.4 正常稳定运行工况的例行巡检基线与放行核验标准",
+                "quote_span": "91.0 ~ 109.0 m³/h",
+                "char_start": 156,
+                "char_end": 173
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N3",
+            "kind": "OBSERVATION",
+            "claim": "温振实测同样落在绿区且远离红线：驱动端最高轴承温度 46.3 ℃、非驱动端 44.4 ℃，均处于 35.0~65.0 ℃ 区间，距 70 ℃ 预警线与 80 ℃ 停机线有充足余量；驱动端最高振动 1.63 mm/s、非驱动端 1.53 mm/s，处于 0.50~2.80 mm/s 区间，远低于 3.5 mm/s 预警与 4.5 mm/s 停机线。",
+            "parent_ids": [
+              "N1"
+            ],
+            "bindings": [
+              {
+                "source_id": "metric:overall:max_temp_de",
+                "target_kind": "measurement",
+                "target_label": "全窗口 驱动端最高轴承温度",
+                "quote_span": "驱动端最高轴承温度: 46.3 ℃",
+                "char_start": 0,
+                "char_end": 17
+              },
+              {
+                "source_id": "metric:overall:max_temp_nde",
+                "target_kind": "measurement",
+                "target_label": "全窗口 非驱动端最高轴承温度",
+                "quote_span": "非驱动端最高轴承温度: 44.4 ℃",
+                "char_start": 0,
+                "char_end": 18
+              },
+              {
+                "source_id": "metric:overall:max_vib_de",
+                "target_kind": "measurement",
+                "target_label": "全窗口 驱动端最高振动 RMS",
+                "quote_span": "驱动端最高振动 RMS: 1.63 mm/s",
+                "char_start": 0,
+                "char_end": 22
+              },
+              {
+                "source_id": "metric:overall:max_vib_nde",
+                "target_kind": "measurement",
+                "target_label": "全窗口 非驱动端最高振动 RMS",
+                "quote_span": "非驱动端最高振动 RMS: 1.53 mm/s",
+                "char_start": 0,
+                "char_end": 23
+              },
+              {
+                "source_id": "manual:47e54b23c1d374e8e7589d5170129da9#6ce4830c9cef2c908542e7f14f37eaf9",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.1 新手站到故障泵前的 3 分钟极速诊断决策树 > 第一步（0~30 秒）：优先核验保命红线，命中即立刻停机阻断（BLOCK）",
+                "quote_span": "达到或超过 `80.0℃`",
+                "char_start": 202,
+                "char_end": 215
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N4",
+            "kind": "INFERENCE",
+            "claim": "趋势层面无恶化迹象：驱动端轴承温升斜率为 -0.002 ℃/min，振动斜率为 0，说明温度与振动处于热平衡平台而非单调爬坡，符合正常稳定运行基线的“无持续单调温升斜率”要求，可排除轴承缺脂干磨、疲劳剥落的早期爬坡特征。",
+            "parent_ids": [
+              "N2",
+              "N3"
+            ],
+            "bindings": [
+              {
+                "source_id": "metric:phase:0:slope_temp_de",
+                "target_kind": "measurement",
+                "target_label": "分段0 驱动端轴承温升斜率",
+                "quote_span": "驱动端轴承温升斜率: -0.002 ℃/min",
+                "char_start": 0,
+                "char_end": 23
+              },
+              {
+                "source_id": "metric:phase:0:slope_vib_de",
+                "target_kind": "measurement",
+                "target_label": "分段0 slope_vib_de",
+                "quote_span": "slope_vib_de: 0 mm/s/min",
+                "char_start": 0,
+                "char_end": 24
+              },
+              {
+                "source_id": "manual:138279bcb0a040bcdb397b3c0c366d01#7ff156c126299fcd3379c54c09928d2f",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.5 用“趋势斜率”和“滑窗波动率（CV）”比别人早半小时发现隐患 > 1. 温度恶化斜率 `k`（`℃/min`）",
+                "quote_span": "k = (结束温度 - 开始温度) ÷ 经过分钟数",
+                "char_start": 201,
+                "char_end": 226
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N5",
+            "kind": "INFERENCE",
+            "claim": "交叉核验汽蚀假设：入口压力最低 0.014 MPa 未触及 -0.055 MPa 停机判据，流量与压力波动系数分别仅 0.5% 与 0.66%，远低于 12% 的汽蚀波动特征，且温振无“温度平稳而振动毛刺抬升”的分离现象，故本窗口不支持汽蚀脱流。",
+            "parent_ids": [
+              "N2",
+              "N3"
+            ],
+            "bindings": [
+              {
+                "source_id": "metric:phase:0:cv_press",
+                "target_kind": "measurement",
+                "target_label": "分段0 cv_press",
+                "quote_span": "cv_press: 0.66 %",
+                "char_start": 0,
+                "char_end": 16
+              },
+              {
+                "source_id": "metric:phase:0:cv_flow_peak",
+                "target_kind": "measurement",
+                "target_label": "分段0 cv_flow_peak",
+                "quote_span": "cv_flow_peak: 0.67 %",
+                "char_start": 0,
+                "char_end": 20
+              },
+              {
+                "source_id": "manual:6a761b7c004d92903c1dd2c6a8a20e05#a3e4bd97e013396cc92bdab082bc5f36",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.3 故障二：吸入滤网堵塞与泵腔汽蚀脱流（CAVITATION） > 典型现象组合与时间演进特征",
+                "quote_span": "驱动",
+                "char_start": 338,
+                "char_end": 340
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N6",
+            "kind": "INFERENCE",
+            "claim": "综合判定：本窗口证据支持标准正常稳定运行工况、低风险结论，但放行置信度只能取中等——正常放行要求现场感官检查、监控曲线与影像核验同时满足，而本次缺少现场照片、出口压力与电流实测明细、油位油质记录及报警系统导出核验，基线项尚未全部闭环。",
+            "parent_ids": [
+              "N4",
+              "N5"
+            ],
+            "bindings": [
+              {
+                "source_id": "manual:ec2033f934965f22f039c27c5ea2078a#dd245a8474425c40c5a4a25a8cfd2444",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.4 正常稳定运行工况的例行巡检基线与放行核验标准",
+                "quote_span": "即应判定为**标准正常稳定运行工况（`NORMAL` / 低风险 `LOW`）**",
+                "char_start": 243,
+                "char_end": 284
+              },
+              {
+                "source_id": "step:step-1",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-1",
+                "quote_span": "本窗口证据支持 NORMAL / 低风险判定",
+                "char_start": 110,
+                "char_end": 132
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N7",
+            "kind": "ACTION",
+            "claim": "按正常稳定运行工况基线完成本次健康核验并记录放行结论：流量、出口压力、入口压力、双端轴承温度与振动均处绿区，无偏离告警、无持续单调温升斜率，本窗口可判为正常低风险；放行记录中应注明影像与电流、油位项待补核。",
+            "parent_ids": [
+              "N6"
+            ],
+            "bindings": [
+              {
+                "source_id": "step:step-1",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-1",
+                "quote_span": "按正常稳定运行工况基线完成本次健康核验并记录放行结论",
+                "char_start": 12,
+                "char_end": 38
+              },
+              {
+                "source_id": "manual:a177ad1b0e0a40fe35b900eadd39dfd3#3d4ae57f73d5f213668e1b7bdf5c7303",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.4 正常稳定运行工况的例行巡检基线与放行核验标准",
+                "quote_span": "0.290 ~ 0.334 MPa",
+                "char_start": 238,
+                "char_end": 255
+              }
+            ],
+            "linked_step_id": "step-1"
+          },
+          {
+            "node_id": "N8",
+            "kind": "ACTION",
+            "claim": "按一级日巡检频次（每班至少 2 次）继续核对监控绿区指标，重点补核本次证据未逐项比对的电机电流（18.0~26.0 A，本窗口均值 22.51 A、峰值 23.54 A 可作初判参考）、入口压力（-0.020~+0.050 MPa）与轴承箱油位（视油镜 1/2~2/3）三项。",
+            "parent_ids": [
+              "N6"
+            ],
+            "bindings": [
+              {
+                "source_id": "metric:phase:0:avg_motor_current",
+                "target_kind": "measurement",
+                "target_label": "分段0 平均电机三相电流",
+                "quote_span": "平均电机三相电流: 22.51 A",
+                "char_start": 0,
+                "char_end": 17
+              },
+              {
+                "source_id": "metric:phase:0:max_motor_current",
+                "target_kind": "measurement",
+                "target_label": "分段0 最高电机三相电流",
+                "quote_span": "最高电机三相电流: 23.54 A",
+                "char_start": 0,
+                "char_end": 17
+              },
+              {
+                "source_id": "manual:5afb94a5dfb37ccb88da6bd7d13a2482#aece882f4d86dd624cd142f0aec62c18",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第九篇 灌泵排气、点动试转向、分级带载试车验收与预防性维护（PM）体系 > 9.6 五级预防性维护（PM）体系与“备用泵定期盘车 180°”制度 > 9.6.1 五级预防性维护（PM）标准周期表",
+                "quote_span": "每班至少 `2` 次",
+                "char_start": 249,
+                "char_end": 259
+              }
+            ],
+            "linked_step_id": "step-2"
+          },
+          {
+            "node_id": "N9",
+            "kind": "ACTION",
+            "claim": "现场补做感官巡检并留存照片：查看机械密封压盖、轴套外露段、泵壳中分面及法兰接口有无渗漏水迹、油渍或白色碱霜结垢；俯身平视视油镜与恒位油杯确认液位在 1/2~2/3 并观察油质颜色；正对表盘确认进出口压力表指针平稳微颤、无剧烈抖动或卡死。此项为纯观察作业，不涉及拆检，无需停机；若需触碰压盖或拆开密封部位，必须先停机断电挂牌、关闭进出口隔离阀并泄压至零、确认冷却后站在侧面佩戴防护面罩与耐腐蚀手套作业。",
+            "parent_ids": [
+              "N6"
+            ],
+            "bindings": [
+              {
+                "source_id": "manual:887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.1 不用仪表的现场“望闻问切”五步感官巡检法 > 第一步：望（用眼观察外观、油位与仪表）",
+                "quote_span": "核验润滑油液位是否处于视油镜 **1/2 ~ 2/3**",
+                "char_start": 311,
+                "char_end": 339
+              },
+              {
+                "source_id": "step:step-3",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-3",
+                "quote_span": "现场补做感官巡检",
+                "char_start": 12,
+                "char_end": 20
+              }
+            ],
+            "linked_step_id": "step-3"
+          },
+          {
+            "node_id": "N10",
+            "kind": "ACTION",
+            "claim": "按二级周保养要求，用手持测振测温仪对驱动端与非驱动端做三向振动与温度实测并建趋势台账，与本次在线数据比对；同时核查清理入口过滤器差压、检查油窗油质油位，形成可追溯的基线记录。",
+            "parent_ids": [
+              "N6"
+            ],
+            "bindings": [
+              {
+                "source_id": "step:step-4",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-4",
+                "quote_span": "按二级周保养要求",
+                "char_start": 12,
+                "char_end": 20
+              },
+              {
+                "source_id": "manual:4047a46214e07828c9ad8b7a2702c99a#2883324c33c32284c2723908faf41e48",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.2 故障一：驱动端/非驱动端轴承缺脂干磨与疲劳剥落（BEARING_DEGRADATION）",
+                "quote_span": "0.50~2.80 mm/s",
+                "char_start": 470,
+                "char_end": 484
+              }
+            ],
+            "linked_step_id": "step-4"
+          },
+          {
+            "node_id": "N11",
+            "kind": "ACTION",
+            "claim": "持续跟踪温度斜率与 2 分钟滑窗波动率：若后续出现温度快速爬坡或波动率明显放大，应先核对入口压力与流量波动率排除汽蚀，再判断是否为轴承问题，避免误拆轴承箱。",
+            "parent_ids": [
+              "N6"
+            ],
+            "bindings": [
+              {
+                "source_id": "step:step-5",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-5",
+                "quote_span": "持续跟踪温度斜率 k 与 2 分钟滑窗 CV",
+                "char_start": 12,
+                "char_end": 34
+              },
+              {
+                "source_id": "manual:6a761b7c004d92903c1dd2c6a8a20e05#a3e4bd97e013396cc92bdab082bc5f36",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.3 故障二：吸入滤网堵塞与泵腔汽蚀脱流（CAVITATION） > 典型现象组合与时间演进特征",
+                "quote_span": "【工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟",
+                "char_start": null,
+                "char_end": null
+              }
+            ],
+            "linked_step_id": "step-5"
+          },
+          {
+            "node_id": "N12",
+            "kind": "ACTION",
+            "claim": "保留红线阻断预案：若后续任一保命红线被命中（轴承温度 ≥ 80.0 ℃、振动 ≥ 4.50 mm/s、入口压力 ≤ -0.055 MPa），立即按现场批准规程停机阻断，并完成断电挂牌、关闭进出口隔离阀、泵腔排液泄压至零、自然冷却与防误启动措施后，方可开展传感器与安装状态核验、润滑油脂与轴承检查。",
+            "parent_ids": [
+              "N6"
+            ],
+            "bindings": [
+              {
+                "source_id": "step:step-6",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-6",
+                "quote_span": "若后续任一保命红线被命中",
+                "char_start": 12,
+                "char_end": 24
+              },
+              {
+                "source_id": "manual:47e54b23c1d374e8e7589d5170129da9#6ce4830c9cef2c908542e7f14f37eaf9",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.1 新手站到故障泵前的 3 分钟极速诊断决策树 > 第一步（0~30 秒）：优先核验保命红线，命中即立刻停机阻断（BLOCK）",
+                "quote_span": "`BEARING_TEMP_DE_TRIP` 停机判据",
+                "char_start": 235,
+                "char_end": 262
+              }
+            ],
+            "linked_step_id": "step-6"
+          }
+        ],
+        "assistant_reply": "本窗口数据支持正常稳定运行、低风险结论：流量约 100 m³/h、出口压力 0.312 MPa、双端轴承温度 46.3/44.4 ℃、振动 1.63/1.53 mm/s，温升与振动斜率均无爬坡，未触及任何红线；但现场影像、电流与油位项尚未闭环，放行需按清单补核。\n本窗口为连续 1 小时、721 个采样点的单相稳定运行段，全程无规则命中、无报警码，巡检记录描述泵组运行平稳。\n水力参数处于绿区：平均流量约 99.99 m³/h，与额定 100.0 m³/h 基本一致；平均出口压力 0.312 MPa 正对额定基准；平均入口压力 0.02 MPa，全窗口最低 0.014 MPa，仍高于绿区下限；流量波动系数仅 0.5%，远低于汽蚀判据的 12%。\n温振实测同样落在绿区且远离红线：驱动端最高轴承温度 46.3 ℃、非驱动端 44.4 ℃，均处于 35.0~65.0 ℃ 区间，距 70 ℃ 预警线与 80 ℃ 停机线有充足余量；驱动端最高振动 1.63 mm/s、非驱动端 1.53 mm/s，处于 0.50~2.80 mm/s 区间，远低于 3.5 mm/s 预警与 4.5 mm/s 停机线。\n趋势层面无恶化迹象：驱动端轴承温升斜率为 -0.002 ℃/min，振动斜率为 0，说明温度与振动处于热平衡平台而非单调爬坡，符合正常稳定运行基线的“无持续单调温升斜率”要求，可排除轴承缺脂干磨、疲劳剥落的早期爬坡特征。\n交叉核验汽蚀假设：入口压力最低 0.014 MPa 未触及 -0.055 MPa 停机判据，流量与压力波动系数分别仅 0.5% 与 0.66%，远低于 12% 的汽蚀波动特征，且温振无“温度平稳而振动毛刺抬升”的分离现象，故本窗口不支持汽蚀脱流。\n综合判定：本窗口证据支持标准正常稳定运行工况、低风险结论，但放行置信度只能取中等——正常放行要求现场感官检查、监控曲线与影像核验同时满足，而本次缺少现场照片、出口压力与电流实测明细、油位油质记录及报警系统导出核验，基线项尚未全部闭环。\n按正常稳定运行工况基线完成本次健康核验并记录放行结论：流量、出口压力、入口压力、双端轴承温度与振动均处绿区，无偏离告警、无持续单调温升斜率，本窗口可判为正常低风险；放行记录中应注明影像与电流、油位项待补核。\n按一级日巡检频次（每班至少 2 次）继续核对监控绿区指标，重点补核本次证据未逐项比对的电机电流（18.0~26.0 A，本窗口均值 22.51 A、峰值 23.54 A 可作初判参考）、入口压力（-0.020~+0.050 MPa）与轴承箱油位（视油镜 1/2~2/3）三项。\n现场补做感官巡检并留存照片：查看机械密封压盖、轴套外露段、泵壳中分面及法兰接口有无渗漏水迹、油渍或白色碱霜结垢；俯身平视视油镜与恒位油杯确认液位在 1/2~2/3 并观察油质颜色；正对表盘确认进出口压力表指针平稳微颤、无剧烈抖动或卡死。此项为纯观察作业，不涉及拆检，无需停机；若需触碰压盖或拆开密封部位，必须先停机断电挂牌、关闭进出口隔离阀并泄压至零、确认冷却后站在侧面佩戴防护面罩与耐腐蚀手套作业。\n按二级周保养要求，用手持测振测温仪对驱动端与非驱动端做三向振动与温度实测并建趋势台账，与本次在线数据比对；同时核查清理入口过滤器差压、检查油窗油质油位，形成可追溯的基线记录。\n持续跟踪温度斜率与 2 分钟滑窗波动率：若后续出现温度快速爬坡或波动率明显放大，应先核对入口压力与流量波动率排除汽蚀，再判断是否为轴承问题，避免误拆轴承箱。\n保留红线阻断预案：若后续任一保命红线被命中（轴承温度 ≥ 80.0 ℃、振动 ≥ 4.50 mm/s、入口压力 ≤ -0.055 MPa），立即按现场批准规程停机阻断，并完成断电挂牌、关闭进出口隔离阀、泵腔排液泄压至零、自然冷却与防误启动措施后，方可开展传感器与安装状态核验、润滑油脂与轴承检查。",
+        "cited_refs": [
+          {
+            "kind": "ENGINEER_TEXT",
+            "id": "engineer_text",
+            "locator": "context.user_query"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "min_press_in",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "a177ad1b0e0a40fe35b900eadd39dfd3#3d4ae57f73d5f213668e1b7bdf5c7303",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_temp_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_temp_nde",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_nde",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "47e54b23c1d374e8e7589d5170129da9#6ce4830c9cef2c908542e7f14f37eaf9",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "138279bcb0a040bcdb397b3c0c366d01#7ff156c126299fcd3379c54c09928d2f",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "6a761b7c004d92903c1dd2c6a8a20e05#a3e4bd97e013396cc92bdab082bc5f36",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "ec2033f934965f22f039c27c5ea2078a#dd245a8474425c40c5a4a25a8cfd2444",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "5afb94a5dfb37ccb88da6bd7d13a2482#aece882f4d86dd624cd142f0aec62c18",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "4047a46214e07828c9ad8b7a2702c99a#2883324c33c32284c2723908faf41e48",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "rule_review": {
+          "status": "ALIGNED",
+          "reviewer_model": "deepseek-flash",
+          "conflicts_with_hard_rules": [],
+          "flagged_node_ids": [],
+          "review_notes": [
+            "未发现硬性规则冲突，仅供现场核实后参考：本轮实测双端轴承温度 46.3/44.4 ℃、振动 1.63/1.53 mm/s、入口压力最低 0.014 MPa，均未触及 70/80 ℃、3.5/4.5 mm/s、-0.055 MPa 等硬性阈值，N3/N5/N12 对红线与汽蚀判据的引用与 ground_truth 一致，未见曲解。",
+            "N9 已明确区分“纯观察作业无需停机”与“触碰压盖/拆开密封必须先停机断电挂牌、关闭进出口隔离阀并泄压至零、确认冷却后侧面佩戴防护面罩与耐腐蚀手套”，符合 LOTO 与泄压底线；但需注意本轮 alert 已触发“涉及解体/密封拆检”硬性提醒，现场若实际执行任何拆检动作，须以停机隔离为前提，不得沿用“无需停机”表述。",
+            "N7 放行结论标注为“中等置信度、影像与电流/油位待补核”，与缺失现场照片、油位油质记录的证据状态相符，未宣称设备完全正常放行；建议现场补核电流（18.0~26.0 A）、油位（1/2~2/3）与密封渗漏观察后再正式闭环，并注意 EPDM 密封件严禁使用矿物油类润滑。"
+          ]
+        },
+        "alert_severity": "NOTICE"
+      }
+    ]
+  },
+  "archive": {
+    "archived_at": "2026-11-21T19:34:51",
+    "archive_sha256": "d120a3395ba2c771a159858706850ff087fb40e630d5b1c204dab6c2ef8677d6",
+    "traceability": [
+      {
+        "kind": "ENGINEER_TEXT",
+        "id": "engineer_text",
+        "locator": "context.user_query"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "total_points",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "phase_count",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_temp_de",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_vib_de",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_temp_nde",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_vib_nde",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "avg_flow",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "min_press_in",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "47e54b23c1d374e8e7589d5170129da9#6ce4830c9cef2c908542e7f14f37eaf9",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "4047a46214e07828c9ad8b7a2702c99a#2883324c33c32284c2723908faf41e48",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "7cee4a87917601ff132a391b7ba70bac#dc4aa994607dfb692a3ad590f42dab78",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "ec2033f934965f22f039c27c5ea2078a#dd245a8474425c40c5a4a25a8cfd2444",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "ce566894fd87a5b03c1c768aeed75121#4c66b34e4ac6d8bdafee30e7bdcf8527",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "5afb94a5dfb37ccb88da6bd7d13a2482#aece882f4d86dd624cd142f0aec62c18",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "a177ad1b0e0a40fe35b900eadd39dfd3#3d4ae57f73d5f213668e1b7bdf5c7303",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "0ea23767f3633b0edeb6e78061a4a518#88f1f04fa87cfce6f76c32186a2eba74",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "6a761b7c004d92903c1dd2c6a8a20e05#a3e4bd97e013396cc92bdab082bc5f36",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "138279bcb0a040bcdb397b3c0c366d01#7ff156c126299fcd3379c54c09928d2f",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "OTHER",
+        "id": "c91c4e93dca3915ab9511435021e2f648b466059a8b1db8f316aa847b805595b",
+        "locator": "SQLite diagnosis_artifacts"
+      },
+      {
+        "kind": "OTHER",
+        "id": "07b0113a4ba5db415eeb177337be5fda22c00d4ae64c9e8b741ffeb77699cfea",
+        "locator": "SQLite diagnosis_artifacts"
+      },
+      {
+        "kind": "RULE",
+        "id": "alert:15482b2b61aef2e4",
+        "locator": "rules/safety_notice.py"
+      }
+    ]
+  },
+  "workflow": {
+    "schema_version": "5.0",
+    "degraded_steps": [],
+    "evidence_sources": [
+      "ENGINEER_TEXT",
+      "DATA",
+      "MANUAL"
+    ],
+    "evidence_refs": [
+      {
+        "kind": "ENGINEER_TEXT",
+        "id": "engineer_text",
+        "locator": "context.user_query"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "total_points",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "phase_count",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_temp_de",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_vib_de",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_temp_nde",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_vib_nde",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "avg_flow",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "min_press_in",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "47e54b23c1d374e8e7589d5170129da9#6ce4830c9cef2c908542e7f14f37eaf9",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "4047a46214e07828c9ad8b7a2702c99a#2883324c33c32284c2723908faf41e48",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "7cee4a87917601ff132a391b7ba70bac#dc4aa994607dfb692a3ad590f42dab78",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "ec2033f934965f22f039c27c5ea2078a#dd245a8474425c40c5a4a25a8cfd2444",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "ce566894fd87a5b03c1c768aeed75121#4c66b34e4ac6d8bdafee30e7bdcf8527",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "5afb94a5dfb37ccb88da6bd7d13a2482#aece882f4d86dd624cd142f0aec62c18",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "a177ad1b0e0a40fe35b900eadd39dfd3#3d4ae57f73d5f213668e1b7bdf5c7303",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "0ea23767f3633b0edeb6e78061a4a518#88f1f04fa87cfce6f76c32186a2eba74",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "6a761b7c004d92903c1dd2c6a8a20e05#a3e4bd97e013396cc92bdab082bc5f36",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "138279bcb0a040bcdb397b3c0c366d01#7ff156c126299fcd3379c54c09928d2f",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      }
+    ],
+    "evidence_summary": "{\"engineer\": \"夜班例行巡检记录：IS100-80-160 泵组运行平稳，流量与出口压力维持在额定基准附近，轴承温度与振动无异常爬升，无报警提示，需完成常规健康基线核验。\", \"data_status\": \"OK\", \"flags\": [], \"descriptions\": [\"整个 1 小时窗口内设备处于 NORMAL 状态，未发生停机，也未出现任何报警码；流量、出口压力、电流等指标基本恒定（流量均值约 100 m³/h、CV 仅 0.5%），无趋势性变化。\", \"驱动端温度全程最高 46.3 ℃、驱动端振动最高 1.63 mm/s，非驱动端温度最高 44.4 ℃、振动最高 1.53 mm/s，均未越过任何规则阈值，窗口内无规则命中。\", \"驱动端温度斜率仅 -0.002 ℃/min、驱动端振动斜率 0.0 mm/s/min，全程无单调爬升或下降趋势。\"], \"vision\": \"无图片：未提供现场图片，跳过视觉分析\"}",
+    "issues": []
+  }
+}

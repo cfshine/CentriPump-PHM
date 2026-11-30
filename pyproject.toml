@@ -1,10 +1,10 @@
 [project]
 name = "centripump-phm"
-version = "0.1.0"
-description = "Centrifugal pump diagnosis with evidence-based agents and deterministic safety gates"
+version = "0.30.0"
+description = "Centrifugal pump diagnosis intelligent assistant with evidence-bound logic chains, multi-turn repair archiving, and hard-rule alerts"
 readme = "README.md"
 authors = [
-    { name = "cfshine", email = "17773303593@139.com" }
+    { name = "cfshine" }
 ]
 requires-python = ">=3.11"
 dependencies = [

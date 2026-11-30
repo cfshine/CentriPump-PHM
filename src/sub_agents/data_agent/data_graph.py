@@ -1,10 +1,17 @@
 """私有 Data 子图：fetch → analyze → summarize；持久化继承主图。"""
-from langgraph.graph import StateGraph, START, END
+
+from langgraph.graph import END, START, StateGraph
+
 from src.schemas.state import (
-    DiagnosisState, DataState, DataRequest, DataAgentInput, DataAgentOutput, DataAgentState,
+    DataAgentInput,
+    DataAgentOutput,
+    DataAgentState,
+    DiagnosisState,
+    DataRequest,
 )
 from src.utils.execution_store import invocation_id
-from .data_nodes import fetch_node, analyze_node, summarize_node
+
+from .data_nodes import analyze_node, fetch_node, summarize_node
 
 
 def build_data_agent_graph():
@@ -24,9 +31,14 @@ data_agent_graph = build_data_agent_graph()
 
 def run_data_agent(state: DiagnosisState) -> dict:
     ctx = state.context
-    request = DataRequest(trace_id=ctx.trace_id, invocation_id=invocation_id(ctx.trace_id, "data"),
-        device_id=ctx.device_id, start_time=ctx.start_time, end_time=ctx.end_time,
-        telemetry_uri=ctx.telemetry_uri, analysis_mode=ctx.analysis_mode)
+    request = DataRequest(
+        trace_id=ctx.trace_id,
+        invocation_id=invocation_id(ctx.trace_id, "data"),
+        device_id=ctx.device_id,
+        start_time=ctx.start_time,
+        end_time=ctx.end_time,
+        telemetry_uri=ctx.telemetry_uri,
+    )
     out = data_agent_graph.invoke({"request": request})
     result = DataAgentOutput.model_validate(out)
     return {"data": result.data}

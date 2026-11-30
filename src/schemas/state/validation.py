@@ -31,8 +31,10 @@ NODE_OUTPUT_WHITELIST: dict[str, frozenset[str]] = {
     "evidence_merge": frozenset({"workflow"}),
     "manual": frozenset({"manual", "workflow"}),
     "reasoner": frozenset({"reasoning", "workflow"}),
-    "safety_guard": frozenset({"safety", "manual"}),
-    "reporter": frozenset({"delivery"}),
+    "safety_notice": frozenset({"alert"}),
+    "assistant_reply": frozenset({"session", "workflow"}),
+    "rule_reviewer": frozenset({"session", "alert", "workflow"}),
+    "archiver": frozenset({"archive"}),
     # Step 2 子图
     "data_fetch": frozenset({"request", "raw_artifact_id", "records_count"}),
     "analyze": frozenset({"data"}),

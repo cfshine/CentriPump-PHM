@@ -1,38 +1,24 @@
-"""LangGraph 全局状态与其唯一构造入口。"""
+"""LangGraph 全局状态与其唯一构造入口（Schema 5.0）。"""
 
 from __future__ import annotations
 
 from pydantic import Field
 
+from .alert import AlertState
+from .archive import ArchiveState
 from .common import StateModel
 from .context import ContextState, ImageRef
 from .data import DataState
-from .delivery import DeliveryState
 from .engineer_text import EngineerTextState
-from .human import HumanState
 from .manual import ManualState
 from .reasoning import ReasoningState
-from .safety import SafetyState
+from .session import SessionState
 from .vision import VisionState
 from .workflow import WorkflowState
 
 
 class DiagnosisState(StateModel):
-    """CentriPump-PHM 的 LangGraph 全局状态。
-
-    十个顶层区域；human 仍保留为审核接口，workflow 由顺序节点维护：
-
-        context      入口
-        engineer_text Step 2 工程师文本
-        data         Step 2 时序分析
-        vision       Step 3 视觉分析
-        manual       Step 4 手册 / RAG
-        reasoning    Step 5 归因提议（在线模型 / 离线规则）
-        safety       Step 6 确定性裁决
-        human        人工审核
-        delivery     Step 7 工单交付
-        workflow     流程元数据
-    """
+    """CentriPump-PHM 的全局状态契约（Schema 5.0）。"""
 
     context: ContextState
 
@@ -41,9 +27,9 @@ class DiagnosisState(StateModel):
     vision: VisionState = Field(default_factory=VisionState)
     manual: ManualState = Field(default_factory=ManualState)
     reasoning: ReasoningState = Field(default_factory=ReasoningState)
-    safety: SafetyState = Field(default_factory=SafetyState)
-    human: HumanState = Field(default_factory=HumanState)
-    delivery: DeliveryState = Field(default_factory=DeliveryState)
+    alert: AlertState = Field(default_factory=AlertState)
+    session: SessionState = Field(default_factory=SessionState)
+    archive: ArchiveState = Field(default_factory=ArchiveState)
     workflow: WorkflowState = Field(default_factory=WorkflowState)
 
 
@@ -56,16 +42,9 @@ def create_initial_state(
     user_query: str = "",
     alarm_code: str | None = None,
     image_refs: list[ImageRef] | None = None,
-    analysis_mode: str = "online",
-    manual_backend: str = "rag",
     telemetry_uri: str = "",
-    manual_uri: str = "",
 ) -> DiagnosisState:
-    """创建一次诊断流程的初始状态。
-
-    ``trace_id`` 与 ``device_id`` 是必填身份，由入口显式生成 / 传入；
-    其余盒子使用模型默认值，不再在这里重复填一遍空值。
-    """
+    """创建一次智能诊断与连续排障会话的初始状态。"""
 
     return DiagnosisState(
         context=ContextState(
@@ -76,10 +55,7 @@ def create_initial_state(
             user_query=user_query,
             alarm_code=alarm_code,
             image_refs=list(image_refs or []),
-            analysis_mode=analysis_mode,
-            manual_backend=manual_backend,
             telemetry_uri=telemetry_uri,
-            manual_uri=manual_uri,
         )
     )
 

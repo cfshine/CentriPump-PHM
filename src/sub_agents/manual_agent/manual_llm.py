@@ -70,7 +70,8 @@ LLM_BASE_URL = os.getenv("LLM_BASE_URL") or os.getenv("DEEPSEEK_BASE_URL") or "h
 
 # 重写是「改写」不是「创作」，要的是稳定而不是发散，温度调低。
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.2"))
-LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "60"))
+LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "120"))
+LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS") or os.getenv("DEEPSEEK_MAX_TOKENS", "32768"))
 
 # 结构化输出的实现方式：
 #   "function_calling" —— 走工具调用（OpenAI / DeepSeek 的 deepseek-chat 等，默认）
@@ -83,9 +84,8 @@ LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "60"))
 # 下**不可用**，要它就得切 json_mode。当前验证可用的是 `deepseek-chat` + function_calling。
 STRUCTURED_OUTPUT_METHOD = os.getenv("LLM_STRUCTURED_METHOD", "function_calling")
 
-# 子问题条数：下限 1（原问题本身就很单一，改写成更详细的 1 条即可），
-# 上限既写进 prompt 也做代码侧钳制——模型不听话时由代码兜底，不能只靠提示词。
-DEFAULT_MAX_SUB_QUESTIONS = 4
+# 子问题条数：收敛为 1~2 条聚焦子问题，避免过度拆解拖慢检索与下游合成。
+DEFAULT_MAX_SUB_QUESTIONS = 2
 HARD_MAX_SUB_QUESTIONS = 8
 
 # 重写的尝试次数上限（含首次）。
@@ -129,38 +129,19 @@ class SubQuestion(BaseModel):
         )
     )
     intent: str = Field(
-        description="这条子问题想解决原问题里的哪个意图，一句话说明（如「定位振动超标的原因与排查步骤」）。"
+        description="这条子问题的检索意图，简短一句（不超过25字）。"
     )
     keywords: List[str] = Field(
         default_factory=list,
-        description="3~6 个检索关键词，含同义词 / 别名（如「报警代码 Alarm Code」「轴承温度 TT_DE」「机械密封泄漏」）。",
+        description="2~4 个关键检索词。",
     )
 
 
 class RewriteOutput(BaseModel):
-    """LLM 直接被要求填的结构（只含它该产出的部分）。
-
-    拆成两个模型是因为：`original_query` / `degraded` / `elapsed_ms` 这些字段由代码
-    填充，混在一起会让模型有机会去编造它们。
-
-    ⚠️ **类名就是发给 API 的工具名，不要加前导下划线。**（2026-09-30 实测踩坑）
-    `with_structured_output` 拿类名当 function/tool 名，而带前导下划线的名字会被
-    DeepSeek 端点**转义**成 `\\_RewriteOutput` 发回来，LangChain 解析时报
-    `OutputParserException: Unknown tool type: '\\_RewriteOutput'`。
-
-    对照实测（同一批查询各 12 次调用）：
-
-    | 类名 | 失败率 |
-    | :-- | :-- |
-    | `_RewriteOutput`（原名） | **92%**（1/12 成功） |
-    | `RewriteOutput`（现名） | **0%**（12/12 成功） |
-
-    教训：这个名字不是普通的内部标识，它**要过网络**，属于对外契约的一部分。
-    改名同理——改了它等于换了一个工具名，模型侧的行为可能跟着变。
-    """
+    """LLM 直接被要求填的结构（只含它该产出的部分）。"""
 
     sub_questions: List[SubQuestion] = Field(
-        description="拆解出的子问题列表，按重要性从高到低排序；1~4 条，不要硬凑数量。"
+        description="拆解出的子问题列表，按重要性从高到低排序；1~2 条聚焦子问题，不要硬凑数量。"
     )
 
 
@@ -195,10 +176,37 @@ class ReviewOutput(BaseModel):
 _llm: Optional[ChatOpenAI] = None
 _rewriter: Optional[Runnable] = None
 _reviewer: Optional[Runnable] = None
+_config_path_override = None
+
+
+def reset_llm_cache(*, config_path=None) -> None:
+    """在控制台切换大模型厂商或更新密钥后清空懒加载缓存，下次调用立即生效。"""
+    global _llm, _rewriter, _reviewer, _config_path_override
+    _llm = None
+    _rewriter = None
+    _reviewer = None
+    if config_path is not None:
+        _config_path_override = config_path
+
+
+def _resolve_active_manual_config() -> tuple[str, str, str, str]:
+    try:
+        from src.utils.llm_config import get_effective_provider_config
+
+        cfg = get_effective_provider_config(config_path=_config_path_override)
+        model = (cfg.get("model") or LLM_MODEL).strip()
+        api_key = (cfg.get("api_key") or "").strip()
+        base_url = (cfg.get("base_url") or "").strip()
+        mode = str(cfg.get("mode") or "openai_compat")
+        if api_key:
+            return model, api_key, base_url, mode
+        return model, (os.getenv("LLM_API_KEY") or LLM_API_KEY or ""), (base_url or LLM_BASE_URL), mode
+    except Exception:
+        return LLM_MODEL, LLM_API_KEY, LLM_BASE_URL, "deepseek"
 
 
 def get_llm() -> ChatOpenAI:
-    """通用 LLM 客户端（懒加载单例）。
+    """通用 LLM 客户端（懒加载单例，随控制台厂商切换自动热重载）。
 
     **没配置就明确报错**，不静默降级成一个假模型：调用方（`rewrite_query`）会把异常
     转成「退回原查询」的降级结果并打 `[WARN]`，这样问题出在哪一眼可见。
@@ -206,22 +214,28 @@ def get_llm() -> ChatOpenAI:
     返回的是**没有绑定任何输出结构**的裸模型，供「检索结果审阅」「答案生成」等环节复用；
     要结构化输出用 `get_rewriter()`。
     """
-    global _llm
+    global _llm, LLM_MODEL, LLM_API_KEY, LLM_BASE_URL
     if _llm is None:
-        if not LLM_API_KEY:
+        model_name, api_key, base_url, mode = _resolve_active_manual_config()
+        LLM_MODEL = model_name
+        LLM_API_KEY = api_key
+        LLM_BASE_URL = base_url
+        if not api_key:
             raise ValueError(
-                "未配置大模型：请在 .env 里设置 LLM_API_KEY（或 DEEPSEEK_API_KEY）"
-                "与 LLM_MODEL；非 OpenAI 官方端点还要设 LLM_BASE_URL（或 DEEPSEEK_BASE_URL）"
+                "未配置大模型：请在控制台「设置 → 智能助理 → 模型接口」填写密钥，或在 .env 设置 API Key"
             )
-        _llm = ChatOpenAI(
-            model=LLM_MODEL,
-            api_key=LLM_API_KEY,
-            base_url=LLM_BASE_URL or None,
+        kwargs = dict(
+            model=model_name,
+            api_key=api_key,
+            base_url=base_url or None,
             temperature=LLM_TEMPERATURE,
             timeout=LLM_TIMEOUT,
+            max_tokens=LLM_MAX_TOKENS,
             max_retries=1,
-            extra_body={"thinking": {"type": "disabled"}},
         )
+        if mode == "deepseek":
+            kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
+        _llm = ChatOpenAI(**kwargs)
     return _llm
 
 

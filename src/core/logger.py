@@ -287,6 +287,44 @@ def invoke_graph(graph: Any, state: Any, *, trace_id: str, thread_id: str | None
         return graph.invoke(state, config=graph_config, durability="sync")
 
 
+def stream_graph(
+    graph: Any,
+    state: Any,
+    *,
+    trace_id: str,
+    thread_id: str | None = None,
+    graph_name: str = "diagnosis",
+    config: Mapping[str, Any] | None = None,
+    on_update: Any = None,
+) -> Any:
+    """流式同步入口：在节点完成时实时触发 ``on_update(node_name, node_out)`` 回调并返回终态。"""
+
+    final_thread_id = thread_id or trace_id
+    graph_config = build_graph_config(
+        trace_id=trace_id, thread_id=final_thread_id, graph_name=graph_name, config=config
+    )
+    last_values: Any = state
+    with log_context(trace_id=trace_id, thread_id=final_thread_id, graph_name=graph_name):
+        for mode, chunk in graph.stream(
+            state,
+            config=graph_config,
+            stream_mode=["updates", "values"],
+            durability="sync",
+        ):
+            if mode == "updates" and isinstance(chunk, dict):
+                if "__interrupt__" in chunk:
+                    return chunk
+                if on_update is not None:
+                    for node_name, node_out in chunk.items():
+                        try:
+                            on_update(node_name, node_out)
+                        except Exception:
+                            pass
+            elif mode == "values":
+                last_values = chunk
+    return last_values
+
+
 async def ainvoke_graph(graph: Any, state: Any, *, trace_id: str, thread_id: str | None = None,
                         graph_name: str = "diagnosis", config: Mapping[str, Any] | None = None) -> Any:
     """异步入口；ContextVar 会随当前 asyncio task 传播。"""

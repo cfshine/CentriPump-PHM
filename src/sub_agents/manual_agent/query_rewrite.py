@@ -222,7 +222,10 @@ def rewrite_query(
         subs = _clean_sub_questions(output.sub_questions, max_sub_questions, query)
         if not subs:
             raise ValueError("模型没有产出有效的子问题")
-    except Exception as exc:  # noqa: BLE001 —— 失败要降级，不能打断整条链路
+    except Exception as exc:  # noqa: BLE001 —— 失败要降级，但致命系统错误直接熔断
+        from src.utils.llm_errors import raise_if_fatal
+
+        raise_if_fatal(exc)
         elapsed_ms = (time.perf_counter() - started) * 1000
         print(f"[WARN] 查询重写失败（{type(exc).__name__}: {exc}），本次按原查询直接检索")
         return _degraded(query, f"{type(exc).__name__}: {exc}", elapsed_ms)

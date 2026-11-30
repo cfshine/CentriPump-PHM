@@ -1,30 +1,20 @@
-#data/scada_model.py
-"""
-SCADA 时序数据 ORM 模型
-=========================
-表名：scada_telemetry
-依据：《IS100-80-160 工业离心泵 SCADA 时序数据标准与异常诊断规范》第二节「测点数据字典」。
+"""SCADA 动态时序遥测 ORM 模型（表名：scada_telemetry）。
 
-设计要点：
-  1. 联合索引 idx_device_time (device_id, timestamp)：Step 1 传来的查询永远是
-     「某设备 + 某时间窗口」，走最左前缀，避免全表扫描。
-  2. 动静解耦：本表只存 device_id 与数值测点，型号等静态信息放 asset_registry。
-  3. 查询一律 ORDER BY timestamp（命中联合索引，无 filesort）。
-  4. 时间戳统一用 UTC naive datetime 落库，接口层负责 ISO 8601 时区解析。
+索引约束：
+1. 联合索引 idx_device_time (device_id, timestamp) 支撑按设备与闭区间时间窗顺序扫描。
+2. 时间戳统一以 UTC naive datetime 落库，接口层负责 ISO 8601 时区归一。
 """
 
 import enum
-from datetime import datetime
 
-from langchain_core.tools import tool
 from sqlalchemy import (
     BigInteger,
-    Integer,
     Column,
     DateTime,
     Enum as SAEnum,
     Float,
     Index,
+    Integer,
     String,
     func,
 )

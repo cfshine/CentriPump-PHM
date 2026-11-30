@@ -1,0 +1,2420 @@
+{
+  "context": {
+    "trace_id": "case_04_impeller_rub_overload-fd45317a",
+    "device_id": "PUMP-IS100-80-160-01",
+    "start_time": "2026-09-15T15:00:00",
+    "end_time": "2026-09-15T15:40:00",
+    "alarm_code": "IAH-106;FAL-104",
+    "user_query": "午后电机运行电流持续飙升突破 29A 触发 IAH-106 过载报警，但泵出口流量却逆势跌破 85 m³/h 并报 FAL-104，泵体有低沉刮擦异响，请排查口环卡阻及过载。",
+    "image_refs": [],
+    "telemetry_uri": ""
+  },
+  "engineer_text": {
+    "status": "RECORDED",
+    "text": "午后电机运行电流持续飙升突破 29A 触发 IAH-106 过载报警，但泵出口流量却逆势跌破 85 m³/h 并报 FAL-104，泵体有低沉刮擦异响，请排查口环卡阻及过载。",
+    "summary": "用户描述午后电机运行电流持续上升突破29A并触发IAH-106过载报警，同时泵出口流量下降跌破85 m³/h并报FAL-104，泵体有低沉刮擦异响，请求排查口环卡阻及过载。",
+    "observations": [
+      "午后电机运行电流持续飙升突破 29A",
+      "触发 IAH-106 过载报警",
+      "泵出口流量却逆势跌破 85 m³/h",
+      "报 FAL-104",
+      "泵体有低沉刮擦异响"
+    ],
+    "requests": [
+      "请排查口环卡阻及过载"
+    ],
+    "error": ""
+  },
+  "data": {
+    "telemetry_ref": {
+      "source": "sqlite.scada_telemetry",
+      "artifact_id": "3716f1999d599bf8bf0a53e7c34c7427023508f7533b07f01a5cb31bf8ace646",
+      "trace_id": "case_04_impeller_rub_overload-fd45317a",
+      "device_id": "PUMP-IS100-80-160-01",
+      "start_time": "2026-09-15T15:00:00",
+      "end_time": "2026-09-15T15:40:00"
+    },
+    "quality": {
+      "status": "OK",
+      "total_points": 481,
+      "reason": ""
+    },
+    "measurements": [
+      {
+        "name": "duration_sec",
+        "value": 595.0,
+        "unit": "s",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:09:55"
+      },
+      {
+        "name": "data_points",
+        "value": 120.0,
+        "unit": "count",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:09:55"
+      },
+      {
+        "name": "avg_flow",
+        "value": 93.23,
+        "unit": "m³/h",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:09:55"
+      },
+      {
+        "name": "avg_press_out",
+        "value": 0.299,
+        "unit": "MPa",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:09:55"
+      },
+      {
+        "name": "avg_press_in",
+        "value": 0.02,
+        "unit": "MPa",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:09:55"
+      },
+      {
+        "name": "cv_flow",
+        "value": 4.25,
+        "unit": "%",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:09:55"
+      },
+      {
+        "name": "cv_press",
+        "value": 2.78,
+        "unit": "%",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:09:55"
+      },
+      {
+        "name": "slope_temp_de",
+        "value": 0.366,
+        "unit": "℃/min",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:09:55"
+      },
+      {
+        "name": "max_temp_de",
+        "value": 49.0,
+        "unit": "℃",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:09:55"
+      },
+      {
+        "name": "max_temp_nde",
+        "value": 44.2,
+        "unit": "℃",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:09:55"
+      },
+      {
+        "name": "slope_vib_de",
+        "value": 0.073,
+        "unit": "mm/s/min",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:09:55"
+      },
+      {
+        "name": "max_vib_de",
+        "value": 2.28,
+        "unit": "mm/s",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:09:55"
+      },
+      {
+        "name": "max_vib_nde",
+        "value": 1.56,
+        "unit": "mm/s",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:09:55"
+      },
+      {
+        "name": "avg_motor_current",
+        "value": 25.15,
+        "unit": "A",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:09:55"
+      },
+      {
+        "name": "max_motor_current",
+        "value": 28.13,
+        "unit": "A",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:09:55"
+      },
+      {
+        "name": "cv_flow_peak",
+        "value": 1.2,
+        "unit": "%",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:09:55"
+      },
+      {
+        "name": "cv_press_peak",
+        "value": 1.29,
+        "unit": "%",
+        "segment": "phase:0",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:09:55"
+      },
+      {
+        "name": "duration_sec",
+        "value": 1740.0,
+        "unit": "s",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T15:10:00",
+        "end_time": "2026-09-15T15:39:00"
+      },
+      {
+        "name": "data_points",
+        "value": 349.0,
+        "unit": "count",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T15:10:00",
+        "end_time": "2026-09-15T15:39:00"
+      },
+      {
+        "name": "avg_flow",
+        "value": 75.52,
+        "unit": "m³/h",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T15:10:00",
+        "end_time": "2026-09-15T15:39:00"
+      },
+      {
+        "name": "avg_press_out",
+        "value": 0.258,
+        "unit": "MPa",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T15:10:00",
+        "end_time": "2026-09-15T15:39:00"
+      },
+      {
+        "name": "avg_press_in",
+        "value": 0.016,
+        "unit": "MPa",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T15:10:00",
+        "end_time": "2026-09-15T15:39:00"
+      },
+      {
+        "name": "cv_flow",
+        "value": 3.19,
+        "unit": "%",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T15:10:00",
+        "end_time": "2026-09-15T15:39:00"
+      },
+      {
+        "name": "cv_press",
+        "value": 2.13,
+        "unit": "%",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T15:10:00",
+        "end_time": "2026-09-15T15:39:00"
+      },
+      {
+        "name": "slope_temp_de",
+        "value": 0.151,
+        "unit": "℃/min",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T15:10:00",
+        "end_time": "2026-09-15T15:39:00"
+      },
+      {
+        "name": "max_temp_de",
+        "value": 54.1,
+        "unit": "℃",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T15:10:00",
+        "end_time": "2026-09-15T15:39:00"
+      },
+      {
+        "name": "max_temp_nde",
+        "value": 47.5,
+        "unit": "℃",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T15:10:00",
+        "end_time": "2026-09-15T15:39:00"
+      },
+      {
+        "name": "slope_vib_de",
+        "value": 0.017,
+        "unit": "mm/s/min",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T15:10:00",
+        "end_time": "2026-09-15T15:39:00"
+      },
+      {
+        "name": "max_vib_de",
+        "value": 3.06,
+        "unit": "mm/s",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T15:10:00",
+        "end_time": "2026-09-15T15:39:00"
+      },
+      {
+        "name": "max_vib_nde",
+        "value": 2.56,
+        "unit": "mm/s",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T15:10:00",
+        "end_time": "2026-09-15T15:39:00"
+      },
+      {
+        "name": "avg_motor_current",
+        "value": 30.37,
+        "unit": "A",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T15:10:00",
+        "end_time": "2026-09-15T15:39:00"
+      },
+      {
+        "name": "max_motor_current",
+        "value": 32.17,
+        "unit": "A",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T15:10:00",
+        "end_time": "2026-09-15T15:39:00"
+      },
+      {
+        "name": "cv_flow_peak",
+        "value": 2.56,
+        "unit": "%",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T15:10:00",
+        "end_time": "2026-09-15T15:39:00"
+      },
+      {
+        "name": "cv_press_peak",
+        "value": 1.82,
+        "unit": "%",
+        "segment": "phase:1",
+        "start_time": "2026-09-15T15:10:00",
+        "end_time": "2026-09-15T15:39:00"
+      },
+      {
+        "name": "duration_sec",
+        "value": 20.0,
+        "unit": "s",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T15:39:05",
+        "end_time": "2026-09-15T15:39:25"
+      },
+      {
+        "name": "data_points",
+        "value": 5.0,
+        "unit": "count",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T15:39:05",
+        "end_time": "2026-09-15T15:39:25"
+      },
+      {
+        "name": "avg_flow",
+        "value": 85.78,
+        "unit": "m³/h",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T15:39:05",
+        "end_time": "2026-09-15T15:39:25"
+      },
+      {
+        "name": "avg_press_out",
+        "value": 0.278,
+        "unit": "MPa",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T15:39:05",
+        "end_time": "2026-09-15T15:39:25"
+      },
+      {
+        "name": "avg_press_in",
+        "value": 0.019,
+        "unit": "MPa",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T15:39:05",
+        "end_time": "2026-09-15T15:39:25"
+      },
+      {
+        "name": "cv_flow",
+        "value": 0.95,
+        "unit": "%",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T15:39:05",
+        "end_time": "2026-09-15T15:39:25"
+      },
+      {
+        "name": "cv_press",
+        "value": 2.06,
+        "unit": "%",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T15:39:05",
+        "end_time": "2026-09-15T15:39:25"
+      },
+      {
+        "name": "slope_temp_de",
+        "value": -0.84,
+        "unit": "℃/min",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T15:39:05",
+        "end_time": "2026-09-15T15:39:25"
+      },
+      {
+        "name": "max_temp_de",
+        "value": 50.2,
+        "unit": "℃",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T15:39:05",
+        "end_time": "2026-09-15T15:39:25"
+      },
+      {
+        "name": "max_temp_nde",
+        "value": 43.7,
+        "unit": "℃",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T15:39:05",
+        "end_time": "2026-09-15T15:39:25"
+      },
+      {
+        "name": "slope_vib_de",
+        "value": -0.048,
+        "unit": "mm/s/min",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T15:39:05",
+        "end_time": "2026-09-15T15:39:25"
+      },
+      {
+        "name": "max_vib_de",
+        "value": 2.46,
+        "unit": "mm/s",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T15:39:05",
+        "end_time": "2026-09-15T15:39:25"
+      },
+      {
+        "name": "max_vib_nde",
+        "value": 1.41,
+        "unit": "mm/s",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T15:39:05",
+        "end_time": "2026-09-15T15:39:25"
+      },
+      {
+        "name": "avg_motor_current",
+        "value": 26.85,
+        "unit": "A",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T15:39:05",
+        "end_time": "2026-09-15T15:39:25"
+      },
+      {
+        "name": "max_motor_current",
+        "value": 27.39,
+        "unit": "A",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T15:39:05",
+        "end_time": "2026-09-15T15:39:25"
+      },
+      {
+        "name": "cv_flow_peak",
+        "value": 0.0,
+        "unit": "%",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T15:39:05",
+        "end_time": "2026-09-15T15:39:25"
+      },
+      {
+        "name": "cv_press_peak",
+        "value": 0.0,
+        "unit": "%",
+        "segment": "phase:2",
+        "start_time": "2026-09-15T15:39:05",
+        "end_time": "2026-09-15T15:39:25"
+      },
+      {
+        "name": "duration_sec",
+        "value": 5.0,
+        "unit": "s",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T15:39:30",
+        "end_time": "2026-09-15T15:39:35"
+      },
+      {
+        "name": "data_points",
+        "value": 2.0,
+        "unit": "count",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T15:39:30",
+        "end_time": "2026-09-15T15:39:35"
+      },
+      {
+        "name": "avg_flow",
+        "value": 85.69,
+        "unit": "m³/h",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T15:39:30",
+        "end_time": "2026-09-15T15:39:35"
+      },
+      {
+        "name": "avg_press_out",
+        "value": 0.282,
+        "unit": "MPa",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T15:39:30",
+        "end_time": "2026-09-15T15:39:35"
+      },
+      {
+        "name": "avg_press_in",
+        "value": 0.02,
+        "unit": "MPa",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T15:39:30",
+        "end_time": "2026-09-15T15:39:35"
+      },
+      {
+        "name": "cv_flow",
+        "value": 1.16,
+        "unit": "%",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T15:39:30",
+        "end_time": "2026-09-15T15:39:35"
+      },
+      {
+        "name": "cv_press",
+        "value": 3.75,
+        "unit": "%",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T15:39:30",
+        "end_time": "2026-09-15T15:39:35"
+      },
+      {
+        "name": "slope_temp_de",
+        "value": 2.4,
+        "unit": "℃/min",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T15:39:30",
+        "end_time": "2026-09-15T15:39:35"
+      },
+      {
+        "name": "max_temp_de",
+        "value": 49.9,
+        "unit": "℃",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T15:39:30",
+        "end_time": "2026-09-15T15:39:35"
+      },
+      {
+        "name": "max_temp_nde",
+        "value": 43.2,
+        "unit": "℃",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T15:39:30",
+        "end_time": "2026-09-15T15:39:35"
+      },
+      {
+        "name": "slope_vib_de",
+        "value": -0.36,
+        "unit": "mm/s/min",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T15:39:30",
+        "end_time": "2026-09-15T15:39:35"
+      },
+      {
+        "name": "max_vib_de",
+        "value": 2.33,
+        "unit": "mm/s",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T15:39:30",
+        "end_time": "2026-09-15T15:39:35"
+      },
+      {
+        "name": "max_vib_nde",
+        "value": 1.38,
+        "unit": "mm/s",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T15:39:30",
+        "end_time": "2026-09-15T15:39:35"
+      },
+      {
+        "name": "avg_motor_current",
+        "value": 26.34,
+        "unit": "A",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T15:39:30",
+        "end_time": "2026-09-15T15:39:35"
+      },
+      {
+        "name": "max_motor_current",
+        "value": 26.35,
+        "unit": "A",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T15:39:30",
+        "end_time": "2026-09-15T15:39:35"
+      },
+      {
+        "name": "cv_flow_peak",
+        "value": 0.0,
+        "unit": "%",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T15:39:30",
+        "end_time": "2026-09-15T15:39:35"
+      },
+      {
+        "name": "cv_press_peak",
+        "value": 0.0,
+        "unit": "%",
+        "segment": "phase:3",
+        "start_time": "2026-09-15T15:39:30",
+        "end_time": "2026-09-15T15:39:35"
+      },
+      {
+        "name": "duration_sec",
+        "value": 20.0,
+        "unit": "s",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T15:39:40",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "data_points",
+        "value": 5.0,
+        "unit": "count",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T15:39:40",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "avg_flow",
+        "value": 87.42,
+        "unit": "m³/h",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T15:39:40",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "avg_press_out",
+        "value": 0.28,
+        "unit": "MPa",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T15:39:40",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "avg_press_in",
+        "value": 0.022,
+        "unit": "MPa",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T15:39:40",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "cv_flow",
+        "value": 0.24,
+        "unit": "%",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T15:39:40",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "cv_press",
+        "value": 0.92,
+        "unit": "%",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T15:39:40",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "slope_temp_de",
+        "value": -1.8,
+        "unit": "℃/min",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T15:39:40",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "max_temp_de",
+        "value": 50.3,
+        "unit": "℃",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T15:39:40",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "max_temp_nde",
+        "value": 43.1,
+        "unit": "℃",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T15:39:40",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "slope_vib_de",
+        "value": -0.192,
+        "unit": "mm/s/min",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T15:39:40",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "max_vib_de",
+        "value": 2.24,
+        "unit": "mm/s",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T15:39:40",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "max_vib_nde",
+        "value": 1.38,
+        "unit": "mm/s",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T15:39:40",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "avg_motor_current",
+        "value": 26.37,
+        "unit": "A",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T15:39:40",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "max_motor_current",
+        "value": 27.05,
+        "unit": "A",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T15:39:40",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "cv_flow_peak",
+        "value": 0.0,
+        "unit": "%",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T15:39:40",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "cv_press_peak",
+        "value": 0.0,
+        "unit": "%",
+        "segment": "phase:4",
+        "start_time": "2026-09-15T15:39:40",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "total_points",
+        "value": 481.0,
+        "unit": "count",
+        "segment": "overall",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "phase_count",
+        "value": 5.0,
+        "unit": "count",
+        "segment": "overall",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "max_temp_de",
+        "value": 54.1,
+        "unit": "℃",
+        "segment": "overall",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "max_vib_de",
+        "value": 3.06,
+        "unit": "mm/s",
+        "segment": "overall",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "max_temp_nde",
+        "value": 47.5,
+        "unit": "℃",
+        "segment": "overall",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "max_vib_nde",
+        "value": 2.56,
+        "unit": "mm/s",
+        "segment": "overall",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "avg_flow",
+        "value": 80.21172557172557,
+        "unit": "m³/h",
+        "segment": "overall",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:40:00"
+      },
+      {
+        "name": "min_press_in",
+        "value": 0.009,
+        "unit": "MPa",
+        "segment": "overall",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:40:00"
+      }
+    ],
+    "segments": [
+      {
+        "index": 0,
+        "state": "DEGRADING",
+        "start_time": "2026-09-15T15:00:00",
+        "end_time": "2026-09-15T15:09:55",
+        "duration_sec": 595,
+        "data_points": 120,
+        "rule_hits": [],
+        "ramp_start_time": "2026-09-15T15:01:50"
+      },
+      {
+        "index": 1,
+        "state": "WARNING",
+        "start_time": "2026-09-15T15:10:00",
+        "end_time": "2026-09-15T15:39:00",
+        "duration_sec": 1740,
+        "data_points": 349,
+        "rule_hits": [
+          "FLOW_DEV",
+          "CURRENT_HIGH"
+        ],
+        "ramp_start_time": "2026-09-15T15:13:00"
+      },
+      {
+        "index": 2,
+        "state": "NORMAL",
+        "start_time": "2026-09-15T15:39:05",
+        "end_time": "2026-09-15T15:39:25",
+        "duration_sec": 20,
+        "data_points": 5,
+        "rule_hits": [],
+        "ramp_start_time": null
+      },
+      {
+        "index": 3,
+        "state": "WARNING",
+        "start_time": "2026-09-15T15:39:30",
+        "end_time": "2026-09-15T15:39:35",
+        "duration_sec": 5,
+        "data_points": 2,
+        "rule_hits": [],
+        "ramp_start_time": null
+      },
+      {
+        "index": 4,
+        "state": "NORMAL",
+        "start_time": "2026-09-15T15:39:40",
+        "end_time": "2026-09-15T15:40:00",
+        "duration_sec": 20,
+        "data_points": 5,
+        "rule_hits": [],
+        "ramp_start_time": null
+      }
+    ],
+    "threshold_flags": [
+      "FLOW_DEV",
+      "CURRENT_HIGH"
+    ],
+    "alarms": {
+      "effective": [
+        "FAL-104",
+        "IAH-106"
+      ],
+      "last": [
+        "FAL-104"
+      ],
+      "all": [
+        "FAL-104",
+        "IAH-106"
+      ]
+    },
+    "descriptions": [
+      {
+        "kind": "THRESHOLD",
+        "description": "15:10:00~15:39:00 期间流量工况偏离额定值（FLOW_DEV）与电机电流超额定满载（CURRENT_HIGH）两条规则同时命中，该段流量均值降至 75.52 m³/h、电机电流均值升至 30.37 A（峰值 32.17 A）。",
+        "evidence": [
+          "FLOW_DEV",
+          "CURRENT_HIGH",
+          "avg_flow"
+        ]
+      },
+      {
+        "kind": "TREND",
+        "description": "驱动端温度自 15:00 起持续爬升，DEGRADING 段斜率 0.366 ℃/min，WARNING 段仍以 0.151 ℃/min 上升，全程最高达 54.1 ℃。",
+        "evidence": [
+          "slope_temp_de",
+          "max_temp_de"
+        ]
+      },
+      {
+        "kind": "CORRELATION",
+        "description": "驱动端与非驱动端温度、振动在 WARNING 段同步抬升：驱动端振动峰值 3.06 mm/s、非驱动端振动峰值 2.56 mm/s，非驱动端温度最高 47.5 ℃，均高于 DEGRADING 段水平。",
+        "evidence": [
+          "max_vib_de",
+          "max_vib_nde",
+          "max_temp_nde"
+        ]
+      },
+      {
+        "kind": "ALARM",
+        "description": "窗口内出现过报警码 FAL-104 与 IAH-106，与上述流量偏离、电流超载的 WARNING 段同期存在。",
+        "evidence": []
+      },
+      {
+        "kind": "ANOMALY",
+        "description": "15:39 前后状态在 NORMAL 与 WARNING 之间反复切换（15:39:05~15:39:25 NORMAL、15:39:30~15:39:35 WARNING、15:39:40 后 NORMAL），切换期间驱动端温度斜率在 -1.8~2.4 ℃/min 间大幅摆动。",
+        "evidence": [
+          "slope_temp_de",
+          "max_temp_de"
+        ]
+      },
+      {
+        "kind": "OTHER",
+        "description": "窗口末段（15:39:40~15:40:00）流量回升至 87.42 m³/h、电流回落至 26.37 A，温度与振动同步下降，设备恢复平稳运行，全程未发生停机。",
+        "evidence": [
+          "avg_flow",
+          "slope_temp_de"
+        ]
+      }
+    ],
+    "semantic_status": "OK",
+    "semantic_error": ""
+  },
+  "vision": {
+    "status": "NO_IMAGE",
+    "findings": [],
+    "summary": "无图片：未提供现场图片，跳过视觉分析",
+    "failed_images": [],
+    "artifact_ids": []
+  },
+  "manual": {
+    "status": "HIT",
+    "evidences": [
+      {
+        "doc_id": "09570545d7d84ec16290dd4e96ce921b",
+        "chunk_id": "9a0055d80e76c3caa9b922f697bd688a",
+        "section": "自制离心泵诊断演示手册 > 驱动端轴承温振异常的排查",
+        "page": 0,
+        "quote": "## 驱动端轴承温振异常的排查\n驱动端轴承温度持续上升并伴随驱动端振动同步升高，应将轴承及其润滑系统异常列为候选故障。非驱动端温振稳定时，可优先核验驱动端测点和轴承部位；不能仅据此断言具体损伤、干摩擦或润滑脂耗尽。\n本案例引用项目阈值：轴承温度预警为70℃、停机线为80℃；振动预警为3.5mm/s、停机线为4.5mm/s。达到停机线或急剧恶化判据时，应按现场批准规程停机、隔离并防止意外启动。\n现场工程师应在隔离并确认冷却后核验传感器和安装状态，检查润滑油脂、轴承游隙及磨损证据。需要补充检修记录、润滑记录和现场测量。复测温振并完成责任工程师审核后，方可按现场规程决定是否恢复运行。",
+        "score": 0.8081074357032776,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md",
+        "rerank_score": 0.999056875705719
+      },
+      {
+        "doc_id": "ce566894fd87a5b03c1c768aeed75121",
+        "chunk_id": "b62309c1cbca024fa086307ec2f3b126",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.7 故障六：叶轮口环异物卡阻、盘根压死与电机过载（MOTOR_OVERLOAD 及“高电流+低流量”冲突判据） > 理解核心物理铁律与“高电流 + 低流量”极端冲突判据",
+        "page": 0,
+        "quote": "因此，如果 SCADA 系统在同一时段内检测出**电机运行电流突破 `Y160M2-2` 额定满载跳闸线 `29.0 A`（触发 `IAH-106` 报警码及 `CURRENT_HIGH` 规则码），而平均流量却暴跌至 `85.0 m³/h` 以下（`FAL-104` / `FLOW_DEV`）或同时伴随入口压力偏低（`PRESS_IN_LOW`）**，安全门禁引擎会立刻判定命中 **`RULE_EVIDENCE_CONFLICT`（机电与水力失衡冲突）**！这说明电机拼尽全力输出的巨大电功率，根本没有变成推动水流往外走的动能，而是全部变成了一股毁灭性的热量和扭矩，死死耗在了泵轴内部的机械卡阻或电机绕组短路之中。",
+        "score": 0.7327128052711487,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.9969927072525024
+      },
+      {
+        "doc_id": "4a8de6fb9eb6eefe8499b3706cf53075",
+        "chunk_id": "e37690f5294d42522ccedb10ca7a5f38",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第十篇 新手实战速查工具箱——全症状速查大表、公差力矩表、六大现场抢修复盘实录与三十大禁忌 > 10.3 常见运维与故障处置真实复盘实录（六大典型现场工单） > 复盘四：午后叶轮口环异物卡阻导致电机过载伴低流量冲突（`15:00 ~ 15:40`）",
+        "page": 0,
+        "quote": "1. **现象与 SCADA 告警**：`15:10 ~ 15:35` 电机电流突破 `29.0 A` 飙至 `32.17 A`（`IAH-106`），但流量反常跌至 `71.94 m³/h`（均值 `80.21 m³/h`，`FAL-104`），出口压力降为 `0.246 MPa`，现场伴沉闷刮擦声。大电流过载与低流量并存构成典型机电水力矛盾。\n2. **安全门禁处置态度**：触发 `RULE_EVIDENCE_CONFLICT` 冲突仲裁，RAM 评级 `HIGH`，门禁锁为 `MANUAL_REVIEW`。严禁开大出口阀强拉流量，应立刻停机执行 LOTO 隔离，防止烧毁电机或扭断泵轴。\n3. **现场排查步骤**：断电挂牌后手动盘车明显感到周期性卡阻点；放空泵腔打开泵盖，查明前口环间隙与叶轮进口卡入焊渣碎块与纤维物，引发叶轮口环刮擦抱阻。",
+        "score": 0.7769407033920288,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.9945328235626221
+      },
+      {
+        "doc_id": "614f61c781279592f1a3577b78797686",
+        "chunk_id": "ebb70f7246b66e07571571577ffd14a1",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.7 故障六：叶轮口环异物卡阻、盘根压死与电机过载（MOTOR_OVERLOAD 及“高电流+低流量”冲突判据）",
+        "page": 0,
+        "quote": "### 3.7 故障六：叶轮口环异物卡阻、盘根压死与电机过载（MOTOR_OVERLOAD 及“高电流+低流量”冲突判据）\n在离心泵的所有运行故障中，有一类信号组合让有经验的维修老师傅看一眼就会立刻头皮发麻、大喊“赶紧拍急停”——那就是**电机电流飙升过载，同时泵的出口流量却不升反降**！",
+        "score": 0.8046341836452484,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.99037104845047
+      },
+      {
+        "doc_id": "4047a46214e07828c9ad8b7a2702c99a",
+        "chunk_id": "2883324c33c32284c2723908faf41e48",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.2 故障一：驱动端/非驱动端轴承缺脂干磨与疲劳剥落（BEARING_DEGRADATION）",
+        "page": 0,
+        "quote": "### 3.2 故障一：驱动端/非驱动端轴承缺脂干磨与疲劳剥落（BEARING_DEGRADATION）\n在 `IS100-80-160` 等悬臂式单级离心泵中，泵轴依靠轴承箱内的前、后两套滚动轴承支撑高速旋转（电机额定转速约 `2950 r/min`）。其中靠近联轴器和电机一侧的轴承称为**驱动端轴承（DE，Drive End）**，它既承担部分转子径向载荷，又承受来自联轴器传递扭矩及轴向窜动的附加应力；靠近泵体叶轮一侧的轴承称为**非驱动端轴承（NDE，Non-Drive End）**。正常运行时，滚珠或滚子在内外圈滚道之间依靠一层微米级厚度的润滑油膜实现低摩擦滚动，轴承箱温度稳定在绿区 `35.0~65.0℃`（额定值 `45.0℃`），振动速度有效值维持在 `0.50~2.80 mm/s`（额定值 `1.45 mm/s`）。",
+        "score": 0.7711692303419113,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.9882242679595947
+      },
+      {
+        "doc_id": "1114c78e3b9c46461db1b9350508088e",
+        "chunk_id": "ae96026cbeaea7149c5b30f0ecc0247d",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.2 故障一：驱动端/非驱动端轴承缺脂干磨与疲劳剥落（BEARING_DEGRADATION） > 典型现象组合与恶化斜率判据",
+        "page": 0,
+        "quote": "3. **振动超标与单端主导特征**：伴随滚道金属摩擦与疲劳剥落掉块，驱动端振动速度有效值 `vib_rms_de` 同步飙升，先跨过 `3.50 mm/s` 良好区上限触发 `VAH-102`（`VIB_DE_WARN`），继而冲破 `4.50 mm/s` 国标停机线触发 `VAHH-102`（`VIB_DE_TRIP`）。当仅仅是驱动端轴承损坏时，常出现 `VIB_DE_DOMINANT` 特征，即 `vib_rms_de > 5.0 mm/s` 而非驱动端 `vib_rms_nde < 3.0 mm/s`；反之，若非驱动端轴承率先缺油或受叶轮端水力冲击剥落，则会表现为 `VIB_NDE_DOMINANT` 与 `VIB_NDE_TRIP`。\n4. **水力参数初期保持稳定的鉴别要点**：在纯轴承劣化未引发转子卡滞降速前，泵的水力侧指标（流量 `100.0 m³/h`、出口压力 `0.312 MPa`、入口压力 `0.020 MPa`）通常仍保持平稳，借此即可将其与汽蚀脱流或滤网堵塞明确区分开来。",
+        "score": 0.7060571908950806,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.986163318157196
+      },
+      {
+        "doc_id": "8e08d677436c8237316dc11c37eaf773",
+        "chunk_id": "c822120062942cc0e896f3832083e2d0",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.1 不用仪表的现场“望闻问切”五步感官巡检法 > 第二步：闻（用耳分辨四种典型异响）",
+        "page": 0,
+        "quote": "1. **平稳均匀的“沙沙”水流声与轻柔连续风声**：属于正常工况，表明泵腔充满液体且叶片平稳做功，电机散热风道畅通。\n2. **像在铁桶里摇晃碎石子或爆豆般的“噼噼啪啪”炸裂声**：这是典型的泵腔汽蚀声响，由液体汽化气泡在叶轮高压区瞬间溃灭撞击金属所致，严重时伴随泵体规律抖动。听到此类异响应立即核查入口压力与吸入液位。\n3. **尖锐刺耳、干涩连续的金属啸叫声或“吱吱”摩擦尖鸣**：提示滚动轴承缺油干磨、滚道擦伤或即将抱死咬合。这是极高危的毁机前兆，巡检人员应立即使用测温测振仪表复测并紧急上报。\n4. **周期性、有节奏的低沉“咚咚”敲击声或“嗡嗡”沉闷共振声**：提示存在转子动不平衡、联轴器不对中、叶轮口环刮擦壳体或基础螺栓松动共振，应重点核查双端振动数值与机械紧固状态。",
+        "score": 0.7283243536949158,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.9696928262710571
+      },
+      {
+        "doc_id": "d07056f4fc5efaa89c1f5d2324224c91",
+        "chunk_id": "92fcd06c5914f804595ffab126cb6294",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第八篇 叶轮口环修复、联轴器精细找正对中（双表法/激光法带算例）、管路阀门与电机联检 > 8.1 叶轮口环磨损间隙测量、更换与动平衡校正（G6.3） > 8.1.1 口环的作用与异常诱发的 SCADA 告警",
+        "page": 0,
+        "quote": "- **间隙过大造成“水缸漏底”式泵内回流**：长期磨蚀使口环间隙变宽后，就像水缸底部裂开一道缝。叶轮虽以 `2900 r/min` 满速运转，高压水却顺着宽口环间隙在泵内打圈回流回吸入口，实际外送流量明显萎缩。阀门与入口正常时，若流量跌破 `85.0 m³/h`（低于绿区下限 `91.0 m³/h`，触发 `FAL-104` 与 `FLOW_DEV`）且出口压力低于 `0.290 MPa`（偏离额定值 `0.312 MPa`，触发 `PRESS_OUT_DEV`），应重点检查口环磨损内漏。\n- **异物卡阻或偏磨诱发过流跳闸**：若残余垫片、铁锈块卡进狭窄口环间隙，或同心度超差导致动静口环擦碰咬合，轴转动阻力瞬间暴涨，电机电流将急剧冲破 `26.0 A` 并越过 `29.0 A` 额定满载跳闸线，触发 **`IAH-106`** 报警及 `CURRENT_HIGH` 规则标志，严重时抱死断轴。",
+        "score": 0.7284097373485565,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.9415292143821716
+      },
+      {
+        "doc_id": "c938ee87d676c04949e21d0d657a4b69",
+        "chunk_id": "8c972be338f8b812b5f95a0e532c80c9",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.6 故障五：叶轮口环磨损内漏与水力工况失衡（HYDRAULIC_IMBALANCE） > 典型现象组合与“内漏 vs 管网憋压”两张脸辨析",
+        "page": 0,
+        "quote": "- **低流量 + 低出口压（`flow < 85 m³/h` 且 `press_out < 0.250 MPa`）**：如果确认进口阀门全开且进口压力正常、电机转向正确，则高度指向**泵内部件磨损（叶轮前后口环间隙超标内漏、叶轮叶片严重腐蚀变短）**，导致泵本身的扬程-流量曲线整体塌陷。\n- **低流量 + 高出口压（`flow < 85 m³/h` 且 `press_out > 0.334 MPa` 甚至逼近 `0.36~0.38 MPa` 关死点扬程）**：这绝不是泵自身磨损，而是**下游管网憋压阻滞**（例如出口手动阀没开全、出口止回阀卡在半开位、下游换热器或工艺管线结垢堵塞），导致液体憋在泵出口出不去，压力顶高而流量暴跌、电流同时下跌。\n- **大流量 + 低出口压 + 高电流（`flow > 109 m³/h`、`press_out < 0.290 MPa`、`motor_current` 接近或超过 `26~29 A`）**：则往往是下游工艺管线爆管泄压、旁通阀误打开或储罐背压骤降，导致离心泵偏离高效区向右端大流量区飞奔，极易引发电机过载跳闸或伴生汽蚀。",
+        "score": 0.733409583568573,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.8744744062423706
+      },
+      {
+        "doc_id": "d427d94f75f09813bf91cdcd816410ba",
+        "chunk_id": "4b70cadda4e657340c842e8c8315087c",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.6 故障五：叶轮口环磨损内漏与水力工况失衡（HYDRAULIC_IMBALANCE）",
+        "page": 0,
+        "quote": "### 3.6 故障五：叶轮口环磨损内漏与水力工况失衡（HYDRAULIC_IMBALANCE）\n在离心泵家族里，有一类故障“不声不响、不烫不震”，却让生产车间最头疼——泵明明在转，水却总也送不到规定流量和压力。这类问题大多归属于**水力工况失衡（`HYDRAULIC_IMBALANCE`）**，其中最典型的设备本体隐患是**叶轮口环磨损内漏**，最典型的系统外部隐患是**管网阀门误开度或下游憋压漂移**。",
+        "score": 0.7350976765155792,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.5987280011177063
+      },
+      {
+        "doc_id": "329164df28d95050fd75e8a968a245f3",
+        "chunk_id": "b6b41dfaef65dddd13483a23f356db35",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.7 故障六：叶轮口环异物卡阻、盘根压死与电机过载（MOTOR_OVERLOAD 及“高电流+低流量”冲突判据） > 引发“高电流 + 低流量”冲突的四大根因深度剖析",
+        "page": 0,
+        "quote": "1. **泵腔或叶轮口环卷入硬质异物导致机械卡阻摩擦**：安装检修后遗留在吸入管路里的焊渣、垫片边角料、木块、铁丝、螺栓甚至擦拭布，随水流被吸进高速旋转的叶轮与泵壳口环缝隙之间。异物把口环间隙卡死摩擦，造成转子转动阻力矩成倍暴增，迫使电机电流直冲 `29.0 A` 甚至憋停跳闸；与此同时，异物堵死叶轮流道过流面积，使得出口流量骤降。\n2. **填料密封（盘根）压盖被蛮力拧死抱轴发烫**：对于采用软填料密封（盘根）的老式泵或改造泵，新手巡检时最常犯的致命错误就是“见不得盘根滴水”。其实盘根靠适度微渗漏液体带走摩擦热，正常标准必须保持每分钟 `10~30 滴` 的均匀滴水冷却；若新工人拿着加力杆把填料压盖螺母死命拧到底，盘根就会像一道烧红的铁箍死死勒住高速旋转的轴套，瞬间挤压干润滑水膜，引发剧烈干摩擦生热（填料函处冒青烟、散发出焦糊味、轴套发蓝咬死），巨大的抱轴阻力直接把电机电流拉过 `29.0 A`，转速下滑导致流量暴跌。",
+        "score": 0.675670713186264,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.40989652276039124
+      }
+    ],
+    "mechanism": "现场证据显示同一时段内出现\"电机电流突破 29.0 A（IAH-106 / CURRENT_HIGH）\"与\"流量跌破 85.0 m³/h（FAL-104 / FLOW_DEV）\"并存的组合，手册将其定义为机电与水力失衡冲突（RULE_EVIDENCE_CONFLICT）：电机输出的电功率未转化为推动水流的动能，而是转化为热量与扭矩，消耗在泵轴内部的机械卡阻或电机绕组短路之中。手册给出的两条候选机械根因为：其一，泵腔或叶轮口环卷入硬质异物（焊渣、垫片边角料、铁丝、擦拭布等），异物卡死口环间隙使转子阻力矩成倍暴增，电流直冲 29.0 A 甚至憋停跳闸，同时异物堵塞叶轮流道过流面积使出口流量骤降；其二，填料密封（盘根）压盖被过度拧紧抱轴，挤压干润滑水膜引发剧烈干摩擦生热，抱轴阻力把电流拉过 29.0 A，转速下滑导致流量暴跌。此外，口环间隙因长期磨蚀变宽会造成泵内回流、外送流量萎缩（流量跌破 85.0 m³/h 且出口压力低于 0.290 MPa 时重点检查口环磨损内漏），但单纯内漏通常不伴随电流过载，故与本次\"高电流+低流量\"组合的指向不同。现场低沉刮擦异响与手册中\"周期性、有节奏的低沉敲击声或嗡嗡沉闷共振声\"（提示叶轮口环刮擦壳体等）的描述方向一致，但手册明确不能仅据此断言具体损伤、干摩擦或润滑脂耗尽。同时，驱动端温度自 15:00 起持续爬升（DEGRADING 段斜率 0.366 ℃/min，最高 54.1 ℃）、驱动端振动峰值 3.06 mm/s、非驱动端振动峰值 2.56 mm/s，均未达到手册引用的轴承温度预警 70 ℃、停机线 80 ℃与振动预警 3.5 mm/s、停机线 4.5 mm/s，故轴承温振异常只能列为并行候选，需与卡阻/过载一并核验，不能据此单独定性。窗口末段流量回升至 87.42 m³/h、电流回落至 26.37 A、温振同步下降，全程未停机，说明本次为可恢复的短时冲突，但根因尚未经拆检确认。",
+    "requirements": [
+      {
+        "requirement": "出现电机电流突破 29.0 A（IAH-106 / CURRENT_HIGH）与平均流量跌破 85.0 m³/h（FAL-104 / FLOW_DEV）同期并存时，应按机电与水力失衡冲突（RULE_EVIDENCE_CONFLICT）处理，进入人工复核，不得按单一水力或单一电气故障定性。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "ce566894fd87a5b03c1c768aeed75121#b62309c1cbca024fa086307ec2f3b126",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "冲突工况下严禁开大出口阀强拉流量，应立刻停机执行 LOTO 隔离，防止烧毁电机或扭断泵轴。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "4a8de6fb9eb6eefe8499b3706cf53075#e37690f5294d42522ccedb10ca7a5f38",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "达到停机线或急剧恶化判据时，应按现场批准规程停机、隔离并防止意外启动；本案例引用阈值：轴承温度预警 70 ℃、停机线 80 ℃，振动预警 3.5 mm/s、停机线 4.5 mm/s。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+        }
+      },
+      {
+        "requirement": "驱动端轴承温度持续上升并伴随驱动端振动同步升高时，应将轴承及其润滑系统异常列为候选故障；非驱动端温振稳定时可优先核验驱动端测点和轴承部位，但不能仅据此断言具体损伤、干摩擦或润滑脂耗尽。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+        }
+      },
+      {
+        "requirement": "现场工程师应在隔离并确认冷却后核验传感器和安装状态，检查润滑油脂、轴承游隙及磨损证据；需补充检修记录、润滑记录和现场测量。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+        }
+      },
+      {
+        "requirement": "复测温振并完成责任工程师审核后，方可按现场规程决定是否恢复运行。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+        }
+      },
+      {
+        "requirement": "低流量判别需结合出口压力：流量低于 85.0 m³/h 且出口压力低于 0.290 MPa（偏离额定 0.312 MPa，触发 PRESS_OUT_DEV）时，应重点检查口环磨损内漏；若为低流量+高出口压（>0.334 MPa），则应指向下游管网憋压而非泵本体磨损。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "d07056f4fc5efaa89c1f5d2324224c91#92fcd06c5914f804595ffab126cb6294",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "低流量+低出口压（flow < 85 m³/h 且 press_out < 0.250 MPa）时，须先确认进口阀门全开、进口压力正常、电机转向正确，方可指向泵内部件磨损。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "c938ee87d676c04949e21d0d657a4b69#8c972be338f8b812b5f95a0e532c80c9",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "对采用软填料密封（盘根）的泵，正常应保持每分钟 10~30 滴的均匀滴水冷却，不得将填料压盖螺母拧死至无渗漏。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "329164df28d95050fd75e8a968a245f3#b6b41dfaef65dddd13483a23f356db35",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "听到周期性、有节奏的低沉敲击声或嗡嗡沉闷共振声时，应重点核查双端振动数值与机械紧固状态（提示转子动不平衡、联轴器不对中、叶轮口环刮擦壳体或基础螺栓松动共振）。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "8e08d677436c8237316dc11c37eaf773#c822120062942cc0e896f3832083e2d0",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "纯轴承劣化未引发转子卡滞降速前，水力侧指标通常保持平稳，可据此与汽蚀脱流或滤网堵塞区分；本次水力侧已明显偏离，故不能仅以轴承劣化解释。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "1114c78e3b9c46461db1b9350508088e#ae96026cbeaea7149c5b30f0ecc0247d",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      }
+    ],
+    "actions": [
+      {
+        "action": "按冲突工况处置：立即停机并执行 LOTO 断电挂牌隔离，防止意外启动；严禁通过开大出口阀强拉流量。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "4a8de6fb9eb6eefe8499b3706cf53075#e37690f5294d42522ccedb10ca7a5f38",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "停机断电挂牌后手动盘车，确认是否存在周期性卡阻点，以区分机械卡阻与纯水力/电气问题。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "4a8de6fb9eb6eefe8499b3706cf53075#e37690f5294d42522ccedb10ca7a5f38",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "停机、断电挂牌并放空泵腔、泄压确认后打开泵盖，检查前口环间隙与叶轮进口是否有焊渣碎块、纤维物等异物卡入，核查口环刮擦痕迹。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "4a8de6fb9eb6eefe8499b3706cf53075#e37690f5294d42522ccedb10ca7a5f38",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "停机隔离并确认冷却后，检查填料密封（盘根）压盖松紧与渗漏情况，确认是否被过度拧紧抱轴；恢复时按每分钟 10~30 滴均匀滴水冷却调整。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "329164df28d95050fd75e8a968a245f3#b6b41dfaef65dddd13483a23f356db35",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "停机隔离并确认冷却后核验驱动端/非驱动端温度与振动传感器及安装状态，检查润滑油脂、轴承游隙及磨损证据，并补充检修记录、润滑记录与现场测量。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+        }
+      },
+      {
+        "action": "核查出口压力与进口侧状态：确认进口阀门全开、进口压力正常、电机转向正确，并比对出口压力是否低于 0.290 MPa 或高于 0.334 MPa，以区分口环内漏与下游管网憋压。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "c938ee87d676c04949e21d0d657a4b69#8c972be338f8b812b5f95a0e532c80c9",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "核查双端振动数值与机械紧固状态（基础螺栓、联轴器对中），排查低沉异响对应的共振或刮擦来源。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "8e08d677436c8237316dc11c37eaf773#c822120062942cc0e896f3832083e2d0",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "复测温振并完成责任工程师审核后，方可按现场规程决定是否恢复运行；恢复前不得以本次窗口末段自行回落作为根因已消除的依据。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+        }
+      }
+    ],
+    "error": "",
+    "query": "{\"engineer\": \"用户描述午后电机运行电流持续上升突破29A并触发IAH-106过载报警，同时泵出口流量下降跌破85 m³/h并报FAL-104，泵体有低沉刮擦异响，请求排查口环卡阻及过载。\", \"data_status\": \"OK\", \"flags\": [\"FLOW_DEV\", \"CURRENT_HIGH\"], \"descriptions\": [\"15:10:00~15:39:00 期间流量工况偏离额定值（FLOW_DEV）与电机电流超额定满载（CURRENT_HIGH）两条规则同时命中，该段流量均值降至 75.52 m³/h、电机电流均值升至 30.37 A（峰值 32.17 A）。\", \"驱动端温度自 15:00 起持续爬升，DEGRADING 段斜率 0.366 ℃/min，WARNING 段仍以 0.151 ℃/min 上升，全程最高达 54.1 ℃。\", \"驱动端与非驱动端温度、振动在 WARNING 段同步抬升：驱动端振动峰值 3.06 mm/s、非驱动端振动峰值 2.56 mm/s，非驱动端温度最高 47.5 ℃，均高于 DEGRADING 段水平。\", \"窗口内出现过报警码 FAL-104 与 IAH-106，与上述流量偏离、电流超载的 WARNING 段同期存在。\", \"15:39 前后状态在 NORMAL 与 WARNING 之间反复切换（15:39:05~15:39:25 NORMAL、15:39:30~15:39:35 WARNING、15:39:40 后 NORMAL），切换期间驱动端温度斜率在 -1.8~2.4 ℃/min 间大幅摆动。\", \"窗口末段（15:39:40~15:40:00）流量回升至 87.42 m³/h、电流回落至 26.37 A，温度与振动同步下降，设备恢复平稳运行，全程未发生停机。\"], \"vision\": \"无图片：未提供现场图片，跳过视觉分析\"}",
+    "sub_questions": [
+      "离心泵电机运行电流持续上升突破 29 A 并触发 IAH-106 过载报警，同时泵出口流量下降跌破 85 m³/h 并报 FAL-104，应如何排查故障原因与处理步骤？",
+      "离心泵口环（密封环）卡阻、磨损会导致电机电流升高和出口流量下降吗？其故障现象、判断方法与处理措施是什么？",
+      "离心泵运行中出现低沉刮擦异响（摩擦声）的常见原因有哪些，如何判断是否为口环或叶轮与泵体摩擦并处理？",
+      "离心泵驱动端轴承温度与振动同步上升（驱动端振动峰值 3.06 mm/s、非驱动端 2.56 mm/s、驱动端温度最高 54.1 ℃）时的报警阈值与故障诊断要点是什么？"
+    ],
+    "refused_queries": [],
+    "retrieval_rounds": 1,
+    "reranked": true,
+    "reviewed": false,
+    "degraded": false,
+    "generation_status": "OK",
+    "embedding_model": "BAAI/bge-small-zh-v1.5",
+    "reranker_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "retrieval_artifact_id": "28bb1b6687a1a6b6915cc495249c4a3e8d93b2714fb3feb0c97b14e44347f2d2"
+  },
+  "reasoning": {
+    "proposal": {
+      "failure_mode": "MOTOR_OVERLOAD",
+      "confidence": "MEDIUM",
+      "support_refs": [
+        {
+          "kind": "ENGINEER_TEXT",
+          "id": "engineer_text",
+          "locator": "context.user_query"
+        },
+        {
+          "kind": "THRESHOLD",
+          "id": "CURRENT_HIGH",
+          "locator": "data.threshold_flags"
+        },
+        {
+          "kind": "THRESHOLD",
+          "id": "FLOW_DEV",
+          "locator": "data.threshold_flags"
+        },
+        {
+          "kind": "MEASUREMENT",
+          "id": "avg_flow",
+          "locator": "data.measurements/overall"
+        },
+        {
+          "kind": "MEASUREMENT",
+          "id": "min_press_in",
+          "locator": "data.measurements/overall"
+        },
+        {
+          "kind": "MANUAL",
+          "id": "ce566894fd87a5b03c1c768aeed75121#b62309c1cbca024fa086307ec2f3b126",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        {
+          "kind": "MANUAL",
+          "id": "4a8de6fb9eb6eefe8499b3706cf53075#e37690f5294d42522ccedb10ca7a5f38",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        {
+          "kind": "MANUAL",
+          "id": "329164df28d95050fd75e8a968a245f3#b6b41dfaef65dddd13483a23f356db35",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        {
+          "kind": "MANUAL",
+          "id": "8e08d677436c8237316dc11c37eaf773#c822120062942cc0e896f3832083e2d0",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      ],
+      "explanation": "同一时段内电流突破 29.0 A（IAH-106 / CURRENT_HIGH，均值 30.37 A、峰值 32.17 A）与流量跌破 85 m³/h（FAL-104 / FLOW_DEV，均值 75.52 m³/h、窗口均值 80.21 m³/h）并存，符合手册定义的机电与水力失衡冲突（RULE_EVIDENCE_CONFLICT）：电功率未转化为有效水力功，而消耗在泵轴内部机械卡阻或电气侧。手册给出的机械根因为口环/叶轮流道异物卡阻与盘根压盖过紧抱轴，二者均表现为\"高电流+低流量\"，现场低沉刮擦异响方向一致但不足以定性。故首选 MOTOR_OVERLOAD（过载事实层面证据充分），具体卡阻部位与是否伴轴承劣化待拆检核验。"
+    },
+    "hypotheses": [
+      {
+        "failure_mode": "MOTOR_OVERLOAD",
+        "confidence": "MEDIUM",
+        "support_refs": [
+          {
+            "kind": "THRESHOLD",
+            "id": "CURRENT_HIGH",
+            "locator": "data.threshold_flags"
+          },
+          {
+            "kind": "THRESHOLD",
+            "id": "FLOW_DEV",
+            "locator": "data.threshold_flags"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "avg_flow",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "ce566894fd87a5b03c1c768aeed75121#b62309c1cbca024fa086307ec2f3b126",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "4a8de6fb9eb6eefe8499b3706cf53075#e37690f5294d42522ccedb10ca7a5f38",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [],
+        "status": "SUPPORTED",
+        "explanation": "电流均值 30.37 A、峰值 32.17 A 已越过 29.0 A 满载线，同时流量均值 75.52 m³/h 低于 85 m³/h 预警下限，构成手册所述\"高电流+低流量\"机电水力失衡组合，过载事实成立；但过载的机械/电气根因尚未经拆检确认。"
+      },
+      {
+        "failure_mode": "HYDRAULIC_IMBALANCE",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "THRESHOLD",
+            "id": "FLOW_DEV",
+            "locator": "data.threshold_flags"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "avg_flow",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "d07056f4fc5efaa89c1f5d2324224c91#92fcd06c5914f804595ffab126cb6294",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "c938ee87d676c04949e21d0d657a4b69#8c972be338f8b812b5f95a0e532c80c9",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [
+          {
+            "kind": "MANUAL",
+            "id": "d07056f4fc5efaa89c1f5d2324224c91#92fcd06c5914f804595ffab126cb6294",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "status": "INSUFFICIENT",
+        "explanation": "口环磨损内漏可解释低流量，但手册指出单纯内漏通常不伴随电流过载，与本次电流突破 29 A 不符；且缺少出口压力实测值，无法按 0.290/0.334 MPa 判据区分内漏与下游憋压，故仅列为待排除候选。"
+      },
+      {
+        "failure_mode": "BEARING_DEGRADATION",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_temp_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_nde",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "1114c78e3b9c46461db1b9350508088e#ae96026cbeaea7149c5b30f0ecc0247d",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [
+          {
+            "kind": "MANUAL",
+            "id": "1114c78e3b9c46461db1b9350508088e#ae96026cbeaea7149c5b30f0ecc0247d",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "status": "INSUFFICIENT",
+        "explanation": "驱动端温度自 15:00 持续爬升（最高 54.1 ℃，斜率 0.366 ℃/min）、驱动端振动峰值 3.06 mm/s，均未达 70 ℃/3.5 mm/s 预警线，且两端温振同步抬升、无单端主导特征；同时水力侧已明显偏离，与纯轴承劣化的鉴别要点不符。温振异常只能作为并行待核验项，不能据此断言具体损伤或干摩擦。"
+      },
+      {
+        "failure_mode": "CAVITATION",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "MEASUREMENT",
+            "id": "min_press_in",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "8e08d677436c8237316dc11c37eaf773#c822120062942cc0e896f3832083e2d0",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [
+          {
+            "kind": "MANUAL",
+            "id": "8e08d677436c8237316dc11c37eaf773#c822120062942cc0e896f3832083e2d0",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "status": "INSUFFICIENT",
+        "explanation": "入口压力最低 0.009 MPa 低于本项目额定 0.02 MPa，存在吸入侧偏低可能，但未达 PRESS_IN_LOW 规则命中；异响描述为低沉刮擦而非汽蚀爆裂声，且缺少流量/压力离散度（CV）指标，无法确认汽蚀。"
+      },
+      {
+        "failure_mode": "SEAL_LEAK",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "MANUAL",
+            "id": "329164df28d95050fd75e8a968a245f3#b6b41dfaef65dddd13483a23f356db35",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [],
+        "status": "INSUFFICIENT",
+        "explanation": "手册将盘根压盖过紧抱轴列为\"高电流+低流量\"根因之一，但缺少填料函渗漏量、填料函温度、焦糊味等现场证据，无法确认或排除。"
+      },
+      {
+        "failure_mode": "NORMAL",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_temp_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_de",
+            "locator": "data.measurements/overall"
+          }
+        ],
+        "contradicting_refs": [
+          {
+            "kind": "THRESHOLD",
+            "id": "CURRENT_HIGH",
+            "locator": "data.threshold_flags"
+          },
+          {
+            "kind": "THRESHOLD",
+            "id": "FLOW_DEV",
+            "locator": "data.threshold_flags"
+          }
+        ],
+        "status": "INSUFFICIENT",
+        "explanation": "窗口末段流量回升至 87.42 m³/h、电流回落至 26.37 A、温振下降，但该段仍处于规则命中窗口内且根因未确认，末段回落不足以判定 NORMAL。"
+      }
+    ],
+    "evidence_sources": [
+      "DATA",
+      "MANUAL",
+      "ENGINEER_TEXT"
+    ],
+    "summary": "同一时段内电流突破 29.0 A（IAH-106 / CURRENT_HIGH，均值 30.37 A、峰值 32.17 A）与流量跌破 85 m³/h（FAL-104 / FLOW_DEV，均值 75.52 m³/h、窗口均值 80.21 m³/h）并存，符合手册定义的机电与水力失衡冲突（RULE_EVIDENCE_CONFLICT）：电功率未转化为有效水力功，而消耗在泵轴内部机械卡阻或电气侧。手册给出的机械根因为口环/叶轮流道异物卡阻与盘根压盖过紧抱轴，二者均表现为\"高电流+低流量\"，现场低沉刮擦异响方向一致但不足以定性。故首选 MOTOR_OVERLOAD（过载事实层面证据充分），具体卡阻部位与是否伴轴承劣化待拆检核验。",
+    "insufficient_evidence": false,
+    "conflicts": [],
+    "limitations": [
+      "无现场图片，视觉分析缺失，无法核验口环刮擦痕迹、填料函渗漏/冒烟、轴套发蓝等外观证据。",
+      "缺少出口压力实测值，无法按 0.290 MPa / 0.334 MPa 判据区分口环内漏与下游管网憋压。",
+      "缺少电机电流与流量、温度、振动的时间对齐原始序列，仅依赖描述性统计与规则命中，无法确认电流上升与流量下降的严格同步性。",
+      "IAH-106 / FAL-104 报警码定义来自手册引用，未与现场 SCADA 报警配置核对。",
+      "驱动端温度斜率在 15:39 前后于 -1.8~2.4 ℃/min 间大幅摆动，提示测点或采样可能不稳定，传感器与安装状态待校验；温振数值未经口径核对前不作为独立定性依据。",
+      "未提供检修记录、润滑记录、盘车与拆检结果，口环异物卡阻、盘根抱轴、轴承劣化等竞争假设均未排除。",
+      "全程未停机属运行事实，不用于推断联锁或保护逻辑状态；本系统不评估控制/联锁功能。",
+      "入口压力最低 0.009 MPa 低于本项目额定 0.02 MPa，但未命中 PRESS_IN_LOW 规则，吸入侧状态需现场复核。"
+    ],
+    "error": ""
+  },
+  "alert": {
+    "severity": "DANGER",
+    "popup_required": true,
+    "has_ai_conflict": false,
+    "alert_id": "c8421eb5e52a7356",
+    "title": "高危安全提醒：现场触发硬性红线，请立即落实防护措施",
+    "hard_triggers": [
+      "机电过载伴断流/失压危险：电机电流超额定满载并伴随流量过低或入口低压（活跃段最低平均流量 75.5 m³/h），疑似卡阻、断轴或憋压运行。",
+      "触发预警指标【CURRENT_HIGH】：电机电流超额定满载（规范第六节 IAH-106）。",
+      "触发预警指标【FLOW_DEV】：流量工况偏离额定值（规范 5.1）。"
+    ],
+    "safety_measures": [
+      "立即停机断电并实施 LOTO 挂牌上锁；在未查明过载原因前严禁强行点动或反复合闸，防止烧毁电机绕组或扭断泵轴。",
+      "执行拆解或检漏前，必须先停机断电并完成 LOTO，严密关闭泵进出口隔离阀、打开泵腔排液阀确认内部压力彻底泄放至 0 MPa。",
+      "现场处置介质泄漏或拆开压盖时须站在侧面并佩戴防护面罩与防腐蚀/隔热手套，严防残余带压介质喷溅伤人。"
+    ],
+    "handling_and_diagnosis_guide": [
+      "确认泄压与隔离后手动盘车排查叶轮口环异物卡阻及擦碰痕迹，核查出口止回阀阀瓣是否卡死，并测电机三相绕组对地绝缘电阻。",
+      "核查外冲洗管路（API Plan）流量与压力是否通畅，检查动静环密封面有无热裂、划痕；注意乙丙橡胶（EPDM）密封圈严禁涂抹矿物油润滑。"
+    ],
+    "disclaimer": "智能助理意见仅供参考，不可作为权威信源；若智能助理建议与硬性安全要求冲突，一律以硬性安全要求与现场实测为准。"
+  },
+  "session": {
+    "turn_count": 1,
+    "repair_steps": [
+      {
+        "step_id": "step-1",
+        "instruction": "首要动作仍是按冲突工况处置：立即停机、断电并执行挂牌上锁隔离，防止意外启动；在未查明过载原因前严禁强行点动或反复合闸，也严禁通过开大出口阀强拉流量，以免烧毁电机绕组或扭断泵轴。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "4a8de6fb9eb6eefe8499b3706cf53075#e37690f5294d42522ccedb10ca7a5f38",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N7",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-2",
+        "instruction": "断电挂牌后手动盘车，感受是否存在周期性卡阻点或局部发涩：若盘车有明显卡滞、需大力才能转过某角度，则机械卡阻（口环异物、盘根抱轴）成立；若盘车轻快均匀，则应转向水力与电气侧排查，并同步测量电机三相绕组对地绝缘电阻。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "4a8de6fb9eb6eefe8499b3706cf53075#e37690f5294d42522ccedb10ca7a5f38",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N8",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-3",
+        "instruction": "在完成停机断电挂牌、关闭进出口隔离阀、打开泵腔排液阀确认压力泄放至零并自然冷却后，打开泵盖检查前口环间隙与叶轮进口流道，重点寻找焊渣碎块、垫片边角料、铁丝、纤维物等异物及口环刮擦痕迹，同时测量口环间隙是否超标；拆盖时人员站在侧面并佩戴防护面罩与隔热手套。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "4a8de6fb9eb6eefe8499b3706cf53075#e37690f5294d42522ccedb10ca7a5f38",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N9",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-4",
+        "instruction": "同步检查填料密封压盖松紧与渗漏情况，确认是否被拧死抱轴；恢复运行时按每分钟 10~30 滴均匀滴水冷却调整，不得将压盖螺母拧至完全无渗漏。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "329164df28d95050fd75e8a968a245f3#b6b41dfaef65dddd13483a23f356db35",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N10",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-6",
+        "instruction": "核对出口压力与进口侧状态：确认进口阀门全开、入口压力正常（窗口最低仅 0.009 MPa，低于本项目额定 0.02 MPa，需现场复核吸入侧）、电机转向正确；出口压力均值 0.258 MPa 低于 0.290 MPa 判据，指向泵内回流而非下游憋压，若高于 0.334 MPa 则应改查管网憋压。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MEASUREMENT",
+          "id": "min_press_in",
+          "locator": "data.measurements/overall"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N11",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-7",
+        "instruction": "针对低沉刮擦异响，核查双端振动数值与机械紧固状态：基础螺栓、联轴器对中、叶轮口环与泵壳是否擦碰，以区分转子动不平衡、不对中、口环刮擦壳体或基础共振等来源。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "8e08d677436c8237316dc11c37eaf773#c822120062942cc0e896f3832083e2d0",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N12",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-5",
+        "instruction": "隔离并确认冷却后校验驱动端与非驱动端温度、振动传感器及安装状态，检查润滑油脂、轴承游隙与磨损证据，并补齐检修记录、润滑记录与现场测量数据。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N13",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-8",
+        "instruction": "末段流量回升至 87.42 m³/h、电流回落至 26.37 A 属运行工况自行回落，不能作为根因已消除的依据；须在完成上述拆检、复测温振并由责任工程师审核后，方可按现场规程决定是否恢复运行。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N14",
+        "completed": false,
+        "completed_at": ""
+      }
+    ],
+    "turns": [
+      {
+        "turn_index": 1,
+        "created_at": "2026-11-21T19:37:42",
+        "engineer_input": "午后电机运行电流持续飙升突破 29A 触发 IAH-106 过载报警，但泵出口流量却逆势跌破 85 m³/h 并报 FAL-104，泵体有低沉刮擦异响，请排查口环卡阻及过载。",
+        "checked_step_ids": [],
+        "telemetry_window": "2026-09-15T15:00:00 ~ 2026-09-15T15:40:00",
+        "added_image_ids": [],
+        "lead_in": "先落实停机断电挂牌与隔离泄压，再按\"盘车—拆盖查口环异物—查盘根抱轴—核出口压力\"的顺序逐项排除，切勿开大出口阀强拉流量。",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "kind": "OBSERVATION",
+            "claim": "现场反映午后电机电流持续飙升突破 29 A 并触发过载报警，同时泵出口流量逆势跌破 85 m³/h 并报低流量报警，泵体伴有低沉刮擦异响，这是典型的\"高电流 + 低流量\"冲突工况。",
+            "parent_ids": [],
+            "bindings": [
+              {
+                "source_id": "turn:1:engineer",
+                "target_kind": "engineer_text",
+                "target_label": "第1轮现场输入",
+                "quote_span": "电机运行电流持续飙升突破 29A 触发 IAH-106 过载报警，但泵出口流量却逆势跌破 85 m³/h 并报 FAL-104",
+                "char_start": 2,
+                "char_end": 65
+              },
+              {
+                "source_id": "alarm:IAH-106",
+                "target_kind": "alarm",
+                "target_label": "报警 IAH-106",
+                "quote_span": "ISA-5.1 报警码 IAH-106",
+                "char_start": 0,
+                "char_end": 19
+              },
+              {
+                "source_id": "alarm:FAL-104",
+                "target_kind": "alarm",
+                "target_label": "报警 FAL-104",
+                "quote_span": "ISA-5.1 报警码 FAL-104",
+                "char_start": 0,
+                "char_end": 19
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N2",
+            "kind": "OBSERVATION",
+            "claim": "监测窗口数据与描述一致：15:10~15:39 的告警段平均电流 30.37 A、峰值 32.17 A，已越过 29.0 A 满载跳闸线；同段平均流量仅 75.52 m³/h，全窗口平均 80.21 m³/h，出口压力均值降至 0.258 MPa，该段同时命中流量偏离与电流超载两条规则。",
+            "parent_ids": [
+              "N1"
+            ],
+            "bindings": [
+              {
+                "source_id": "metric:phase:1:avg_motor_current",
+                "target_kind": "measurement",
+                "target_label": "分段1 平均电机三相电流",
+                "quote_span": "平均电机三相电流: 30.37 A（分段1）",
+                "char_start": 0,
+                "char_end": 22
+              },
+              {
+                "source_id": "metric:phase:1:max_motor_current",
+                "target_kind": "measurement",
+                "target_label": "分段1 最高电机三相电流",
+                "quote_span": "最高电机三相电流: 32.17 A（分段1）",
+                "char_start": 0,
+                "char_end": 22
+              },
+              {
+                "source_id": "metric:phase:1:avg_flow",
+                "target_kind": "measurement",
+                "target_label": "分段1 平均输送流量",
+                "quote_span": "平均输送流量: 75.52 m³/h（分段1）",
+                "char_start": 0,
+                "char_end": 23
+              },
+              {
+                "source_id": "metric:phase:1:avg_press_out",
+                "target_kind": "measurement",
+                "target_label": "分段1 平均出口压力",
+                "quote_span": "平均出口压力: 0.258 MPa（分段1）",
+                "char_start": 0,
+                "char_end": 22
+              },
+              {
+                "source_id": "segment:1",
+                "target_kind": "data_segment",
+                "target_label": "分段#1 [WARNING]",
+                "quote_span": "命中规则: FLOW_DEV, CURRENT_HIGH",
+                "char_start": 64,
+                "char_end": 92
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N3",
+            "kind": "INFERENCE",
+            "claim": "电流突破额定满载而流量反而下跌，说明电机输出的电功率没有转化为有效水力功，而是消耗在泵轴内部的机械阻力上，属于机电与水力失衡冲突，不能按单一水力故障或单一电气故障定性，必须进入人工复核。",
+            "parent_ids": [
+              "N2"
+            ],
+            "bindings": [
+              {
+                "source_id": "manual:ce566894fd87a5b03c1c768aeed75121#b62309c1cbca024fa086307ec2f3b126",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.7 故障六：叶轮口环异物卡阻、盘根压死与电机过载（MOTOR_OVERLOAD 及“高电流+低流量”冲突判据） > 理解核心物理铁律与“高电流 + 低流量”极端冲突判据",
+                "quote_span": "电机运行电流突破 `Y160M2-2` 额定满载跳闸线 `29.0 A`",
+                "char_start": 195,
+                "char_end": 231
+              },
+              {
+                "source_id": "flag:CURRENT_HIGH",
+                "target_kind": "threshold_flag",
+                "target_label": "规则 CURRENT_HIGH",
+                "quote_span": "电机电流超额定满载",
+                "char_start": 25,
+                "char_end": 34
+              },
+              {
+                "source_id": "flag:FLOW_DEV",
+                "target_kind": "threshold_flag",
+                "target_label": "规则 FLOW_DEV",
+                "quote_span": "流量工况偏离额定值",
+                "char_start": 21,
+                "char_end": 30
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N4",
+            "kind": "INFERENCE",
+            "claim": "按手册对冲突工况的根因剖析，最贴合的是泵腔或叶轮口环卷入焊渣、垫片边角料、铁丝、擦拭布等硬质异物：异物卡死口环间隙使转子阻力矩成倍暴增、电流直冲 29 A 以上，同时堵塞叶轮流道过流面积使出口流量骤降，与本次\"高电流 + 低流量 + 低沉刮擦声\"的组合方向一致。",
+            "parent_ids": [
+              "N3"
+            ],
+            "bindings": [
+              {
+                "source_id": "manual:329164df28d95050fd75e8a968a245f3#b6b41dfaef65dddd13483a23f356db35",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.7 故障六：叶轮口环异物卡阻、盘根压死与电机过载（MOTOR_OVERLOAD 及“高电流+低流量”冲突判据） > 引发“高电流 + 低流量”冲突的四大根因深度剖析",
+                "quote_span": "泵腔或叶轮口环卷入硬质异物导致机械卡阻摩擦",
+                "char_start": 173,
+                "char_end": 194
+              },
+              {
+                "source_id": "manual:4a8de6fb9eb6eefe8499b3706cf53075#e37690f5294d42522ccedb10ca7a5f38",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第十篇 新手实战速查工具箱——全症状速查大表、公差力矩表、六大现场抢修复盘实录与三十大禁忌 > 10.3 常见运维与故障处置真实复盘实录（六大典型现场工单） > 复盘四：午后叶轮口环异物卡阻导致电机过载伴低流量冲突（`15:00 ~ 15:40`）",
+                "quote_span": "大电流过载与低流量并存构成典型",
+                "char_start": 325,
+                "char_end": 340
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N5",
+            "kind": "INFERENCE",
+            "claim": "另一条同样表现为\"高电流 + 低流量\"的机械根因是填料压盖被过度拧紧抱轴，干摩擦生热使阻力矩上升、转速下滑、流量暴跌；而单纯口环磨损内漏虽会造成流量萎缩，但通常不伴随电流过载，因此与本次组合的指向不同，需在拆检中一并区分。",
+            "parent_ids": [
+              "N3"
+            ],
+            "bindings": [
+              {
+                "source_id": "manual:329164df28d95050fd75e8a968a245f3#b6b41dfaef65dddd13483a23f356db35",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.7 故障六：叶轮口环异物卡阻、盘根压死与电机过载（MOTOR_OVERLOAD 及“高电流+低流量”冲突判据） > 引发“高电流 + 低流量”冲突的四大根因深度剖析",
+                "quote_span": "【工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟",
+                "char_start": null,
+                "char_end": null
+              },
+              {
+                "source_id": "manual:d07056f4fc5efaa89c1f5d2324224c91#92fcd06c5914f804595ffab126cb6294",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第八篇 叶轮口环修复、联轴器精细找正对中（双表法/激光法带算例）、管路阀门与电机联检 > 8.1 叶轮口环磨损间隙测量、更换与动平衡校正（G6.3） > 8.1.1 口环的作用与异常诱发的 SCADA 告警",
+                "quote_span": "若流量跌破 `85.0 m³/h`",
+                "char_start": 267,
+                "char_end": 284
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N6",
+            "kind": "INFERENCE",
+            "claim": "轴承侧只能列为并行候选而非定性依据：驱动端温度最高 54.1 ℃、振动峰值 3.06 mm/s，非驱动端 47.5 ℃、2.56 mm/s，均未达到 70 ℃ 预警与 3.5 mm/s 预警线；且末段温度斜率在 -1.8 至 2.4 ℃/min 间大幅摆动，提示测点或采样可能不稳定，需先校验传感器与安装状态。",
+            "parent_ids": [
+              "N2"
+            ],
+            "bindings": [
+              {
+                "source_id": "metric:overall:max_temp_de",
+                "target_kind": "measurement",
+                "target_label": "全窗口 驱动端最高轴承温度",
+                "quote_span": "驱动端最高轴承温度: 54.1 ℃（全窗口）",
+                "char_start": 0,
+                "char_end": 22
+              },
+              {
+                "source_id": "metric:overall:max_vib_de",
+                "target_kind": "measurement",
+                "target_label": "全窗口 驱动端最高振动 RMS",
+                "quote_span": "驱动端最高振动 RMS: 3.06 mm/s（全窗口）",
+                "char_start": 0,
+                "char_end": 27
+              },
+              {
+                "source_id": "manual:09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+                "target_kind": "manual_passage",
+                "target_label": "指南 自制离心泵诊断演示手册 > 驱动端轴承温振异常的排查",
+                "quote_span": "轴承温度预警为70℃、停机线为80℃；振动预警为3.5mm/s、停机线为4.5mm/s",
+                "char_start": 146,
+                "char_end": 189
+              },
+              {
+                "source_id": "metric:phase:3:slope_temp_de",
+                "target_kind": "measurement",
+                "target_label": "分段3 驱动端轴承温升斜率",
+                "quote_span": "驱动端轴承温升斜率: 2.4 ℃/min（分段3）",
+                "char_start": 0,
+                "char_end": 25
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N7",
+            "kind": "ACTION",
+            "claim": "首要动作仍是按冲突工况处置：立即停机、断电并执行挂牌上锁隔离，防止意外启动；在未查明过载原因前严禁强行点动或反复合闸，也严禁通过开大出口阀强拉流量，以免烧毁电机绕组或扭断泵轴。",
+            "parent_ids": [
+              "N3",
+              "N4"
+            ],
+            "bindings": [
+              {
+                "source_id": "step:step-1",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-1",
+                "quote_span": "立即停机并执行 LOTO 断电挂牌隔离，防止意外启动；严禁通过开大出口阀强拉流量",
+                "char_start": 20,
+                "char_end": 60
+              },
+              {
+                "source_id": "manual:4a8de6fb9eb6eefe8499b3706cf53075#e37690f5294d42522ccedb10ca7a5f38",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第十篇 新手实战速查工具箱——全症状速查大表、公差力矩表、六大现场抢修复盘实录与三十大禁忌 > 10.3 常见运维与故障处置真实复盘实录（六大典型现场工单） > 复盘四：午后叶轮口环异物卡阻导致电机过载伴低流量冲突（`15:00 ~ 15:40`）",
+                "quote_span": "严禁开大出口阀强拉流量",
+                "char_start": 432,
+                "char_end": 443
+              }
+            ],
+            "linked_step_id": "step-1"
+          },
+          {
+            "node_id": "N8",
+            "kind": "ACTION",
+            "claim": "断电挂牌后手动盘车，感受是否存在周期性卡阻点或局部发涩：若盘车有明显卡滞、需大力才能转过某角度，则机械卡阻（口环异物、盘根抱轴）成立；若盘车轻快均匀，则应转向水力与电气侧排查，并同步测量电机三相绕组对地绝缘电阻。",
+            "parent_ids": [
+              "N7"
+            ],
+            "bindings": [
+              {
+                "source_id": "step:step-2",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-2",
+                "quote_span": "停机断电挂牌后手动盘车，确认是否存在周期性卡阻点",
+                "char_start": 12,
+                "char_end": 36
+              },
+              {
+                "source_id": "manual:329164df28d95050fd75e8a968a245f3#b6b41dfaef65dddd13483a23f356db35",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.7 故障六：叶轮口环异物卡阻、盘根压死与电机过载（MOTOR_OVERLOAD 及“高电流+低流量”冲突判据） > 引发“高电流 + 低流量”冲突的四大根因深度剖析",
+                "quote_span": "造成转子转动阻力矩成倍暴增",
+                "char_start": 269,
+                "char_end": 282
+              }
+            ],
+            "linked_step_id": "step-2"
+          },
+          {
+            "node_id": "N9",
+            "kind": "ACTION",
+            "claim": "在完成停机断电挂牌、关闭进出口隔离阀、打开泵腔排液阀确认压力泄放至零并自然冷却后，打开泵盖检查前口环间隙与叶轮进口流道，重点寻找焊渣碎块、垫片边角料、铁丝、纤维物等异物及口环刮擦痕迹，同时测量口环间隙是否超标；拆盖时人员站在侧面并佩戴防护面罩与隔热手套。",
+            "parent_ids": [
+              "N8",
+              "N4"
+            ],
+            "bindings": [
+              {
+                "source_id": "step:step-3",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-3",
+                "quote_span": "放空泵腔、泄压确认后打开泵盖，检查前口环间隙与叶轮进口是否有焊渣碎块、纤维物等异物卡入",
+                "char_start": 20,
+                "char_end": 63
+              },
+              {
+                "source_id": "manual:329164df28d95050fd75e8a968a245f3#b6b41dfaef65dddd13483a23f356db35",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.7 故障六：叶轮口环异物卡阻、盘根压死与电机过载（MOTOR_OVERLOAD 及“高电流+低流量”冲突判据） > 引发“高电流 + 低流量”冲突的四大根因深度剖析",
+                "quote_span": "异物把口环间隙卡死摩擦",
+                "char_start": 257,
+                "char_end": 268
+              }
+            ],
+            "linked_step_id": "step-3"
+          },
+          {
+            "node_id": "N10",
+            "kind": "ACTION",
+            "claim": "同步检查填料密封压盖松紧与渗漏情况，确认是否被拧死抱轴；恢复运行时按每分钟 10~30 滴均匀滴水冷却调整，不得将压盖螺母拧至完全无渗漏。",
+            "parent_ids": [
+              "N5",
+              "N8"
+            ],
+            "bindings": [
+              {
+                "source_id": "step:step-4",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-4",
+                "quote_span": "检查填料密封（盘根）压盖松紧与渗漏情况，确认是否被过度拧紧抱轴",
+                "char_start": 23,
+                "char_end": 54
+              },
+              {
+                "source_id": "manual:329164df28d95050fd75e8a968a245f3#b6b41dfaef65dddd13483a23f356db35",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.7 故障六：叶轮口环异物卡阻、盘根压死与电机过载（MOTOR_OVERLOAD 及“高电流+低流量”冲突判据） > 引发“高电流 + 低流量”冲突的四大根因深度剖析",
+                "quote_span": "【工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟",
+                "char_start": null,
+                "char_end": null
+              }
+            ],
+            "linked_step_id": "step-4"
+          },
+          {
+            "node_id": "N11",
+            "kind": "ACTION",
+            "claim": "核对出口压力与进口侧状态：确认进口阀门全开、入口压力正常（窗口最低仅 0.009 MPa，低于本项目额定 0.02 MPa，需现场复核吸入侧）、电机转向正确；出口压力均值 0.258 MPa 低于 0.290 MPa 判据，指向泵内回流而非下游憋压，若高于 0.334 MPa 则应改查管网憋压。",
+            "parent_ids": [
+              "N2",
+              "N5"
+            ],
+            "bindings": [
+              {
+                "source_id": "metric:phase:1:avg_press_out",
+                "target_kind": "measurement",
+                "target_label": "分段1 平均出口压力",
+                "quote_span": "平均出口压力: 0.258 MPa（分段1）",
+                "char_start": 0,
+                "char_end": 22
+              },
+              {
+                "source_id": "metric:overall:min_press_in",
+                "target_kind": "measurement",
+                "target_label": "全窗口 最低入口压力",
+                "quote_span": "最低入口压力: 0.009 MPa（全窗口）",
+                "char_start": 0,
+                "char_end": 22
+              },
+              {
+                "source_id": "manual:c938ee87d676c04949e21d0d657a4b69#8c972be338f8b812b5f95a0e532c80c9",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析 > 3.6 故障五：叶轮口环磨损内漏与水力工况失衡（HYDRAULIC_IMBALANCE） > 典型现象组合与“内漏 vs 管网憋压”两张脸辨析",
+                "quote_span": "低流量 + 低出口压（`flow < 85 m³/h` 且 `press_out < 0.250 MPa`）",
+                "char_start": 159,
+                "char_end": 213
+              }
+            ],
+            "linked_step_id": "step-6"
+          },
+          {
+            "node_id": "N12",
+            "kind": "ACTION",
+            "claim": "针对低沉刮擦异响，核查双端振动数值与机械紧固状态：基础螺栓、联轴器对中、叶轮口环与泵壳是否擦碰，以区分转子动不平衡、不对中、口环刮擦壳体或基础共振等来源。",
+            "parent_ids": [
+              "N6",
+              "N9"
+            ],
+            "bindings": [
+              {
+                "source_id": "step:step-7",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-7",
+                "quote_span": "核查双端振动数值与机械紧固状态（基础螺栓、联轴器对中）",
+                "char_start": 12,
+                "char_end": 39
+              },
+              {
+                "source_id": "manual:8e08d677436c8237316dc11c37eaf773#c822120062942cc0e896f3832083e2d0",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.1 不用仪表的现场“望闻问切”五步感官巡检法 > 第二步：闻（用耳分辨四种典型异响）",
+                "quote_span": "【工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”",
+                "char_start": null,
+                "char_end": null
+              }
+            ],
+            "linked_step_id": "step-7"
+          },
+          {
+            "node_id": "N13",
+            "kind": "ACTION",
+            "claim": "隔离并确认冷却后校验驱动端与非驱动端温度、振动传感器及安装状态，检查润滑油脂、轴承游隙与磨损证据，并补齐检修记录、润滑记录与现场测量数据。",
+            "parent_ids": [
+              "N6"
+            ],
+            "bindings": [
+              {
+                "source_id": "step:step-5",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-5",
+                "quote_span": "核验驱动端/非驱动端温度与振动传感器及安装状态，检查润滑油脂、轴承游隙及磨损证据",
+                "char_start": 22,
+                "char_end": 62
+              },
+              {
+                "source_id": "manual:09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+                "target_kind": "manual_passage",
+                "target_label": "指南 自制离心泵诊断演示手册 > 驱动端轴承温振异常的排查",
+                "quote_span": "现场工程师应在隔离并确认冷却后核验传感器和安装状态",
+                "char_start": 226,
+                "char_end": 251
+              }
+            ],
+            "linked_step_id": "step-5"
+          },
+          {
+            "node_id": "N14",
+            "kind": "ACTION",
+            "claim": "末段流量回升至 87.42 m³/h、电流回落至 26.37 A 属运行工况自行回落，不能作为根因已消除的依据；须在完成上述拆检、复测温振并由责任工程师审核后，方可按现场规程决定是否恢复运行。",
+            "parent_ids": [
+              "N9",
+              "N13"
+            ],
+            "bindings": [
+              {
+                "source_id": "metric:phase:4:avg_flow",
+                "target_kind": "measurement",
+                "target_label": "分段4 平均输送流量",
+                "quote_span": "平均输送流量: 87.42 m³/h（分段4）",
+                "char_start": 0,
+                "char_end": 23
+              },
+              {
+                "source_id": "metric:phase:4:avg_motor_current",
+                "target_kind": "measurement",
+                "target_label": "分段4 平均电机三相电流",
+                "quote_span": "平均电机三相电流: 26.37 A（分段4）",
+                "char_start": 0,
+                "char_end": 22
+              },
+              {
+                "source_id": "step:step-8",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-8",
+                "quote_span": "恢复前不得以本次窗口末段自行回落作为根因已消除的依据",
+                "char_start": 44,
+                "char_end": 70
+              }
+            ],
+            "linked_step_id": "step-8"
+          }
+        ],
+        "assistant_reply": "先落实停机断电挂牌与隔离泄压，再按\"盘车—拆盖查口环异物—查盘根抱轴—核出口压力\"的顺序逐项排除，切勿开大出口阀强拉流量。\n现场反映午后电机电流持续飙升突破 29 A 并触发过载报警，同时泵出口流量逆势跌破 85 m³/h 并报低流量报警，泵体伴有低沉刮擦异响，这是典型的\"高电流 + 低流量\"冲突工况。\n监测窗口数据与描述一致：15:10~15:39 的告警段平均电流 30.37 A、峰值 32.17 A，已越过 29.0 A 满载跳闸线；同段平均流量仅 75.52 m³/h，全窗口平均 80.21 m³/h，出口压力均值降至 0.258 MPa，该段同时命中流量偏离与电流超载两条规则。\n电流突破额定满载而流量反而下跌，说明电机输出的电功率没有转化为有效水力功，而是消耗在泵轴内部的机械阻力上，属于机电与水力失衡冲突，不能按单一水力故障或单一电气故障定性，必须进入人工复核。\n按手册对冲突工况的根因剖析，最贴合的是泵腔或叶轮口环卷入焊渣、垫片边角料、铁丝、擦拭布等硬质异物：异物卡死口环间隙使转子阻力矩成倍暴增、电流直冲 29 A 以上，同时堵塞叶轮流道过流面积使出口流量骤降，与本次\"高电流 + 低流量 + 低沉刮擦声\"的组合方向一致。\n另一条同样表现为\"高电流 + 低流量\"的机械根因是填料压盖被过度拧紧抱轴，干摩擦生热使阻力矩上升、转速下滑、流量暴跌；而单纯口环磨损内漏虽会造成流量萎缩，但通常不伴随电流过载，因此与本次组合的指向不同，需在拆检中一并区分。\n轴承侧只能列为并行候选而非定性依据：驱动端温度最高 54.1 ℃、振动峰值 3.06 mm/s，非驱动端 47.5 ℃、2.56 mm/s，均未达到 70 ℃ 预警与 3.5 mm/s 预警线；且末段温度斜率在 -1.8 至 2.4 ℃/min 间大幅摆动，提示测点或采样可能不稳定，需先校验传感器与安装状态。\n首要动作仍是按冲突工况处置：立即停机、断电并执行挂牌上锁隔离，防止意外启动；在未查明过载原因前严禁强行点动或反复合闸，也严禁通过开大出口阀强拉流量，以免烧毁电机绕组或扭断泵轴。\n断电挂牌后手动盘车，感受是否存在周期性卡阻点或局部发涩：若盘车有明显卡滞、需大力才能转过某角度，则机械卡阻（口环异物、盘根抱轴）成立；若盘车轻快均匀，则应转向水力与电气侧排查，并同步测量电机三相绕组对地绝缘电阻。\n在完成停机断电挂牌、关闭进出口隔离阀、打开泵腔排液阀确认压力泄放至零并自然冷却后，打开泵盖检查前口环间隙与叶轮进口流道，重点寻找焊渣碎块、垫片边角料、铁丝、纤维物等异物及口环刮擦痕迹，同时测量口环间隙是否超标；拆盖时人员站在侧面并佩戴防护面罩与隔热手套。\n同步检查填料密封压盖松紧与渗漏情况，确认是否被拧死抱轴；恢复运行时按每分钟 10~30 滴均匀滴水冷却调整，不得将压盖螺母拧至完全无渗漏。\n核对出口压力与进口侧状态：确认进口阀门全开、入口压力正常（窗口最低仅 0.009 MPa，低于本项目额定 0.02 MPa，需现场复核吸入侧）、电机转向正确；出口压力均值 0.258 MPa 低于 0.290 MPa 判据，指向泵内回流而非下游憋压，若高于 0.334 MPa 则应改查管网憋压。\n针对低沉刮擦异响，核查双端振动数值与机械紧固状态：基础螺栓、联轴器对中、叶轮口环与泵壳是否擦碰，以区分转子动不平衡、不对中、口环刮擦壳体或基础共振等来源。\n隔离并确认冷却后校验驱动端与非驱动端温度、振动传感器及安装状态，检查润滑油脂、轴承游隙与磨损证据，并补齐检修记录、润滑记录与现场测量数据。\n末段流量回升至 87.42 m³/h、电流回落至 26.37 A 属运行工况自行回落，不能作为根因已消除的依据；须在完成上述拆检、复测温振并由责任工程师审核后，方可按现场规程决定是否恢复运行。",
+        "cited_refs": [
+          {
+            "kind": "ENGINEER_TEXT",
+            "id": "engineer_text",
+            "locator": "context.user_query"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "ce566894fd87a5b03c1c768aeed75121#b62309c1cbca024fa086307ec2f3b126",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "THRESHOLD",
+            "id": "CURRENT_HIGH",
+            "locator": "data.threshold_flags"
+          },
+          {
+            "kind": "THRESHOLD",
+            "id": "FLOW_DEV",
+            "locator": "data.threshold_flags"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "329164df28d95050fd75e8a968a245f3#b6b41dfaef65dddd13483a23f356db35",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "4a8de6fb9eb6eefe8499b3706cf53075#e37690f5294d42522ccedb10ca7a5f38",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "d07056f4fc5efaa89c1f5d2324224c91#92fcd06c5914f804595ffab126cb6294",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_temp_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "max_vib_de",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+          },
+          {
+            "kind": "MEASUREMENT",
+            "id": "min_press_in",
+            "locator": "data.measurements/overall"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "c938ee87d676c04949e21d0d657a4b69#8c972be338f8b812b5f95a0e532c80c9",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "8e08d677436c8237316dc11c37eaf773#c822120062942cc0e896f3832083e2d0",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "rule_review": {
+          "status": "ALIGNED",
+          "reviewer_model": "deepseek-flash",
+          "conflicts_with_hard_rules": [],
+          "flagged_node_ids": [],
+          "review_notes": [
+            "未发现硬性规则冲突，仅供现场核实后参考：回复在 N7/N8/N9 明确要求先停机断电挂牌上锁、关闭进出口隔离阀并泄压至 0 MPa 后再盘车与拆盖，且明确禁止未查明过载原因前强行点动/反复合闸、禁止开大出口阀强拉流量，符合硬性底线第 1、3 条。",
+            "轴承侧数据（驱动端 54.1 ℃/3.06 mm/s、非驱动端 47.5 ℃/2.56 mm/s）均低于 70 ℃ 预警与 3.5 mm/s 预警线，N6 将其列为并行候选而非定性依据、并提示先校验测点，与实测及手册一致；但 N6 引用“末段温度斜率 -1.8~2.4 ℃/min”仅绑定分段3 的 2.4 ℃/min 单点真值，斜率摆动结论缺少完整绑定依据，建议现场以原始趋势复核。",
+            "N11 引用入口压力 0.009 MPa 与项目额定 0.02 MPa 对比时，未说明该值仍处于 PRESS_IN_GREEN_LOW(-0.02)~GREEN_HIGH(0.05) 绿区、未触发 PRESS_IN_LOW，表述易被误读为入口低压报警；另 N9 拆盖前仅要求“自然冷却”，未给出 50 ℃ 以下的具体触碰温度门槛，建议现场按规程补充确认。"
+          ]
+        },
+        "alert_severity": "DANGER"
+      }
+    ]
+  },
+  "archive": {
+    "archived_at": "2026-11-21T19:37:45",
+    "archive_sha256": "61228992c5d300e878720500107643912d7d44bd8452f76d57c3f267db0681f6",
+    "traceability": [
+      {
+        "kind": "ENGINEER_TEXT",
+        "id": "engineer_text",
+        "locator": "context.user_query"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "FLOW_DEV",
+        "locator": "data.threshold_flags"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "CURRENT_HIGH",
+        "locator": "data.threshold_flags"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "total_points",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "phase_count",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_temp_de",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_vib_de",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_temp_nde",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_vib_nde",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "avg_flow",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "min_press_in",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "ce566894fd87a5b03c1c768aeed75121#b62309c1cbca024fa086307ec2f3b126",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "4a8de6fb9eb6eefe8499b3706cf53075#e37690f5294d42522ccedb10ca7a5f38",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "614f61c781279592f1a3577b78797686#ebb70f7246b66e07571571577ffd14a1",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "4047a46214e07828c9ad8b7a2702c99a#2883324c33c32284c2723908faf41e48",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "1114c78e3b9c46461db1b9350508088e#ae96026cbeaea7149c5b30f0ecc0247d",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "8e08d677436c8237316dc11c37eaf773#c822120062942cc0e896f3832083e2d0",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "d07056f4fc5efaa89c1f5d2324224c91#92fcd06c5914f804595ffab126cb6294",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "c938ee87d676c04949e21d0d657a4b69#8c972be338f8b812b5f95a0e532c80c9",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "d427d94f75f09813bf91cdcd816410ba#4b70cadda4e657340c842e8c8315087c",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "329164df28d95050fd75e8a968a245f3#b6b41dfaef65dddd13483a23f356db35",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "OTHER",
+        "id": "3716f1999d599bf8bf0a53e7c34c7427023508f7533b07f01a5cb31bf8ace646",
+        "locator": "SQLite diagnosis_artifacts"
+      },
+      {
+        "kind": "OTHER",
+        "id": "28bb1b6687a1a6b6915cc495249c4a3e8d93b2714fb3feb0c97b14e44347f2d2",
+        "locator": "SQLite diagnosis_artifacts"
+      },
+      {
+        "kind": "RULE",
+        "id": "alert:c8421eb5e52a7356",
+        "locator": "rules/safety_notice.py"
+      }
+    ]
+  },
+  "workflow": {
+    "schema_version": "5.0",
+    "degraded_steps": [],
+    "evidence_sources": [
+      "ENGINEER_TEXT",
+      "DATA",
+      "MANUAL"
+    ],
+    "evidence_refs": [
+      {
+        "kind": "ENGINEER_TEXT",
+        "id": "engineer_text",
+        "locator": "context.user_query"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "FLOW_DEV",
+        "locator": "data.threshold_flags"
+      },
+      {
+        "kind": "THRESHOLD",
+        "id": "CURRENT_HIGH",
+        "locator": "data.threshold_flags"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "total_points",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "phase_count",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_temp_de",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_vib_de",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_temp_nde",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "max_vib_nde",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "avg_flow",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MEASUREMENT",
+        "id": "min_press_in",
+        "locator": "data.measurements/overall"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "09570545d7d84ec16290dd4e96ce921b#9a0055d80e76c3caa9b922f697bd688a",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\demo_rag_manual.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "ce566894fd87a5b03c1c768aeed75121#b62309c1cbca024fa086307ec2f3b126",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "4a8de6fb9eb6eefe8499b3706cf53075#e37690f5294d42522ccedb10ca7a5f38",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "614f61c781279592f1a3577b78797686#ebb70f7246b66e07571571577ffd14a1",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "4047a46214e07828c9ad8b7a2702c99a#2883324c33c32284c2723908faf41e48",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "1114c78e3b9c46461db1b9350508088e#ae96026cbeaea7149c5b30f0ecc0247d",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "8e08d677436c8237316dc11c37eaf773#c822120062942cc0e896f3832083e2d0",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "d07056f4fc5efaa89c1f5d2324224c91#92fcd06c5914f804595ffab126cb6294",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "c938ee87d676c04949e21d0d657a4b69#8c972be338f8b812b5f95a0e532c80c9",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "d427d94f75f09813bf91cdcd816410ba#4b70cadda4e657340c842e8c8315087c",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "329164df28d95050fd75e8a968a245f3#b6b41dfaef65dddd13483a23f356db35",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      }
+    ],
+    "evidence_summary": "{\"engineer\": \"用户描述午后电机运行电流持续上升突破29A并触发IAH-106过载报警，同时泵出口流量下降跌破85 m³/h并报FAL-104，泵体有低沉刮擦异响，请求排查口环卡阻及过载。\", \"data_status\": \"OK\", \"flags\": [\"FLOW_DEV\", \"CURRENT_HIGH\"], \"descriptions\": [\"15:10:00~15:39:00 期间流量工况偏离额定值（FLOW_DEV）与电机电流超额定满载（CURRENT_HIGH）两条规则同时命中，该段流量均值降至 75.52 m³/h、电机电流均值升至 30.37 A（峰值 32.17 A）。\", \"驱动端温度自 15:00 起持续爬升，DEGRADING 段斜率 0.366 ℃/min，WARNING 段仍以 0.151 ℃/min 上升，全程最高达 54.1 ℃。\", \"驱动端与非驱动端温度、振动在 WARNING 段同步抬升：驱动端振动峰值 3.06 mm/s、非驱动端振动峰值 2.56 mm/s，非驱动端温度最高 47.5 ℃，均高于 DEGRADING 段水平。\", \"窗口内出现过报警码 FAL-104 与 IAH-106，与上述流量偏离、电流超载的 WARNING 段同期存在。\", \"15:39 前后状态在 NORMAL 与 WARNING 之间反复切换（15:39:05~15:39:25 NORMAL、15:39:30~15:39:35 WARNING、15:39:40 后 NORMAL），切换期间驱动端温度斜率在 -1.8~2.4 ℃/min 间大幅摆动。\", \"窗口末段（15:39:40~15:40:00）流量回升至 87.42 m³/h、电流回落至 26.37 A，温度与振动同步下降，设备恢复平稳运行，全程未发生停机。\"], \"vision\": \"无图片：未提供现场图片，跳过视觉分析\"}",
+    "issues": []
+  }
+}

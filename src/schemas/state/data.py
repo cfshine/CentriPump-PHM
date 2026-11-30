@@ -86,7 +86,7 @@ class DataState(StateModel):
     threshold_flags: list[str] = Field(default_factory=list)
     alarms: AlarmState = Field(default_factory=AlarmState)
     descriptions: list[DataDescription] = Field(default_factory=list)
-    semantic_status: Literal["PENDING", "OK", "OFFLINE", "FAILED", "SKIPPED"] = "PENDING"
+    semantic_status: Literal["PENDING", "OK", "FAILED", "SKIPPED"] = "PENDING"
     semantic_error: str = ""
 
 

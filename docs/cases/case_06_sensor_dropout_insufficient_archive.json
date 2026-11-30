@@ -1,0 +1,968 @@
+{
+  "context": {
+    "trace_id": "case_06_sensor_dropout_insufficient-f7cf770f",
+    "device_id": "PUMP-IS100-80-160-01",
+    "start_time": "2026-09-16T00:00:00",
+    "end_time": "2026-09-16T00:30:00",
+    "alarm_code": null,
+    "user_query": "SCADA 通讯中断导致上位机未采集到任何刷新时序数据，且现场巡检人员未拍摄机械密封和轴承箱照片，请给出信息不足状态下的现场复勘规程。",
+    "image_refs": [],
+    "telemetry_uri": ""
+  },
+  "engineer_text": {
+    "status": "RECORDED",
+    "text": "SCADA 通讯中断导致上位机未采集到任何刷新时序数据，且现场巡检人员未拍摄机械密封和轴承箱照片，请给出信息不足状态下的现场复勘规程。",
+    "summary": "现场存在SCADA通讯中断，上位机未采集到任何刷新时序数据；同时现场巡检人员未拍摄机械密封和轴承箱照片。用户要求给出信息不足状态下的现场复勘规程。",
+    "observations": [
+      "SCADA 通讯中断导致上位机未采集到任何刷新时序数据",
+      "现场巡检人员未拍摄机械密封和轴承箱照片"
+    ],
+    "requests": [
+      "请给出信息不足状态下的现场复勘规程"
+    ],
+    "error": ""
+  },
+  "data": {
+    "telemetry_ref": {
+      "source": "sqlite.scada_telemetry",
+      "artifact_id": "0ee5b61c4b144879ec91a3b525a73dcacace4377950424e42dc5f3206af0fb9c",
+      "trace_id": "case_06_sensor_dropout_insufficient-f7cf770f",
+      "device_id": "PUMP-IS100-80-160-01",
+      "start_time": "2026-09-16T00:00:00",
+      "end_time": "2026-09-16T00:30:00"
+    },
+    "quality": {
+      "status": "EMPTY",
+      "total_points": 0,
+      "reason": "指定时间窗口内无 SCADA 记录"
+    },
+    "measurements": [],
+    "segments": [],
+    "threshold_flags": [],
+    "alarms": {
+      "effective": [],
+      "last": [],
+      "all": []
+    },
+    "descriptions": [],
+    "semantic_status": "SKIPPED",
+    "semantic_error": ""
+  },
+  "vision": {
+    "status": "NO_IMAGE",
+    "findings": [],
+    "summary": "无图片：未提供现场图片，跳过视觉分析",
+    "failed_images": [],
+    "artifact_ids": []
+  },
+  "manual": {
+    "status": "HIT",
+    "evidences": [
+      {
+        "doc_id": "71c26cd5c9ebe9ea9164dd81327ed5de",
+        "chunk_id": "2bc1312c2e9eaf849a6be01bfdf0bc55",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.6 SCADA 通讯中断/数据缺失且无现场照片时的现场复勘规程",
+        "page": 0,
+        "quote": "### 2.6 SCADA 通讯中断/数据缺失且无现场照片时的现场复勘规程\n当车间遇到 SCADA 传感器掉线、网关通讯中断导致上位机无有效时序数据刷新（数据质量处于空数据 `EMPTY`、采集失败 `FAILED` 或采样覆盖率低于 `90%` 的 `PARTIAL` 状态），**同时**现场人员未拍摄机械密封压盖与轴承箱视油镜照片（视觉状态为无图像 `NO_IMAGE`），仅凭借零散、未经量化的口头汇报（例如“听说声音好像怪怪的”或“感觉有点发热”）上报处置时，属于典型的证据严重不足与信息真空状态。\n在此类信息真空条件下，所有巡检维修人员必须严守**“三严禁”安全门禁红线（对应 `INSUFFICIENT_DATA` 强制复勘原则）**：",
+        "score": 0.7898018658161163,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.9983764886856079
+      },
+      {
+        "doc_id": "887d4902fc48f1f9d2f0261fd1faf516",
+        "chunk_id": "6cefa628c399e6a0014d403cd82a1e0e",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.1 不用仪表的现场“望闻问切”五步感官巡检法 > 第一步：望（用眼观察外观、油位与仪表）",
+        "page": 0,
+        "quote": "1. **检查密封腔与压盖周围**：巡检人员应仔细查看机械密封压盖四周、轴套外露段、泵壳中分面及法兰接口处有无渗漏水迹、油渍、结晶颗粒或白色碱霜结垢。即使地面表面干燥，只要压盖下方或支架凹槽残留干涸白霜、盐渍或水锈流痕，即提示该处曾发生微漏或蒸汽逸散，应记录追踪。\n2. **核验轴承箱恒位油杯与视油镜**：观察稀油润滑轴承箱时，应俯身平视视油镜与恒位油杯，核验润滑油液位是否处于视油镜 **1/2 ~ 2/3** 的居中红线位置；液位过低易致油膜破裂干磨，过高则会搅油发热。同时应观察油质颜色：正常新油呈清澈淡黄或琥珀色；若润滑油乳化变白如牛奶状，提示冷却水或蒸汽窜入轴承箱；若油色发黑发臭、混有炭渣或金属闪光碎屑，提示油脂氧化变质或轴承磨损剥落，应及时取样核验并安排换油。\n3. **观察就地入口与出口压力表指针**：巡检人员应正对表盘读取入口真空压力表和出口压力表。正常运行指针应平稳微颤；若指针出现剧烈左右抖动或高频跳针，提示泵腔发生汽蚀、吸入管漏气或上游液位过低导致吸空；若指针完全卡死不动，应检查导压管是否堵塞、根部针阀是否误关或表计损坏。",
+        "score": 0.6617527604103088,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.967025637626648
+      },
+      {
+        "doc_id": "b6408a110aa4892c11eca9bd9e88a61a",
+        "chunk_id": "95de4a33e80bf4cc3fc137e0d47bc026",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第十篇 新手实战速查工具箱——全症状速查大表、公差力矩表、六大现场抢修复盘实录与三十大禁忌 > 10.3 常见运维与故障处置真实复盘实录（六大典型现场工单） > 复盘六：SCADA 通讯断连无刷新数据且未附照片的信息真空排查（`次日 00:00 ~ 00:30`）",
+        "page": 0,
+        "quote": "1. **现象与 SCADA 告警**：上位机连续 `30` 分钟无采样写入（覆盖率 `< 90%` 或 `EMPTY`），报警列表空白，且现场未拍传机封、轴承箱与压力表照片（`NO_IMAGE`），处于完全信息真空状态。\n2. **安全门禁处置态度**：命中 `RULE_EMPTY_INPUT_GUARD`，门禁输出 `INSUFFICIENT_DATA` 并强制覆盖为现场补勘清单；禁止盲目放行继续运行，亦禁止未排查前盲目拆泵。\n3. **现场排查步骤**：维修工应携**便携式红外热像仪、三轴向测振仪、钳形电流表与万用表**赴现场补测：听诊泵音并读就地压力表（核对 `0.312 / 0.020 MPa`）；热像仪测轴承端盖表面温（区分表面热像温与内部测点温口径差异）；三轴测振仪补测 DE/NDE 振动；钳形表测三相电流；补拍机封、油窗及表计照片。\n4. **实操修复动作**：确认本体参数安全可控后，用万用表配合仪表工排查变送器 `24V` 供电、`4~20 mA` 端子虚接及通讯网关掉线问题，紧固氧化端子并重启网关恢复采集。",
+        "score": 0.6541080474853516,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.9431290030479431
+      },
+      {
+        "doc_id": "dbf8c4a8b23f6999499c5606c58161b2",
+        "chunk_id": "7e5fedb47940d9bffde331b49b2eebdc",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.6 SCADA 通讯中断/数据缺失且无现场照片时的现场复勘规程",
+        "page": 0,
+        "quote": "4. **补拍标准化现场高清照片（消除 `NO_IMAGE` 盲区）**：应多角度拍摄清晰对焦照片并上传：包括**机械密封压盖与动静环周边全景及近景特写**（核实有无水迹、油渍、碱霜或滴漏）、**轴承箱恒位油杯与视油镜平视特写**（确认 1/2~2/3 油位与油色）、**泵体底座地脚螺栓与联轴器防护罩周围特写**（核实有无橡胶碎屑或裂纹）以及**就地压力表表盘与设备位号铭牌特写**。\n5. **同步排查 SCADA 信号回路与数采网关**：应协同仪表工核查温度/振动/压力变送器 24 V 直流供电、防爆接线盒进水或端子松动情况，检查 **4~20 mA 模拟量信号回路**断线及保险状态，排查数采网关通信链路，尽快将 SCADA 采样覆盖率恢复至 90% 以上。\n6. **补齐客观证据后重新提交审核裁决**：应将人工实测温振数值、就地压力电流读数、补拍高清现场照片及五步感官记录完整提交审核；仅当全部客观证据补齐且一致性校验通过后，方可由系统及责任工程师依法依规作出放行维持运行（`PASS`）、人工跟踪复核（`MANUAL_REVIEW`）或强制紧急停机隔离（`BLOCK`）的最终裁决。",
+        "score": 0.6167734861373901,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.8792707920074463
+      },
+      {
+        "doc_id": "4330fa3da6953c5c3452fd9ad08ca0d5",
+        "chunk_id": "ff11768aab1d34852f81bc30dffe641a",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.4 正常稳定运行工况的例行巡检基线与放行核验标准",
+        "page": 0,
+        "quote": "- **核对油位油质**：应目视确认轴承箱恒位油杯与视油镜油位处于 **1/2 ~ 2/3** 居中红线位置，油液清澈无乳化变白或发黑浑浊。\n- **确认密封无连续滴漏**：应核验机械密封压盖周围干燥洁净、无连续滴漏或喷雾、无新结碱霜（采用传统盘根填料密封的泵位应核验滴水成滴不成线且冲洗水畅通）。\n- **核对表计与记录基线台账**：应核对就地机械表与 SCADA 示数一致、紧固件完好，将本班实测流量、进出口压力、DE/NDE 温振、电流及油位密封状态完整写入巡检基线台账，经评估无冲突后按常规周期予以**放行维持正常连续运转（`PASS`）**，按计划落实定期例行保养。\n- **严禁无依据盲目拆机或误停主干供水**：当机组全部指标与现场外观均符合上述正常稳定运行工况基线时，**严禁在无客观故障依据下随意申请停机、严禁违规拆解机械密封或轴承箱、禁止擅自关调工艺阀门或误停主干供水与核心循环管线**，以免人为破坏设备原有装配精度或引发生产工艺中断。",
+        "score": 0.632260262966156,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.8704883456230164
+      },
+      {
+        "doc_id": "4d7417e5dba2afc10186daf5a993b13d",
+        "chunk_id": "3dbf19ee8a3fe7e2f9acd50d4a7f554f",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读",
+        "page": 0,
+        "quote": "## 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读\n对于刚进厂、没有流体机械基础的初级维修工而言，面对运行中的离心泵和监控室密密麻麻的数据曲线，最容易遇到“下现场不知道看什么、回屏幕看不懂数字含义”的困境。工业离心泵的健康检查讲究“现场感官体检”与“后台数据核验”双线印证：人到泵旁时，靠眼看、耳听、口问、手测、鼻嗅五个步骤捕捉直观线索；结合 SCADA（数据采集与监控系统）的 9 大核心测点、报警代号及趋势指标对照分析，就能做到既不漏掉早期隐患，也不盲目拆机误停。本篇以主力机型 `IS100-80-160` 工业离心泵为例，系统讲解现场五步巡检规程与 SCADA 判读标准。",
+        "score": 0.6978856325149536,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.615208089351654
+      },
+      {
+        "doc_id": "c8f0cc089601a08896e9a7e9da95b7ea",
+        "chunk_id": "2739fe765b4b4443ddc50a29ce463f89",
+        "section": "工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析",
+        "page": 0,
+        "quote": "## 第三篇 零基础 3 分钟故障快速判断决策树与八大典型故障深度剖析\n本篇面向没有流体机械或机泵维修背景的一线新工人与初级维修工，依托标准型单级单吸卧式离心泵（以 `IS100-80-160` 泵型配 `Y160M2-2` 三相异步电动机为例，额定流量 `100.0 m³/h`、额定出口压力 `0.312 MPa`、额定入口压力 `0.020 MPa`、轴承额定温度 `45.0℃`、额定振动速度有效值 `1.45 mm/s`、电机额定运行电流 `22.5 A`）的 SCADA 时序监测数据与现场目视特征，建立“3 分钟极速判断决策树”，并对工业现场最常见的八大典型故障进行拆解与规范化处置说明。在现场巡检、故障初判与拆解检修过程中，操作人员应严格遵循安全门禁红线优先原则，不得凭经验跳过数据核验或强行带病运行。\n---",
+        "score": 0.6339051127433777,
+        "channel": "DENSE",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md",
+        "rerank_score": 0.20772376656532288
+      }
+    ],
+    "mechanism": "当前处于证据严重不足与信息真空状态：SCADA 传感器掉线或网关通讯中断，上位机无有效时序数据刷新（数据质量为 EMPTY、FAILED，或采样覆盖率低于 90% 的 PARTIAL），同时现场人员未拍摄机械密封压盖与轴承箱视油镜照片（视觉状态 NO_IMAGE），仅有零散、未经量化的口头汇报（如“听说声音好像怪怪的”“感觉有点发热”）。手册将此类情形定义为典型的信息真空，命中 RULE_EMPTY_INPUT_GUARD，门禁输出 INSUFFICIENT_DATA 并强制覆盖为现场补勘清单；在客观证据补齐并通过一致性校验前，不得据此判定确定性根因，也不得盲目放行继续运行或未排查前盲目拆泵。",
+    "requirements": [
+      {
+        "requirement": "严守“三严禁”安全门禁红线（对应 INSUFFICIENT_DATA 强制复勘原则），在证据不足状态下不得凭零散口头汇报作出处置结论。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "71c26cd5c9ebe9ea9164dd81327ed5de#2bc1312c2e9eaf849a6be01bfdf0bc55",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "命中 RULE_EMPTY_INPUT_GUARD 时，门禁输出 INSUFFICIENT_DATA 并强制覆盖为现场补勘清单；禁止盲目放行继续运行，亦禁止未排查前盲目拆泵。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "b6408a110aa4892c11eca9bd9e88a61a#95de4a33e80bf4cc3fc137e0d47bc026",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "补拍标准化现场高清照片以消除 NO_IMAGE 盲区：机械密封压盖与动静环周边全景及近景特写、轴承箱恒位油杯与视油镜平视特写、泵体底座地脚螺栓与联轴器防护罩周围特写、就地压力表表盘与设备位号铭牌特写。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "dbf8c4a8b23f6999499c5606c58161b2#7e5fedb47940d9bffde331b49b2eebdc",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "协同仪表工核查温度/振动/压力变送器 24 V 直流供电、防爆接线盒进水或端子松动情况，检查 4~20 mA 模拟量信号回路断线及保险状态，排查数采网关通信链路，尽快将 SCADA 采样覆盖率恢复至 90% 以上。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "dbf8c4a8b23f6999499c5606c58161b2#7e5fedb47940d9bffde331b49b2eebdc",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "应将人工实测温振数值、就地压力电流读数、补拍高清现场照片及五步感官记录完整提交审核；仅当全部客观证据补齐且一致性校验通过后，方可由系统及责任工程师作出 PASS、MANUAL_REVIEW 或 BLOCK 的最终裁决。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "dbf8c4a8b23f6999499c5606c58161b2#7e5fedb47940d9bffde331b49b2eebdc",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "目视核验轴承箱恒位油杯与视油镜油位应处于 1/2 ~ 2/3 居中红线位置，油液清澈无乳化变白或发黑浑浊；核验机械密封压盖周围干燥洁净、无连续滴漏或喷雾、无新结碱霜。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "4330fa3da6953c5c3452fd9ad08ca0d5#ff11768aab1d34852f81bc30dffe641a",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "检查密封腔与压盖周围有无渗漏水迹、油渍、结晶颗粒或白色碱霜结垢；即使地面干燥，压盖下方或支架凹槽残留干涸白霜、盐渍或水锈流痕也应记录追踪。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "正对表盘读取入口真空压力表与出口压力表：指针应平稳微颤；剧烈左右抖动或高频跳针提示汽蚀、吸入管漏气或上游液位过低吸空；指针完全卡死应检查导压管堵塞、根部针阀误关或表计损坏。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "requirement": "在全部指标与现场外观均符合正常稳定运行基线时，严禁无客观故障依据随意申请停机、严禁违规拆解机械密封或轴承箱、禁止擅自关调工艺阀门或误停主干供水与核心循环管线。",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "4330fa3da6953c5c3452fd9ad08ca0d5#ff11768aab1d34852f81bc30dffe641a",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      }
+    ],
+    "actions": [
+      {
+        "action": "按门禁要求将本次处置强制转为现场补勘清单，暂不作出放行或拆泵决定，待客观证据补齐后重新提交审核裁决。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "b6408a110aa4892c11eca9bd9e88a61a#95de4a33e80bf4cc3fc137e0d47bc026",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "携便携式红外热像仪、三轴向测振仪、钳形电流表与万用表赴现场补测：听诊泵音并读就地压力表（核对 0.312 / 0.020 MPa）；热像仪测轴承端盖表面温（注意区分表面热像温与内部测点温口径差异）；三轴测振仪补测 DE/NDE 振动；钳形表测三相电流。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "b6408a110aa4892c11eca9bd9e88a61a#95de4a33e80bf4cc3fc137e0d47bc026",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "多角度补拍并上传清晰对焦照片：机械密封压盖与动静环周边全景及近景特写、轴承箱恒位油杯与视油镜平视特写、泵体底座地脚螺栓与联轴器防护罩周围特写、就地压力表表盘与设备位号铭牌特写。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "dbf8c4a8b23f6999499c5606c58161b2#7e5fedb47940d9bffde331b49b2eebdc",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "协同仪表工排查变送器 24 V 供电、4~20 mA 端子虚接、防爆接线盒进水及通讯网关掉线问题，紧固氧化端子并重启网关恢复采集，尽快将采样覆盖率恢复至 90% 以上。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "b6408a110aa4892c11eca9bd9e88a61a#95de4a33e80bf4cc3fc137e0d47bc026",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "按五步感官巡检法补做现场检查：查看密封腔与压盖周围渗漏、油渍、碱霜痕迹；平视核验视油镜与恒位油杯油位（1/2 ~ 2/3）及油色；正对读取入口真空压力表与出口压力表指针状态。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "将人工实测温振数值、就地压力电流读数、补拍高清照片及五步感官记录完整提交审核，经一致性校验通过后再由系统及责任工程师作出 PASS / MANUAL_REVIEW / BLOCK 裁决。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "dbf8c4a8b23f6999499c5606c58161b2#7e5fedb47940d9bffde331b49b2eebdc",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      },
+      {
+        "action": "在证据未补齐前，不得以口头传闻为依据申请停机或拆解机械密封、轴承箱，也不得擅自关调工艺阀门或误停主干供水与核心循环管线。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "4330fa3da6953c5c3452fd9ad08ca0d5#ff11768aab1d34852f81bc30dffe641a",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      }
+    ],
+    "error": "",
+    "query": "{\"engineer\": \"现场存在SCADA通讯中断，上位机未采集到任何刷新时序数据；同时现场巡检人员未拍摄机械密封和轴承箱照片。用户要求给出信息不足状态下的现场复勘规程。\", \"data_status\": \"EMPTY\", \"flags\": [], \"descriptions\": [], \"vision\": \"无图片：未提供现场图片，跳过视觉分析\"}",
+    "sub_questions": [
+      "SCADA 通讯中断、上位机未采集到刷新时序数据时，现场应如何排查通讯链路与恢复数据采集？",
+      "现场信息不足（缺少运行参数与测点数据）时，离心泵组的现场复勘规程包括哪些检查项目与执行顺序？",
+      "现场复勘时机械密封与轴承箱的检查要点、拍照取证要求与记录内容是什么？"
+    ],
+    "refused_queries": [],
+    "retrieval_rounds": 1,
+    "reranked": true,
+    "reviewed": false,
+    "degraded": false,
+    "generation_status": "OK",
+    "embedding_model": "BAAI/bge-small-zh-v1.5",
+    "reranker_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "retrieval_artifact_id": "3fb1782e4edc04410da80a55790d9dd53e6556a22a988abdd61e7af3173bf35f"
+  },
+  "reasoning": {
+    "proposal": {
+      "failure_mode": "INSUFFICIENT_EVIDENCE",
+      "confidence": "HIGH",
+      "support_refs": [
+        {
+          "kind": "ENGINEER_TEXT",
+          "id": "engineer_text",
+          "locator": "context.user_query"
+        },
+        {
+          "kind": "MANUAL",
+          "id": "71c26cd5c9ebe9ea9164dd81327ed5de#2bc1312c2e9eaf849a6be01bfdf0bc55",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        {
+          "kind": "MANUAL",
+          "id": "b6408a110aa4892c11eca9bd9e88a61a#95de4a33e80bf4cc3fc137e0d47bc026",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        {
+          "kind": "MANUAL",
+          "id": "dbf8c4a8b23f6999499c5606c58161b2#7e5fedb47940d9bffde331b49b2eebdc",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        }
+      ],
+      "explanation": "数据质量为 EMPTY、无任何时序测点，视觉为 NO_IMAGE，仅有未经量化的口头传闻，属于手册定义的典型信息真空。既无可用测量支撑任何具体损伤模式（轴承劣化、汽蚀、密封泄漏、电机过载、水力失衡均无法证实或排除），也无可用测量支撑 NORMAL 判断。因此首选结论为证据不足，需按补勘清单补齐客观证据后重新提交审核。"
+    },
+    "hypotheses": [
+      {
+        "failure_mode": "INSUFFICIENT_EVIDENCE",
+        "confidence": "HIGH",
+        "support_refs": [
+          {
+            "kind": "ENGINEER_TEXT",
+            "id": "engineer_text",
+            "locator": "context.user_query"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "71c26cd5c9ebe9ea9164dd81327ed5de#2bc1312c2e9eaf849a6be01bfdf0bc55",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "b6408a110aa4892c11eca9bd9e88a61a#95de4a33e80bf4cc3fc137e0d47bc026",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [],
+        "status": "SUPPORTED",
+        "explanation": "SCADA 无刷新数据（EMPTY）+ 无现场照片（NO_IMAGE）+ 仅口头传闻，客观证据为零，无法归因到任何具体故障模式。"
+      },
+      {
+        "failure_mode": "NORMAL",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "MANUAL",
+            "id": "4330fa3da6953c5c3452fd9ad08ca0d5#ff11768aab1d34852f81bc30dffe641a",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [
+          {
+            "kind": "ENGINEER_TEXT",
+            "id": "engineer_text",
+            "locator": "context.user_query"
+          }
+        ],
+        "status": "INSUFFICIENT",
+        "explanation": "手册要求以实测流量、进出口压力、DE/NDE 温振、电流及油位密封状态写入基线台账后方可放行；当前无任何可用测量与照片，正常判断同样需要可用测量，故不能判定 NORMAL。"
+      },
+      {
+        "failure_mode": "BEARING_DEGRADATION",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "MANUAL",
+            "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [],
+        "status": "INSUFFICIENT",
+        "explanation": "口头“感觉有点发热”未经量化，且无轴承测点温度、振动数据与视油镜照片；温振异常不能直接证明具体损伤或干摩擦，仅作为待核验的候选模式。"
+      },
+      {
+        "failure_mode": "CAVITATION",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "MANUAL",
+            "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [],
+        "status": "INSUFFICIENT",
+        "explanation": "口头“声音好像怪怪的”未经量化，无入口压力读数、无流量/压力离散度数据、无表计照片，无法核验汽蚀。"
+      },
+      {
+        "failure_mode": "SEAL_LEAK",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "MANUAL",
+            "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [],
+        "status": "INSUFFICIENT",
+        "explanation": "未拍摄机械密封压盖照片，无渗漏、油渍、碱霜的目视记录，密封泄漏无法证实也无法排除。"
+      },
+      {
+        "failure_mode": "MOTOR_OVERLOAD",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "MANUAL",
+            "id": "b6408a110aa4892c11eca9bd9e88a61a#95de4a33e80bf4cc3fc137e0d47bc026",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [],
+        "status": "INSUFFICIENT",
+        "explanation": "无电流测点数据，也未用钳形电流表补测三相电流，过载假设缺乏证据。"
+      },
+      {
+        "failure_mode": "HYDRAULIC_IMBALANCE",
+        "confidence": "LOW",
+        "support_refs": [
+          {
+            "kind": "MANUAL",
+            "id": "c8f0cc089601a08896e9a7e9da95b7ea#2739fe765b4b4443ddc50a29ce463f89",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "contradicting_refs": [],
+        "status": "INSUFFICIENT",
+        "explanation": "无流量、进出口压力实测值，无法与额定值 100.0 m³/h、0.312/0.020 MPa 比对，水力失衡无法评估。"
+      }
+    ],
+    "evidence_sources": [
+      "MANUAL",
+      "ENGINEER_TEXT"
+    ],
+    "summary": "数据质量为 EMPTY、无任何时序测点，视觉为 NO_IMAGE，仅有未经量化的口头传闻，属于手册定义的典型信息真空。既无可用测量支撑任何具体损伤模式（轴承劣化、汽蚀、密封泄漏、电机过载、水力失衡均无法证实或排除），也无可用测量支撑 NORMAL 判断。因此首选结论为证据不足，需按补勘清单补齐客观证据后重新提交审核。",
+    "insufficient_evidence": true,
+    "conflicts": [],
+    "limitations": [
+      "SCADA 通讯中断，上位机无任何刷新时序数据（data_status=EMPTY），全部 9 类测点（流量、进出口压力、DE/NDE 温度与振动、电流等）均不可用，无法与 project_thresholds 比对。",
+      "视觉状态为 NO_IMAGE，未提供机械密封压盖、轴承箱视油镜、就地压力表及设备铭牌照片，目视证据为零。",
+      "仅有未经量化的口头传闻（“声音好像怪怪的”“感觉有点发热”），不构成可核验证据；温振类传闻不能直接证明具体损伤或干摩擦。",
+      "通讯中断原因未定：变送器 24 V 供电、4~20 mA 回路端子虚接、防爆接线盒进水、网关掉线等竞争原因均未排查，不能据此推断设备本体状态。",
+      "无报警码与报警列表内容，规则目录中的告警项均未触发或无法确认。",
+      "未提供停机/运行状态与工艺工况（流量需求、上游液位）信息，无法判断当前是否处于可补测状态。",
+      "各竞争故障模式（轴承劣化、汽蚀、密封泄漏、电机过载、水力失衡）均未被排除，也均未被证实。"
+    ],
+    "error": ""
+  },
+  "alert": {
+    "severity": "NOTICE",
+    "popup_required": false,
+    "has_ai_conflict": false,
+    "alert_id": "15482b2b61aef2e4",
+    "title": "安全操作注意事项",
+    "hard_triggers": [
+      "本次问答或操作涉及设备解体、密封或转动部件拆检，作业前须落实物理隔离与安全措施。"
+    ],
+    "safety_measures": [
+      "执行拆解或检漏前，必须先停机断电并完成 LOTO，严密关闭泵进出口隔离阀、打开泵腔排液阀确认内部压力彻底泄放至 0 MPa。",
+      "现场处置介质泄漏或拆开压盖时须站在侧面并佩戴防护面罩与防腐蚀/隔热手套，严防残余带压介质喷溅伤人。"
+    ],
+    "handling_and_diagnosis_guide": [
+      "核查外冲洗管路（API Plan）流量与压力是否通畅，检查动静环密封面有无热裂、划痕；注意乙丙橡胶（EPDM）密封圈严禁涂抹矿物油润滑。"
+    ],
+    "disclaimer": "智能助理意见仅供参考，不可作为权威信源；若智能助理建议与硬性安全要求冲突，一律以硬性安全要求与现场实测为准。"
+  },
+  "session": {
+    "turn_count": 1,
+    "repair_steps": [
+      {
+        "step_id": "step-1",
+        "instruction": "处置定性：本次工单按门禁要求强制转为现场补勘清单，在客观证据补齐并通过一致性校验前，不作出放行继续运行或拆泵检修的决定，也不得以口头传闻为依据申请停机、拆解机械密封或轴承箱。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "b6408a110aa4892c11eca9bd9e88a61a#95de4a33e80bf4cc3fc137e0d47bc026",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N3",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-2",
+        "instruction": "补测数据：携便携式红外热像仪、三轴向测振仪、钳形电流表与万用表到泵旁，听诊泵体与轴承部位声音，正对读取就地入口真空表与出口压力表并与额定出口压力 0.312 MPa、额定入口压力 0.020 MPa 对照；用热像仪测轴承端盖表面温度（注意表面热像温与内部测点温口径不同，不可直接与轴承额定温度 45.0℃ 比对）；用三轴测振仪补测驱动端与非驱动端振动速度有效值；用钳形表测三相电流并与电机额定电流 22.5 A 对照。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "b6408a110aa4892c11eca9bd9e88a61a#95de4a33e80bf4cc3fc137e0d47bc026",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N4",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-3",
+        "instruction": "补拍图像：多角度拍摄并上传清晰对焦照片，至少包含机械密封压盖与动静环周边全景及近景特写、轴承箱恒位油杯与视油镜平视特写、泵体底座地脚螺栓与联轴器防护罩周围特写、就地压力表表盘与设备位号铭牌特写，以消除无图像盲区。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "dbf8c4a8b23f6999499c5606c58161b2#7e5fedb47940d9bffde331b49b2eebdc",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N5",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-5",
+        "instruction": "感官巡检：按望闻问切五步法补做现场检查——查看机械密封压盖四周、轴套外露段、泵壳中分面与法兰接口有无渗漏水迹、油渍、结晶颗粒或白色碱霜，即使地面干燥也要留意压盖下方与支架凹槽残留的干涸白霜、盐渍或水锈流痕并记录追踪；俯身平视视油镜与恒位油杯，确认油位在 1/2 至 2/3 之间、油液清澈无乳化变白或发黑浑浊；正对表盘读取入口真空表与出口压力表，指针应平稳微颤，剧烈抖动或跳针提示汽蚀、吸入管漏气或上游液位过低，指针卡死则查导压管堵塞、根部针阀误关或表计损坏。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N6",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-4",
+        "instruction": "恢复采集：协同仪表工排查温度、振动、压力变送器的 24 V 直流供电是否正常、4~20 mA 模拟量回路端子有无虚接氧化、防爆接线盒是否进水受潮、信号保险是否熔断，并检查数采网关通讯链路与掉线原因，紧固氧化端子、重启网关，尽快把采样覆盖率恢复到 90% 以上，使上位机重新具备可判读的时序数据。",
+        "priority": "HIGH",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "b6408a110aa4892c11eca9bd9e88a61a#95de4a33e80bf4cc3fc137e0d47bc026",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N7",
+        "completed": false,
+        "completed_at": ""
+      },
+      {
+        "step_id": "step-6",
+        "instruction": "闭环提交：将人工实测的温振数值、就地压力与三相电流读数、补拍高清照片及五步感官巡检记录一并提交审核，经一致性校验通过后，再由系统与责任工程师作出放行、人工复核或阻断的最终裁决；若补测中发现密封连续滴漏、油位低于下限、振动或电流明显偏离额定值等异常，应立即升级上报并按硬性安全要求先停机断电挂牌、关闭进出口隔离阀、打开泵腔排液阀泄压至零并自然冷却后再安排拆检。",
+        "priority": "MEDIUM",
+        "source_ref": {
+          "kind": "MANUAL",
+          "id": "dbf8c4a8b23f6999499c5606c58161b2#7e5fedb47940d9bffde331b49b2eebdc",
+          "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+        },
+        "origin_turn_index": 1,
+        "origin_node_id": "N8",
+        "completed": false,
+        "completed_at": ""
+      }
+    ],
+    "turns": [
+      {
+        "turn_index": 1,
+        "created_at": "2026-11-21T19:39:38",
+        "engineer_input": "SCADA 通讯中断导致上位机未采集到任何刷新时序数据，且现场巡检人员未拍摄机械密封和轴承箱照片，请给出信息不足状态下的现场复勘规程。",
+        "checked_step_ids": [],
+        "telemetry_window": "2026-09-16T00:00:00 ~ 2026-09-16T00:30:00",
+        "added_image_ids": [],
+        "lead_in": "当前属于数据与图像双缺失的信息真空状态，本轮不给出确定性根因，也不放行或拆泵，请按以下现场复勘清单逐项补齐客观证据后再提交审核。",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "kind": "OBSERVATION",
+            "claim": "本轮现场反馈：上位机侧连续半小时没有任何刷新时序数据写入，报警列表无有效条目，同时巡检人员未拍摄机械密封压盖与轴承箱视油镜照片，属于数据与图像双缺失的信息真空状态。",
+            "parent_ids": [],
+            "bindings": [
+              {
+                "source_id": "turn:1:engineer",
+                "target_kind": "engineer_text",
+                "target_label": "第1轮现场输入",
+                "quote_span": "SCADA 通讯中断导致上位机未采集到任何刷新时序数据，且现场巡检人员未拍摄机械密封和轴承箱照片",
+                "char_start": 0,
+                "char_end": 48
+              },
+              {
+                "source_id": "manual:b6408a110aa4892c11eca9bd9e88a61a#95de4a33e80bf4cc3fc137e0d47bc026",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第十篇 新手实战速查工具箱——全症状速查大表、公差力矩表、六大现场抢修复盘实录与三十大禁忌 > 10.3 常见运维与故障处置真实复盘实录（六大典型现场工单） > 复盘六：SCADA 通讯断连无刷新数据且未附照片的信息真空排查（`次日 00:00 ~ 00:30`）",
+                "quote_span": "上位机连续 `30` 分钟无采样写入（覆盖率 `< 90%` 或 `EMPTY`），报警列表空白，且现场未拍传机封、轴承箱与压力表照片（`NO_IMAGE`）",
+                "char_start": 201,
+                "char_end": 280
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N2",
+            "kind": "INFERENCE",
+            "claim": "在无任何测点数据、无照片、仅有未经量化口头传闻的条件下，轴承劣化、汽蚀、密封泄漏、电机过载、水力失衡等竞争性故障模式既无法证实也无法排除，因此本轮不能给出确定性根因，也不能判定设备可正常放行，只能按证据不足处理并转为现场补勘。",
+            "parent_ids": [
+              "N1"
+            ],
+            "bindings": [
+              {
+                "source_id": "manual:71c26cd5c9ebe9ea9164dd81327ed5de#2bc1312c2e9eaf849a6be01bfdf0bc55",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.6 SCADA 通讯中断/数据缺失且无现场照片时的现场复勘规程",
+                "quote_span": "仅凭借零散、未经量化的口头汇报",
+                "char_start": 309,
+                "char_end": 324
+              },
+              {
+                "source_id": "manual:b6408a110aa4892c11eca9bd9e88a61a#95de4a33e80bf4cc3fc137e0d47bc026",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第十篇 新手实战速查工具箱——全症状速查大表、公差力矩表、六大现场抢修复盘实录与三十大禁忌 > 10.3 常见运维与故障处置真实复盘实录（六大典型现场工单） > 复盘六：SCADA 通讯断连无刷新数据且未附照片的信息真空排查（`次日 00:00 ~ 00:30`）",
+                "quote_span": "命中 `RULE_EMPTY_INPUT_GUARD`",
+                "char_start": 309,
+                "char_end": 336
+              }
+            ],
+            "linked_step_id": ""
+          },
+          {
+            "node_id": "N3",
+            "kind": "ACTION",
+            "claim": "处置定性：本次工单按门禁要求强制转为现场补勘清单，在客观证据补齐并通过一致性校验前，不作出放行继续运行或拆泵检修的决定，也不得以口头传闻为依据申请停机、拆解机械密封或轴承箱。",
+            "parent_ids": [
+              "N2"
+            ],
+            "bindings": [
+              {
+                "source_id": "manual:b6408a110aa4892c11eca9bd9e88a61a#95de4a33e80bf4cc3fc137e0d47bc026",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第十篇 新手实战速查工具箱——全症状速查大表、公差力矩表、六大现场抢修复盘实录与三十大禁忌 > 10.3 常见运维与故障处置真实复盘实录（六大典型现场工单） > 复盘六：SCADA 通讯断连无刷新数据且未附照片的信息真空排查（`次日 00:00 ~ 00:30`）",
+                "quote_span": "强制覆盖为现场补勘清单",
+                "char_start": 363,
+                "char_end": 374
+              },
+              {
+                "source_id": "step:step-1",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-1",
+                "quote_span": "暂不作出放行或拆泵决定",
+                "char_start": 33,
+                "char_end": 44
+              }
+            ],
+            "linked_step_id": "step-1"
+          },
+          {
+            "node_id": "N4",
+            "kind": "ACTION",
+            "claim": "补测数据：携便携式红外热像仪、三轴向测振仪、钳形电流表与万用表到泵旁，听诊泵体与轴承部位声音，正对读取就地入口真空表与出口压力表并与额定出口压力 0.312 MPa、额定入口压力 0.020 MPa 对照；用热像仪测轴承端盖表面温度（注意表面热像温与内部测点温口径不同，不可直接与轴承额定温度 45.0℃ 比对）；用三轴测振仪补测驱动端与非驱动端振动速度有效值；用钳形表测三相电流并与电机额定电流 22.5 A 对照。",
+            "parent_ids": [
+              "N3"
+            ],
+            "bindings": [
+              {
+                "source_id": "step:step-2",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-2",
+                "quote_span": "携便携式红外热像仪、三轴向测振仪、钳形电流表与万用表赴现场补测",
+                "char_start": 12,
+                "char_end": 43
+              },
+              {
+                "source_id": "step:step-2",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-2",
+                "quote_span": "核对 0.312 / 0.020 MPa",
+                "char_start": 56,
+                "char_end": 76
+              }
+            ],
+            "linked_step_id": "step-2"
+          },
+          {
+            "node_id": "N5",
+            "kind": "ACTION",
+            "claim": "补拍图像：多角度拍摄并上传清晰对焦照片，至少包含机械密封压盖与动静环周边全景及近景特写、轴承箱恒位油杯与视油镜平视特写、泵体底座地脚螺栓与联轴器防护罩周围特写、就地压力表表盘与设备位号铭牌特写，以消除无图像盲区。",
+            "parent_ids": [
+              "N3"
+            ],
+            "bindings": [
+              {
+                "source_id": "manual:dbf8c4a8b23f6999499c5606c58161b2#7e5fedb47940d9bffde331b49b2eebdc",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.6 SCADA 通讯中断/数据缺失且无现场照片时的现场复勘规程",
+                "quote_span": "机械密封压盖与动静环周边全景及近景特写",
+                "char_start": 176,
+                "char_end": 195
+              },
+              {
+                "source_id": "manual:dbf8c4a8b23f6999499c5606c58161b2#7e5fedb47940d9bffde331b49b2eebdc",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.6 SCADA 通讯中断/数据缺失且无现场照片时的现场复勘规程",
+                "quote_span": "轴承箱恒位油杯与视油镜平视特写",
+                "char_start": 217,
+                "char_end": 232
+              },
+              {
+                "source_id": "manual:dbf8c4a8b23f6999499c5606c58161b2#7e5fedb47940d9bffde331b49b2eebdc",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.6 SCADA 通讯中断/数据缺失且无现场照片时的现场复勘规程",
+                "quote_span": "就地压力表表盘与设备位号铭牌特写",
+                "char_start": 293,
+                "char_end": 309
+              }
+            ],
+            "linked_step_id": "step-3"
+          },
+          {
+            "node_id": "N6",
+            "kind": "ACTION",
+            "claim": "感官巡检：按望闻问切五步法补做现场检查——查看机械密封压盖四周、轴套外露段、泵壳中分面与法兰接口有无渗漏水迹、油渍、结晶颗粒或白色碱霜，即使地面干燥也要留意压盖下方与支架凹槽残留的干涸白霜、盐渍或水锈流痕并记录追踪；俯身平视视油镜与恒位油杯，确认油位在 1/2 至 2/3 之间、油液清澈无乳化变白或发黑浑浊；正对表盘读取入口真空表与出口压力表，指针应平稳微颤，剧烈抖动或跳针提示汽蚀、吸入管漏气或上游液位过低，指针卡死则查导压管堵塞、根部针阀误关或表计损坏。",
+            "parent_ids": [
+              "N3"
+            ],
+            "bindings": [
+              {
+                "source_id": "step:step-5",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-5",
+                "quote_span": "查看密封腔与压盖周围渗漏、油渍、碱霜痕迹",
+                "char_start": 27,
+                "char_end": 47
+              },
+              {
+                "source_id": "manual:4330fa3da6953c5c3452fd9ad08ca0d5#ff11768aab1d34852f81bc30dffe641a",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.4 正常稳定运行工况的例行巡检基线与放行核验标准",
+                "quote_span": "油位处于 **1/2 ~ 2/3** 居中红线位置",
+                "char_start": 141,
+                "char_end": 166
+              },
+              {
+                "source_id": "manual:887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.1 不用仪表的现场“望闻问切”五步感官巡检法 > 第一步：望（用眼观察外观、油位与仪表）",
+                "quote_span": "压盖下方或支架凹槽残留干涸白霜、盐渍或水锈流痕",
+                "char_start": 218,
+                "char_end": 241
+              }
+            ],
+            "linked_step_id": "step-5"
+          },
+          {
+            "node_id": "N7",
+            "kind": "ACTION",
+            "claim": "恢复采集：协同仪表工排查温度、振动、压力变送器的 24 V 直流供电是否正常、4~20 mA 模拟量回路端子有无虚接氧化、防爆接线盒是否进水受潮、信号保险是否熔断，并检查数采网关通讯链路与掉线原因，紧固氧化端子、重启网关，尽快把采样覆盖率恢复到 90% 以上，使上位机重新具备可判读的时序数据。",
+            "parent_ids": [
+              "N4",
+              "N5"
+            ],
+            "bindings": [
+              {
+                "source_id": "step:step-4",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-4",
+                "quote_span": "协同仪表工排查变送器 24 V 供电、4~20 mA 端子虚接、防爆接线盒进水及通讯网关掉线问题",
+                "char_start": 12,
+                "char_end": 60
+              },
+              {
+                "source_id": "manual:dbf8c4a8b23f6999499c5606c58161b2#7e5fedb47940d9bffde331b49b2eebdc",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.6 SCADA 通讯中断/数据缺失且无现场照片时的现场复勘规程",
+                "quote_span": "尽快将 SCADA 采样覆盖率恢复至 90% 以上",
+                "char_start": 427,
+                "char_end": 452
+              }
+            ],
+            "linked_step_id": "step-4"
+          },
+          {
+            "node_id": "N8",
+            "kind": "ACTION",
+            "claim": "闭环提交：将人工实测的温振数值、就地压力与三相电流读数、补拍高清照片及五步感官巡检记录一并提交审核，经一致性校验通过后，再由系统与责任工程师作出放行、人工复核或阻断的最终裁决；若补测中发现密封连续滴漏、油位低于下限、振动或电流明显偏离额定值等异常，应立即升级上报并按硬性安全要求先停机断电挂牌、关闭进出口隔离阀、打开泵腔排液阀泄压至零并自然冷却后再安排拆检。",
+            "parent_ids": [
+              "N6",
+              "N7"
+            ],
+            "bindings": [
+              {
+                "source_id": "step:step-6",
+                "target_kind": "repair_step",
+                "target_label": "步骤 step-6",
+                "quote_span": "完整提交审核，经一致性校验通过后再由系统及责任工程师作出 PASS / MANUAL_REVIEW / BLOCK 裁决",
+                "char_start": 44,
+                "char_end": 104
+              },
+              {
+                "source_id": "manual:dbf8c4a8b23f6999499c5606c58161b2#7e5fedb47940d9bffde331b49b2eebdc",
+                "target_kind": "manual_passage",
+                "target_label": "指南 工业离心泵原理、故障快速判断与标准化维修指南（IS100-80-160 零基础实操手册） > 第二篇 现场“望闻问切”五步巡检法与 SCADA 监控指标零基础判读 > 2.6 SCADA 通讯中断/数据缺失且无现场照片时的现场复勘规程",
+                "quote_span": "仅当全部客观证据补齐且一致性校验通过后",
+                "char_start": 519,
+                "char_end": 538
+              }
+            ],
+            "linked_step_id": "step-6"
+          }
+        ],
+        "assistant_reply": "当前属于数据与图像双缺失的信息真空状态，本轮不给出确定性根因，也不放行或拆泵，请按以下现场复勘清单逐项补齐客观证据后再提交审核。\n本轮现场反馈：上位机侧连续半小时没有任何刷新时序数据写入，报警列表无有效条目，同时巡检人员未拍摄机械密封压盖与轴承箱视油镜照片，属于数据与图像双缺失的信息真空状态。\n在无任何测点数据、无照片、仅有未经量化口头传闻的条件下，轴承劣化、汽蚀、密封泄漏、电机过载、水力失衡等竞争性故障模式既无法证实也无法排除，因此本轮不能给出确定性根因，也不能判定设备可正常放行，只能按证据不足处理并转为现场补勘。\n处置定性：本次工单按门禁要求强制转为现场补勘清单，在客观证据补齐并通过一致性校验前，不作出放行继续运行或拆泵检修的决定，也不得以口头传闻为依据申请停机、拆解机械密封或轴承箱。\n补测数据：携便携式红外热像仪、三轴向测振仪、钳形电流表与万用表到泵旁，听诊泵体与轴承部位声音，正对读取就地入口真空表与出口压力表并与额定出口压力 0.312 MPa、额定入口压力 0.020 MPa 对照；用热像仪测轴承端盖表面温度（注意表面热像温与内部测点温口径不同，不可直接与轴承额定温度 45.0℃ 比对）；用三轴测振仪补测驱动端与非驱动端振动速度有效值；用钳形表测三相电流并与电机额定电流 22.5 A 对照。\n补拍图像：多角度拍摄并上传清晰对焦照片，至少包含机械密封压盖与动静环周边全景及近景特写、轴承箱恒位油杯与视油镜平视特写、泵体底座地脚螺栓与联轴器防护罩周围特写、就地压力表表盘与设备位号铭牌特写，以消除无图像盲区。\n感官巡检：按望闻问切五步法补做现场检查——查看机械密封压盖四周、轴套外露段、泵壳中分面与法兰接口有无渗漏水迹、油渍、结晶颗粒或白色碱霜，即使地面干燥也要留意压盖下方与支架凹槽残留的干涸白霜、盐渍或水锈流痕并记录追踪；俯身平视视油镜与恒位油杯，确认油位在 1/2 至 2/3 之间、油液清澈无乳化变白或发黑浑浊；正对表盘读取入口真空表与出口压力表，指针应平稳微颤，剧烈抖动或跳针提示汽蚀、吸入管漏气或上游液位过低，指针卡死则查导压管堵塞、根部针阀误关或表计损坏。\n恢复采集：协同仪表工排查温度、振动、压力变送器的 24 V 直流供电是否正常、4~20 mA 模拟量回路端子有无虚接氧化、防爆接线盒是否进水受潮、信号保险是否熔断，并检查数采网关通讯链路与掉线原因，紧固氧化端子、重启网关，尽快把采样覆盖率恢复到 90% 以上，使上位机重新具备可判读的时序数据。\n闭环提交：将人工实测的温振数值、就地压力与三相电流读数、补拍高清照片及五步感官巡检记录一并提交审核，经一致性校验通过后，再由系统与责任工程师作出放行、人工复核或阻断的最终裁决；若补测中发现密封连续滴漏、油位低于下限、振动或电流明显偏离额定值等异常，应立即升级上报并按硬性安全要求先停机断电挂牌、关闭进出口隔离阀、打开泵腔排液阀泄压至零并自然冷却后再安排拆检。",
+        "cited_refs": [
+          {
+            "kind": "ENGINEER_TEXT",
+            "id": "engineer_text",
+            "locator": "context.user_query"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "b6408a110aa4892c11eca9bd9e88a61a#95de4a33e80bf4cc3fc137e0d47bc026",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "71c26cd5c9ebe9ea9164dd81327ed5de#2bc1312c2e9eaf849a6be01bfdf0bc55",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "dbf8c4a8b23f6999499c5606c58161b2#7e5fedb47940d9bffde331b49b2eebdc",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          },
+          {
+            "kind": "MANUAL",
+            "id": "4330fa3da6953c5c3452fd9ad08ca0d5#ff11768aab1d34852f81bc30dffe641a",
+            "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+          }
+        ],
+        "rule_review": {
+          "status": "ALIGNED",
+          "reviewer_model": "deepseek-flash",
+          "conflicts_with_hard_rules": [],
+          "flagged_node_ids": [],
+          "review_notes": [
+            "未发现硬性规则冲突，仅供现场核实后参考：本轮无任何实测数据、无视觉证据，助理明确按 INSUFFICIENT_DATA 转为现场补勘，未放行运行、未建议拆泵，与门禁原则一致。",
+            "N8 已包含拆检前的停机断电挂牌 LOTO、关闭进出口隔离阀、泵腔排液泄压至 0 MPa 与自然冷却前提，符合硬性底线第 1、2 条；但未显式写明“轴承温度≥70℃预警/≥80℃停机线时须自然冷却至 50℃ 以下再触碰、严禁浇冷水激冷”，建议现场补勘时在热像测温环节同步落实该冷却等待要求。",
+            "补勘阶段涉及就地压力表、视油镜、机封压盖近距离观察与端子紧固，须提醒人员不得在运行中触碰联轴器防护罩内侧或带压紧固压盖；若补测出现密封连续滴漏、油位低于下限、振动/电流越线，应立即按停机隔离流程处置，不得以口头传闻替代实测依据。"
+          ]
+        },
+        "alert_severity": "NOTICE"
+      }
+    ]
+  },
+  "archive": {
+    "archived_at": "2026-11-21T19:39:41",
+    "archive_sha256": "3a76ea61f0bc76d05c896f25f18d0960bdae4072ee8e75a1f695db33af710eeb",
+    "traceability": [
+      {
+        "kind": "ENGINEER_TEXT",
+        "id": "engineer_text",
+        "locator": "context.user_query"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "71c26cd5c9ebe9ea9164dd81327ed5de#2bc1312c2e9eaf849a6be01bfdf0bc55",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "b6408a110aa4892c11eca9bd9e88a61a#95de4a33e80bf4cc3fc137e0d47bc026",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "dbf8c4a8b23f6999499c5606c58161b2#7e5fedb47940d9bffde331b49b2eebdc",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "4330fa3da6953c5c3452fd9ad08ca0d5#ff11768aab1d34852f81bc30dffe641a",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "4d7417e5dba2afc10186daf5a993b13d#3dbf19ee8a3fe7e2f9acd50d4a7f554f",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "c8f0cc089601a08896e9a7e9da95b7ea#2739fe765b4b4443ddc50a29ce463f89",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "OTHER",
+        "id": "0ee5b61c4b144879ec91a3b525a73dcacace4377950424e42dc5f3206af0fb9c",
+        "locator": "SQLite diagnosis_artifacts"
+      },
+      {
+        "kind": "OTHER",
+        "id": "3fb1782e4edc04410da80a55790d9dd53e6556a22a988abdd61e7af3173bf35f",
+        "locator": "SQLite diagnosis_artifacts"
+      },
+      {
+        "kind": "RULE",
+        "id": "alert:15482b2b61aef2e4",
+        "locator": "rules/safety_notice.py"
+      }
+    ]
+  },
+  "workflow": {
+    "schema_version": "5.0",
+    "degraded_steps": [],
+    "evidence_sources": [
+      "ENGINEER_TEXT",
+      "MANUAL"
+    ],
+    "evidence_refs": [
+      {
+        "kind": "ENGINEER_TEXT",
+        "id": "engineer_text",
+        "locator": "context.user_query"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "71c26cd5c9ebe9ea9164dd81327ed5de#2bc1312c2e9eaf849a6be01bfdf0bc55",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "887d4902fc48f1f9d2f0261fd1faf516#6cefa628c399e6a0014d403cd82a1e0e",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "b6408a110aa4892c11eca9bd9e88a61a#95de4a33e80bf4cc3fc137e0d47bc026",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "dbf8c4a8b23f6999499c5606c58161b2#7e5fedb47940d9bffde331b49b2eebdc",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "4330fa3da6953c5c3452fd9ad08ca0d5#ff11768aab1d34852f81bc30dffe641a",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "4d7417e5dba2afc10186daf5a993b13d#3dbf19ee8a3fe7e2f9acd50d4a7f554f",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      },
+      {
+        "kind": "MANUAL",
+        "id": "c8f0cc089601a08896e9a7e9da95b7ea#2739fe765b4b4443ddc50a29ce463f89",
+        "locator": "E:\\vscode\\CentriPump-PHM\\data\\manuals\\industrial_centrifugal_pump_guide.md"
+      }
+    ],
+    "evidence_summary": "{\"engineer\": \"现场存在SCADA通讯中断，上位机未采集到任何刷新时序数据；同时现场巡检人员未拍摄机械密封和轴承箱照片。用户要求给出信息不足状态下的现场复勘规程。\", \"data_status\": \"EMPTY\", \"flags\": [], \"descriptions\": [], \"vision\": \"无图片：未提供现场图片，跳过视觉分析\"}",
+    "issues": []
+  }
+}

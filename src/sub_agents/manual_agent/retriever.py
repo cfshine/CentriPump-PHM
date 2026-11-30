@@ -49,6 +49,7 @@
 import time
 
 from pathlib import Path
+from threading import RLock
 from typing import Dict, List, Optional, Tuple
 
 from pydantic import BaseModel, Field
@@ -68,41 +69,46 @@ MAX_TOTAL_CHARS = 4000     # 全部片段的总预算，超出部分不展示并
 # 重排开关。默认**开**：模型不可用时不会静默退化，而是打 `[WARN]` 后整批退回向量序。
 USE_RERANK = True
 
-# 重排开启时，每条 query 先召回多少条候选（第一阶段）。实测（bge-reranker-v2-m3 fp16
-# + RTX 4060）重排约 10.6 ms/对，4 条子问题 × 15 = 60 对 ≈ 0.64s，可接受。
-DEFAULT_RECALL_K_PER_QUERY = 15
+# 重排开启时，每条 query 先召回多少条候选（第一阶段）。收窄到 8 条兼顾覆盖与极速重排。
+DEFAULT_RECALL_K_PER_QUERY = 8
 MAX_RECALL_K = 50          # 上限：防调用方传入超大值把一次检索变成几千对打分
 
 _builder: Optional[KnowledgeBase] = None
+_init_lock = RLock()
 
 
 def get_builder() -> KnowledgeBase:
-    """检索侧共用的 `KnowledgeBase` 实例（懒加载单例）。
-
-    `KnowledgeBase()` 本身很轻——embedding 模型与向量库都在属性/方法里懒加载，
-    所以 import 本模块不会加载模型、不会碰数据库。
-    """
+    """检索侧共用的 `KnowledgeBase` 实例（线程安全懒加载单例）。"""
     global _builder
-    if _builder is None:
-        _builder = KnowledgeBase()
-    return _builder
+    with _init_lock:
+        if _builder is None:
+            _builder = KnowledgeBase()
+        return _builder
+
+
+def warm_up_retriever() -> dict:
+    """在服务启动阶段后台预热向量库与重排模型，避免首问承担冷启动延迟。"""
+    from .knowledge_base import EMBEDDING_DEVICE, RERANKER_DEVICE
+
+    with _init_lock:
+        builder = get_builder()
+        builder.get_vector_store()
+        builder.embeddings.embed_query("离心泵")
+        rerank_ok, reason = rerank_available()
+        return {
+            "rerank_ok": rerank_ok,
+            "reason": reason,
+            "embedding_device": EMBEDDING_DEVICE,
+            "reranker_device": RERANKER_DEVICE,
+        }
 
 
 # -------------------- 重排 --------------------
 def rerank_available() -> tuple:
-    """重排是否可用。返回 `(可用, 不可用原因)`，**会真的把模型加载起来**。
-
-    存在的意义是「早失败、只失败一次、失败得响亮」：
-    - 早——在进入逐条 query 的循环**之前**判定，避免每条 query 各失败一次、各打一行日志；
-    - 一致——重排是**整批**开或**整批**关。若允许个别 query 失败后单独退回向量序，
-      合并池里就会一半片段带 `rerank_score`、一半不带，排序变成拿 sigmoid 分比余弦分，
-      结果不可解释（`_order_score` 的注释同样在守这条）。
-
-    加载本身较慢（实测约 9~16s，含预热），但只发生一次——`KnowledgeBase.reranker`
-    是进程内单例。
-    """
+    """重排是否可用。返回 `(可用, 不可用原因)`，会触发模型单例初始化。"""
     try:
-        get_builder().reranker
+        with _init_lock:
+            get_builder().reranker
         return True, ""
     except Exception as exc:  # noqa: BLE001 —— 未配模型 / 缺依赖 / 加载失败都算不可用
         return False, f"{type(exc).__name__}: {exc}"
@@ -294,8 +300,7 @@ def _empty_text(query: str) -> str:
 # -------------------- 多查询检索 --------------------
 # 用途：把「一组 query」（典型来源是查询重写模块拆出的子问题）各自检索一遍，再去重合并。
 # 为什么需要：一条 query 只能往一个语义方向去找；拆成多条并行召回，覆盖面才够。
-DEFAULT_TOP_K_PER_QUERY = 3    # 多查询时每条 query 各取几条（比单查询小，
-                               # 因为总量 = top_k × query 数，会挤占 MAX_TOTAL_CHARS 预算）
+DEFAULT_TOP_K_PER_QUERY = 2    # 多查询时每条 query 保留前 2 条高分片段，兼顾精度与下游推理速度
 MAX_QUERIES = 8                # 单次上限：挡调用方传入几十条 query 把一次检索变成几百次
 
 

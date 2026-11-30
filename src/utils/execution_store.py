@@ -12,6 +12,7 @@ from weakref import WeakSet
 from sqlalchemy import Column, Float, Integer, String, Text, select
 from langgraph.errors import GraphBubbleUp
 from src.utils.database import Base, get_db_session
+from src.utils.llm_errors import raise_if_fatal
 
 _stage_identity = ContextVar("phm_stage_identity", default=None)
 _schema_lock = RLock()
@@ -128,6 +129,19 @@ def stage_record(trace_id, invocation, agent, stage):
             row.metadata_json = json.dumps(info, ensure_ascii=False, default=str)
 
 
+def _accumulate_usage(acc: dict[str, int], raw_msg) -> None:
+    response_metadata = getattr(raw_msg, "response_metadata", None) or {}
+    usage = getattr(raw_msg, "usage_metadata", None) or response_metadata.get("token_usage") or {}
+    if not isinstance(usage, dict):
+        return
+    in_tok = int(usage.get("input_tokens") or usage.get("prompt_tokens") or 0)
+    out_tok = int(usage.get("output_tokens") or usage.get("completion_tokens") or 0)
+    tot_tok = int(usage.get("total_tokens") or (in_tok + out_tok))
+    acc["input_tokens"] = acc.get("input_tokens", 0) + in_tok
+    acc["output_tokens"] = acc.get("output_tokens", 0) + out_tok
+    acc["total_tokens"] = acc.get("total_tokens", 0) + tot_tok
+
+
 def invoke_recorded(chain, inputs, *, label: str, model_name: str, prompt_version: str):
     """只归档公开调用指标；不保存原始消息、密钥或隐藏推理内容。"""
     current = _stage_identity.get()
@@ -140,7 +154,11 @@ def invoke_recorded(chain, inputs, *, label: str, model_name: str, prompt_versio
         invocation = invocation_id(trace, "model")
     with stage_record(trace, invocation, "model", label) as event:
         event.update(model=model_name, prompt_version=prompt_version)
-        response = chain.invoke(inputs)
+        try:
+            response = chain.invoke(inputs)
+        except Exception as exc:
+            raise_if_fatal(exc)
+            raise
         if not isinstance(response, dict) or "raw" not in response:
             raise ValueError("模型调用必须启用 include_raw 以记录用量")
         raw = response["raw"]
@@ -151,6 +169,127 @@ def invoke_recorded(chain, inputs, *, label: str, model_name: str, prompt_versio
         if response.get("parsing_error") is not None or response.get("parsed") is None:
             raise ValueError("模型结构化输出解析失败")
         return response["parsed"]
+
+
+def invoke_tool_loop_recorded(
+    target_model,
+    tools: list,
+    messages: list,
+    *,
+    label: str,
+    model_name: str,
+    prompt_version: str,
+    finalize_tool_name: str = "FinalizeDiagnosisTurnTool",
+    batch_tool_names: tuple[str, ...] = ("SubmitAnalysisListTool",),
+    max_rounds: int = 6,
+) -> list[dict]:
+    """执行工具调用循环（支持单轮批量注入与多轮增量提交）并仅归档公开用量，绝不保存原始文本。"""
+    from langchain_core.messages import ToolMessage
+
+    current = _stage_identity.get()
+    if current:
+        trace, invocation, _, _ = current
+    else:
+        from src.core.logger import get_log_context
+        trace = get_log_context().trace_id
+        trace = trace if trace != "-" else "standalone-" + uuid4().hex
+        invocation = invocation_id(trace, "model")
+
+    with stage_record(trace, invocation, "model", label) as event:
+        event.update(model=model_name, prompt_version=prompt_version)
+        usage_acc: dict[str, int] = {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0}
+        collected: list[dict] = []
+        non_finalize_count = 0
+        history = list(messages)
+        last_meta: dict = {}
+
+        for round_idx in range(max_rounds):
+            tool_choice = "required" if non_finalize_count == 0 else "auto"
+            bound = target_model.bind_tools(tools, tool_choice=tool_choice)
+            try:
+                ai_msg = bound.invoke(history)
+            except Exception as exc:
+                raise_if_fatal(exc)
+                raise
+            _accumulate_usage(usage_acc, ai_msg)
+            last_meta = getattr(ai_msg, "response_metadata", None) or {}
+            history.append(ai_msg)
+
+            tool_calls = list(getattr(ai_msg, "tool_calls", None) or [])
+            invalid_calls = list(getattr(ai_msg, "invalid_tool_calls", None) or [])
+            raw_calls = list((getattr(ai_msg, "additional_kwargs", None) or {}).get("tool_calls") or [])
+            event["rounds"] = round_idx + 1
+            if not tool_calls and not invalid_calls and not raw_calls:
+                if non_finalize_count > 0:
+                    break
+                continue
+
+            hit_finalize = False
+            responded_ids: set[str] = set()
+            for tc_idx, tc in enumerate(tool_calls):
+                tc_name = str(tc.get("name", ""))
+                tc_args = dict(tc.get("args") or {})
+                tc_id = str(tc.get("id") or f"call_{round_idx}_{tc_idx}")
+                responded_ids.add(tc_id)
+                collected.append({"name": tc_name, "args": tc_args})
+                if tc_name in batch_tool_names:
+                    batch_nodes = tc_args.get("nodes")
+                    if isinstance(batch_nodes, list) and len(batch_nodes) > 0:
+                        non_finalize_count += len(batch_nodes)
+                        hit_finalize = True
+                        history.append(ToolMessage(tool_call_id=tc_id, content="recorded"))
+                    else:
+                        history.append(
+                            ToolMessage(
+                                tool_call_id=tc_id,
+                                content="请至少在 nodes 列表中传入一条诊断逻辑节点再提交。",
+                            )
+                        )
+                elif tc_name == finalize_tool_name:
+                    if non_finalize_count == 0:
+                        history.append(
+                            ToolMessage(
+                                tool_call_id=tc_id,
+                                content="请先调用 EmitLogicNodeTool 输出诊断逻辑节点，再结束回合。",
+                            )
+                        )
+                        continue
+                    hit_finalize = True
+                    history.append(ToolMessage(tool_call_id=tc_id, content="recorded"))
+                else:
+                    non_finalize_count += 1
+                    history.append(ToolMessage(tool_call_id=tc_id, content="recorded"))
+
+            for inv in invalid_calls:
+                inv_id = str(inv.get("id") or "")
+                if inv_id and inv_id not in responded_ids:
+                    responded_ids.add(inv_id)
+                    history.append(
+                        ToolMessage(
+                            tool_call_id=inv_id,
+                            content="该条工具参数解析失败；若核心逻辑节点已录入，请直接调用 FinalizeDiagnosisTurnTool 结束本轮，或补发该节点。",
+                        )
+                    )
+
+            for rc in raw_calls:
+                raw_id = str(rc.get("id") or "")
+                if raw_id and raw_id not in responded_ids:
+                    responded_ids.add(raw_id)
+                    history.append(ToolMessage(tool_call_id=raw_id, content="invalid tool call skipped"))
+
+            if hit_finalize and non_finalize_count > 0:
+                break
+
+        event["usage"] = usage_acc
+        event["tool_calls"] = len(collected)
+        event["response"] = {
+            key: last_meta[key]
+            for key in ("model_name", "model", "system_fingerprint", "finish_reason")
+            if key in last_meta
+        }
+        if non_finalize_count == 0:
+            raise ValueError("模型未调用诊断逻辑链绑定工具")
+        return collected
 
 
 def execution_history(trace_id: str) -> list[dict]:

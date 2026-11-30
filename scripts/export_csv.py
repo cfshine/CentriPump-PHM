@@ -1,11 +1,10 @@
-#scripts/export_csv.py
-"""
-SCADA 数据导出为 CSV。
+"""SCADA 时序数据 CSV 导出工具。
+
 用法：
-    python -m scripts.export_csv                          # 默认：按天分文件
-    python -m scripts.export_csv --mode full              # 全量单文件
-    python -m scripts.export_csv --mode by_state          # 按状态分文件
-    python -m scripts.export_csv --out-dir ./exports      # 指定输出目录
+    python -m scripts.export_csv                    # 按天分文件导出
+    python -m scripts.export_csv --mode full        # 全量单文件导出
+    python -m scripts.export_csv --mode by_state    # 按状态分文件导出
+    python -m scripts.export_csv --out-dir ./exports
 """
 from __future__ import annotations
 
@@ -16,8 +15,7 @@ from pathlib import Path
 import pandas as pd
 from sqlalchemy import text
 
-from src.utils.database import engine    # ← 按框架实际路径调整
-# 若仍在独立开发：from core.database import engine
+from src.utils.database import engine
 
 
 DEFAULT_DEVICE = "PUMP-IS100-80-160-01"

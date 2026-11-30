@@ -30,10 +30,21 @@ htmlcov/
 # ---- 运行产物 ----
 *.log
 test_run*.log
+/data/.lan_key
+/data/.llm_providers.json
 /data/demo_checkpoints.db
+/data/frontend_jobs/
+/data/sources/
 /data/*.db
 /data/*.db-wal
 /data/*.db-shm
+
+# Android 构建与本地缓存
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+.archify/
 
 # OS
 .DS_Store
@@ -43,13 +54,23 @@ Thumbs.db
 data/manuals/*
 !data/manuals/.gitkeep
 !data/manuals/demo_rag_manual.md
+!data/manuals/industrial_centrifugal_pump_guide.md
 !data/sample_inputs/.gitkeep
 
 # ---- 本地测试默认忽略；本次集成的回归测试随实现提交 ----
 tests/*
+!tests/conftest.py
 !tests/test_demo_pipeline.py
 !tests/test_sqlite_database.py
 !tests/test_main_nodes.py
 !tests/test_rag_pipeline.py
 !tests/test_state_flow.py
+!tests/test_state_contract.py
+!tests/test_logging_context.py
+!tests/test_typical_cases.py
+!tests/test_frontend_api.py
+!tests/test_pc_console.py
+!tests/test_safety_notice_and_loop.py
+!tests/test_logic_chain_and_archive.py
+!tests/test_dev_workbench.py
 src/sub_agents/manual_agent/chroma_db/

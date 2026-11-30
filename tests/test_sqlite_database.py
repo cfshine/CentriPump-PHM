@@ -25,7 +25,7 @@ def test_sqlite_case_seed_and_query(sqlite_db, tmp_path, monkeypatch):
     (tmp_path / "data/sample_inputs").mkdir(parents=True)
     (tmp_path / "data/manuals").mkdir()
     monkeypatch.setattr(demo, "ROOT", tmp_path)
-    csv_path, _ = demo.create_case()
+    csv_path = demo.create_case()
     demo.seed_sqlite(csv_path)
     demo.seed_sqlite(csv_path)
     with db.get_db_session() as session:

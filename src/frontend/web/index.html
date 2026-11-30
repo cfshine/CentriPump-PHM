@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-appearance="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CentriPump</title>
+  <link rel="stylesheet" href="/tokens.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <header class="top-bar">
+      <button
+        type="button"
+        class="icon-btn"
+        id="history-drawer-open"
+        aria-label="记录"
+        aria-expanded="false"
+        aria-controls="history-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h10"></path>
+        </svg>
+      </button>
+      <div class="top-bar-heading">
+        <h1 class="brand-mark" id="top-bar-title">助理</h1>
+        <button type="button" class="top-bar-status num" id="top-bar-source">未连接</button>
+      </div>
+      <div class="top-bar-actions">
+        <button type="button" class="icon-btn" id="new-chat-btn" aria-label="新对话">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="open-settings-btn" aria-label="设置" aria-haspopup="dialog">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.2"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="pane-host" id="pane-host">
+      <!-- ==================== 1. 助理 ==================== -->
+      <section class="view-pane chat-pane" id="pane-assistant" data-view="assistant" aria-label="助理">
+        <div class="chat-stream" id="chat-stream">
+          <div class="chat-welcome" id="chat-welcome">
+            <div class="welcome-mark" aria-hidden="true">CP</div>
+            <h2 class="welcome-title">CentriPump</h2>
+          </div>
+
+          <div class="chat-messages" id="chat-messages" aria-live="polite" hidden></div>
+        </div>
+
+        <footer class="chat-dock" id="chat-dock">
+          <div class="chat-attachment-strip" id="chat-attachment-strip" hidden></div>
+
+          <form id="chat-form" class="chat-composer" novalidate>
+            <input
+              type="file"
+              id="chat-file-input"
+              hidden
+              multiple
+              accept="image/*,.txt,.csv,.log,.json,.md,text/plain,text/csv,application/json"
+            />
+            <label for="chat-input" class="visually-hidden">提问</label>
+            <textarea id="chat-input" rows="1" placeholder="提问"></textarea>
+            <div class="composer-toolbar">
+              <div class="composer-tools">
+                <div class="ctx-pill" id="chat-device-pill">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <span class="ctx-pill-text num" id="chat-device-label">设备</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                  <select id="chat-device-select" class="ctx-native-select" aria-label="设备">
+                    <option value="">无</option>
+                  </select>
+                </div>
+                <div class="ctx-pill is-active" id="chat-lookback-wrap" hidden>
+                  <span class="ctx-pill-text num" id="chat-lookback-label">30分钟以内</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                  <select id="chat-lookback" class="ctx-native-select" aria-label="时序">
+                    <option value="0">无</option>
+                    <option value="5">5分钟以内</option>
+                    <option value="15">15分钟以内</option>
+                    <option value="30" selected>30分钟以内</option>
+                    <option value="120">2小时以内</option>
+                  </select>
+                </div>
+                <button type="button" class="ctx-pill" id="chat-wo-btn" hidden>工单</button>
+              </div>
+              <div class="composer-submit-group">
+                <button type="button" class="composer-icon-btn" id="chat-upload-btn" aria-label="文件">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                  </svg>
+                </button>
+                <button type="submit" class="composer-send-btn" id="chat-send-btn" aria-label="发送">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 19V5M5 12l7-7 7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </form>
+          <div class="composer-error-banner" id="chat-error" role="alert" hidden>
+            <span class="composer-error-text" id="chat-error-text"></span>
+            <button type="button" class="composer-error-close" id="chat-error-close" aria-label="关闭错误提示">×</button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== 2. 工单 ==================== -->
+      <section class="view-pane" id="pane-tickets" data-view="tickets" aria-label="工单" hidden>
+        <div class="pane-inner">
+          <div class="section-toolbar">
+            <span class="status-pill num" id="mobile-tickets-status">—</span>
+            <div class="toolbar-actions">
+              <button type="button" class="btn-secondary btn-sm" id="mobile-toggle-resolved-btn" aria-pressed="false">含已消除</button>
+              <button type="button" class="btn-primary btn-sm" id="mobile-open-report-btn">上报</button>
+            </div>
+          </div>
+
+          <div class="tickets-list" id="mobile-tickets-list"></div>
+          <div class="empty-panel" id="mobile-tickets-empty" hidden>
+            <strong>无工单</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. 设备 ==================== -->
+      <section class="view-pane" id="pane-devices" data-view="devices" aria-label="设备" hidden>
+        <div class="pane-inner">
+          <div class="device-header-card">
+            <div class="device-select-row">
+              <span class="status-dot" id="mobile-device-dot" aria-hidden="true"></span>
+              <select id="mobile-device-select" class="device-select num" aria-label="设备"></select>
+              <button type="button" class="btn-secondary btn-sm" id="mobile-device-wo-btn">工单</button>
+            </div>
+            <div class="device-meta-row">
+              <span class="muted num" id="mobile-device-readout">—</span>
+              <button type="button" class="chip btn-xs" id="mobile-charts-reset-btn">实时</button>
+            </div>
+            <div class="chip-group" id="mobile-channel-filters" role="group" aria-label="通道筛选"></div>
+          </div>
+
+          <div class="chart-stack" id="mobile-charts-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="primary-nav" aria-label="导航">
+      <button type="button" class="nav-tab" data-nav="assistant" aria-current="page">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>助理</span>
+      </button>
+      <button type="button" class="nav-tab" data-nav="tickets">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+          <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+          <path d="M9 12h6M9 16h4"></path>
+        </svg>
+        <span>工单 <span class="nav-badge num" id="nav-tickets-badge" hidden>0</span></span>
+      </button>
+      <button type="button" class="nav-tab" data-nav="devices">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12h4l3-7 4 14 3-7h4"></path>
+        </svg>
+        <span>设备</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 左侧交互记录抽屉 -->
+  <dialog class="Drawer" id="history-drawer" aria-label="记录">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="历史列表">
+        <header class="drawer-header">
+          <strong class="drawer-title">记录</strong>
+          <button type="button" class="icon-btn" id="history-drawer-close" aria-label="关闭" autofocus>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </header>
+
+        <div class="drawer-controls">
+          <button type="button" class="btn-primary drawer-new-btn" id="drawer-new-chat-btn">+ 新对话</button>
+          <search class="drawer-search">
+            <input type="search" id="history-search-input" autocomplete="off" spellcheck="false" placeholder="搜索" aria-label="搜索" />
+          </search>
+          <div class="chip-group" id="history-filters" role="group" aria-label="筛选">
+            <button type="button" class="chip" data-hfilter="ALL" aria-pressed="true">全部</button>
+            <button type="button" class="chip" data-hfilter="DANGER" aria-pressed="false">高危</button>
+            <button type="button" class="chip" data-hfilter="NOTICE" aria-pressed="false">注意</button>
+          </div>
+        </div>
+
+        <ul class="history-list" id="history-list" role="list"></ul>
+        <p class="empty-hint" id="history-empty" hidden>无记录</p>
+      </nav>
+    </div>
+  </dialog>
+
+  <!-- 局域网连接与扫码窗 -->
+  <dialog class="sheet-dialog" id="auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+    <header class="dialog-header">
+      <h2 class="dialog-title" id="auth-dialog-title">连接</h2>
+      <button type="button" class="icon-btn" id="close-auth-btn" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </header>
+    <div class="dialog-body">
+      <form id="auth-form" novalidate>
+        <div class="auth-quick-row">
+          <button type="button" class="btn-secondary auth-scan-btn" id="auth-scan-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path>
+              <rect x="7" y="7" width="4" height="4"></rect>
+              <rect x="13" y="7" width="4" height="4"></rect>
+              <rect x="7" y="13" width="4" height="4"></rect>
+              <path d="M13 13h4v4h-2"></path>
+            </svg>
+            <span>扫码</span>
+          </button>
+        </div>
+
+        <div class="field-grid">
+          <label class="field" for="auth-origin-input">
+            <span>地址</span>
+            <input type="text" id="auth-origin-input" class="num" autocomplete="url" placeholder="192.168.x.x:8765" />
+          </label>
+          <label class="field" for="auth-key-input">
+            <span>密钥</span>
+            <input type="password" id="auth-key-input" required autofocus autocomplete="current-password" />
+          </label>
+        </div>
+        <p class="composer-error" id="auth-error" hidden></p>
+        <div class="action-bar">
+          <button type="submit" class="btn-primary" id="auth-submit-btn">连接</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- 摄像头扫码与相册二维码识别窗 -->
+  <dialog class="sheet-dialog" id="qr-scan-dialog" closedby="any" aria-labelledby="qr-dialog-title">
+    <header class="dialog-header">
+      <h2 class="dialog-title" id="qr-dialog-title">扫码</h2>
+      <button type="button" class="icon-btn" id="close-qr-btn" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </header>
+    <div class="dialog-body">
+      <div class="qr-stage" id="qr-stage">
+        <video id="qr-video" playsinline muted autoplay></video>
+        <canvas id="qr-freeze-canvas" class="qr-freeze-canvas" hidden></canvas>
+        <div class="qr-reticle" aria-hidden="true">
+          <span class="qr-scan-line"></span>
+        </div>
+        <div class="qr-targets" id="qr-targets" aria-live="polite"></div>
+      </div>
+      <canvas id="qr-canvas" hidden></canvas>
+      <input type="file" id="qr-file-input" accept="image/*" hidden />
+      <div class="qr-footer">
+        <span class="muted" id="qr-status">对准配对二维码</span>
+        <div class="toolbar-actions">
+          <button type="button" class="btn-secondary btn-sm" id="qr-rescan-btn" hidden>重扫</button>
+          <button type="button" class="btn-secondary btn-sm" id="qr-file-btn">相册</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 高危通知弹窗 -->
+  <dialog class="sheet-dialog danger-dialog" id="danger-alert-dialog" closedby="any" aria-labelledby="danger-alert-title">
+    <header class="dialog-header danger-dialog-header">
+      <h2 class="dialog-title danger-dialog-title" id="danger-alert-title">紧急指标告警</h2>
+      <button type="button" class="icon-btn" id="close-danger-dialog-btn" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </header>
+    <div class="dialog-body" id="danger-alert-body"></div>
+    <footer class="danger-dialog-footer">
+      <form method="dialog">
+        <button type="submit" value="ack" class="btn-danger" id="ack-danger-btn" autofocus>确认</button>
+      </form>
+    </footer>
+  </dialog>
+
+  <!-- 人工上报窗 -->
+  <dialog class="sheet-dialog" id="mobile-report-dialog" closedby="any" aria-labelledby="mrep-title">
+    <header class="dialog-header">
+      <h2 class="dialog-title" id="mrep-title">上报</h2>
+      <button type="button" class="icon-btn" id="close-mrep-btn" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </header>
+    <div class="dialog-body">
+      <form id="mrep-form" novalidate>
+        <div class="field-grid">
+          <label class="field" for="mrep-device">
+            <span>设备</span>
+            <input type="text" id="mrep-device" required list="mobile-known-devices" autocomplete="off" />
+            <datalist id="mobile-known-devices"></datalist>
+          </label>
+          <div class="field-row-2">
+            <label class="field" for="mrep-severity">
+              <span>级别</span>
+              <select id="mrep-severity">
+                <option value="WARNING">警告</option>
+                <option value="CRITICAL">严重</option>
+              </select>
+            </label>
+            <label class="field" for="mrep-reporter">
+              <span>上报人</span>
+              <input type="text" id="mrep-reporter" value="手机巡检" autocomplete="off" />
+            </label>
+          </div>
+          <label class="field" for="mrep-title-input">
+            <span>标题</span>
+            <input type="text" id="mrep-title-input" required autocomplete="off" />
+          </label>
+          <label class="field" for="mrep-detail">
+            <span>备注</span>
+            <textarea id="mrep-detail" rows="3"></textarea>
+          </label>
+        </div>
+        <p class="composer-error" id="mrep-error" role="alert" hidden></p>
+        <div class="action-bar">
+          <button type="submit" class="btn-primary">提交</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- 维修工单留档窗 -->
+  <dialog class="sheet-dialog" id="mobile-workorder-dialog" closedby="any" aria-labelledby="mwo-dialog-title">
+    <header class="dialog-header">
+      <h2 class="dialog-title" id="mwo-dialog-title">维修工单</h2>
+      <button type="button" class="icon-btn" id="close-mwo-dialog-btn" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </header>
+    <div class="dialog-body">
+      <form id="mwo-form" novalidate>
+        <div class="field-grid">
+          <div class="field-row-2">
+            <label class="field" for="mwo-device">
+              <span>设备</span>
+              <input type="text" id="mwo-device" required list="mobile-known-devices" autocomplete="off" />
+            </label>
+            <label class="field" for="mwo-engineer">
+              <span>工程师</span>
+              <input type="text" id="mwo-engineer" autocomplete="off" />
+            </label>
+          </div>
+          <div class="field-row-2">
+            <label class="field" for="mwo-type">
+              <span>类型</span>
+              <select id="mwo-type">
+                <option value="CORRECTIVE" selected>故障抢修</option>
+                <option value="PREVENTIVE">预防维护</option>
+                <option value="INSPECTION">例行点检</option>
+              </select>
+            </label>
+            <label class="field" for="mwo-status">
+              <span>状态</span>
+              <select id="mwo-status">
+                <option value="COMPLETED" selected>已完工</option>
+                <option value="IN_PROGRESS">检修中</option>
+              </select>
+            </label>
+          </div>
+          <label class="field" for="mwo-fault">
+            <span>故障原因</span>
+            <input type="text" id="mwo-fault" required autocomplete="off" />
+          </label>
+          <label class="field" for="mwo-actions">
+            <span>处置措施</span>
+            <textarea id="mwo-actions"></textarea>
+          </label>
+          <div class="field-row-2">
+            <label class="field" for="mwo-parts">
+              <span>备件</span>
+              <input type="text" id="mwo-parts" autocomplete="off" />
+            </label>
+            <label class="field" for="mwo-trace">
+              <span>会话ID</span>
+              <input type="text" id="mwo-trace" class="num" autocomplete="off" />
+            </label>
+          </div>
+        </div>
+        <div class="mwo-result-bar" id="mwo-result-bar" role="status" aria-live="polite" hidden>
+          <span class="num" id="mwo-result-text"></span>
+          <button type="button" class="chip" id="mwo-copy-id-btn">复制</button>
+        </div>
+        <p class="composer-error" id="mwo-error" role="alert" hidden></p>
+        <div class="action-bar">
+          <button type="submit" class="btn-primary" id="mwo-submit-btn">保存</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- 通道实时计算指标弹窗 -->
+  <dialog class="sheet-dialog" id="mobile-metrics-dialog" closedby="any" aria-labelledby="mcm-title">
+    <header class="dialog-header">
+      <div>
+        <h2 class="dialog-title" id="mcm-title">通道指标</h2>
+        <span class="muted num" id="mcm-range">—</span>
+      </div>
+      <button type="button" class="icon-btn" id="close-mcm-btn" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </header>
+    <div class="dialog-body">
+      <div class="cm-grid" id="mcm-grid"></div>
+    </div>
+  </dialog>
+
+  <!-- 维修指南窗 -->
+  <dialog class="sheet-dialog manual-sheet" id="manual-dialog" closedby="any" aria-labelledby="manual-dialog-title">
+    <header class="dialog-header">
+      <h2 class="dialog-title" id="manual-dialog-title">维修指南</h2>
+      <button type="button" class="icon-btn" id="close-manual-dialog-btn" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </header>
+    <div class="dialog-body">
+      <search class="manual-search">
+        <input type="search" id="manual-search-input" autocomplete="off" spellcheck="false" placeholder="检索" aria-label="检索" />
+      </search>
+      <div class="chapter-strip" id="manual-chapters" role="group" aria-label="分篇"></div>
+      <ul class="history-list" id="manual-search-hits" role="list" hidden></ul>
+      <article class="reader-article" id="manual-reader"></article>
+    </div>
+  </dialog>
+
+  <!-- 上传图片预览弹窗 -->
+  <dialog class="sheet-dialog image-preview-dialog" id="image-preview-dialog" closedby="any" aria-labelledby="image-preview-title">
+    <header class="dialog-header">
+      <h2 class="dialog-title" id="image-preview-title">图片</h2>
+      <button type="button" class="icon-btn" id="close-image-preview-btn" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </header>
+    <div class="dialog-body image-preview-body">
+      <img id="image-preview-img" class="image-preview-full" alt="现场图片" />
+    </div>
+  </dialog>
+
+  <!-- 设置窗 -->
+  <dialog class="sheet-dialog" id="settings-dialog" closedby="any" aria-labelledby="settings-dialog-title">
+    <header class="dialog-header">
+      <h2 class="dialog-title" id="settings-dialog-title">设置 <span class="muted num">v0.28.0</span></h2>
+      <button type="button" class="icon-btn" id="close-settings-dialog-btn" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </header>
+    <div class="dialog-body">
+      <div class="detail-section">
+        <h3>外观</h3>
+        <div class="appearance-modes" id="appearance-modes" role="group" aria-label="外观">
+          <button type="button" data-appearance="light" aria-pressed="true">浅色</button>
+          <button type="button" data-appearance="dark" aria-pressed="false">深色</button>
+          <button type="button" data-appearance="system" aria-pressed="false">跟随系统</button>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h3>指南</h3>
+        <button type="button" class="btn-secondary" id="open-manual-btn">维修指南</button>
+      </div>
+
+      <div class="detail-section">
+        <h3>连接</h3>
+        <div class="kv-list" id="health-kv"></div>
+        <div class="action-bar">
+          <button type="button" class="btn-secondary" id="copy-pair-btn">复制链接</button>
+          <button type="button" class="btn-secondary" id="switch-key-btn">扫码 / 密钥</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="mobile-context-menu" id="mobile-chart-context-menu" role="menu" aria-label="曲线操作" hidden>
+    <button type="button" role="menuitem" data-mact="sync-all">同步全部通道</button>
+    <button type="button" role="menuitem" data-mact="metrics">查看指标</button>
+    <button type="button" role="menuitem" data-mact="reset-axis">演化轴归位</button>
+    <button type="button" role="menuitem" data-mact="live-all">恢复实时</button>
+  </div>
+
+  <script src="/vendor/jsqr.js" defer></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -32,15 +32,7 @@ from src.sub_agents.vision_agent.vision_pipeline import analyze_one
 
 
 def _vision_update(state: VisionAgentState, **updates) -> dict:
-    """把本次要改的字段合并进 ``state.vision``，返回**只含 vision 一个键**的回写字典。
-
-    参数：
-        state:   当前全局状态（读它现有的 vision 盒子）。
-        updates: 本次要覆盖的 ``VisionState`` 字段（status / findings / summary）。
-
-    返回：
-        ``{"vision": VisionState}``。
-    """
+    """合并更新私有 ``VisionAgentState.vision``，返回 ``{"vision": VisionState}``。"""
     return {"vision": VisionState.model_validate({**state.vision.model_dump(), **updates})}
 
 
@@ -96,6 +88,7 @@ def vision_node(state: VisionAgentState) -> dict:
     images: list[VisionImage] = []
     artifact_ids: list[str] = []
     from src.utils.execution_store import stage_record, save_artifact
+    from src.utils.llm_errors import raise_if_fatal
     from langgraph.errors import GraphBubbleUp
     failed_images: list[str] = []
     for ref in refs:
@@ -105,6 +98,7 @@ def vision_node(state: VisionAgentState) -> dict:
             except GraphBubbleUp:
                 raise
             except Exception as exc:
+                raise_if_fatal(exc)
                 failed_images.append(ref.image_id)
                 image = failed_image(exc)
                 event.update(status="FAILED", error_type=type(exc).__name__)

@@ -1,11 +1,12 @@
 """子图私有契约：不接收主图全量状态，不保存不可序列化运行对象。"""
-from typing import Literal
-from pydantic import ConfigDict, Field, model_validator
+
 from datetime import datetime, timezone
+from pydantic import ConfigDict, Field, model_validator
+
 from .common import StateModel
+from .context import ImageRef
 from .data import DataState
 from .manual import ManualState
-from .context import ImageRef
 from .vision import VisionState
 
 
@@ -17,13 +18,13 @@ class DataRequest(StateModel):
     start_time: str
     end_time: str
     telemetry_uri: str = ""
-    analysis_mode: Literal["online", "offline"] = "online"
 
     @model_validator(mode="after")
     def validate_window(self):
         def utc(value):
             dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
             return dt.astimezone(timezone.utc).replace(tzinfo=None) if dt.tzinfo else dt
+
         start, end = utc(self.start_time), utc(self.end_time)
         if start >= end:
             raise ValueError("子图数据窗口起点必须早于终点")
@@ -70,10 +71,7 @@ class ManualRequest(StateModel):
     history: str = ""
     max_sub_questions: int = Field(default=4, ge=1, le=8)
     top_k: int = Field(default=3, ge=1, le=20)
-    use_review: bool = True
-    use_rewrite: bool = True
     include_synthesis: bool = False
-    analysis_mode: Literal["online", "offline"] = "online"
 
 
 class ManualAgentInput(StateModel):
@@ -95,6 +93,15 @@ class ManualAgentState(ManualAgentInput, ManualAgentOutput):
     supplement_error: str = ""
 
 
-__all__ = ["DataRequest", "DataAgentInput", "DataAgentOutput", "DataAgentState",
-           "ManualRequest", "ManualAgentInput", "ManualAgentOutput", "ManualAgentState",
-           "VisionRequest", "VisionAgentState"]
+__all__ = [
+    "DataRequest",
+    "DataAgentInput",
+    "DataAgentOutput",
+    "DataAgentState",
+    "ManualRequest",
+    "ManualAgentInput",
+    "ManualAgentOutput",
+    "ManualAgentState",
+    "VisionRequest",
+    "VisionAgentState",
+]

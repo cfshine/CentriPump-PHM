@@ -43,8 +43,25 @@ load_dotenv()  # 加载 .env 文件中的环境变量
 
 EMBEDDING_MODEL_DIR = os.getenv("EMBEDDING_MODEL_DIR")
 RERANKER_MODEL_DIR = os.getenv("RERANKER_MODEL_DIR")
-EMBEDDING_DEVICE = os.getenv("EMBEDDING_DEVICE", "cpu")
-RERANKER_DEVICE = os.getenv("RERANKER_DEVICE", "cpu")
+
+
+def _resolve_device(env_key: str) -> str:
+    """解析推理设备：未指定或设为 auto 时自动优先选用 CUDA，不可用则回落 CPU。"""
+    raw = (os.getenv(env_key) or "").strip()
+    if raw and raw.lower() != "auto":
+        return raw
+    try:
+        import torch
+
+        if torch.cuda.is_available():
+            return "cuda"
+    except Exception:
+        pass
+    return "cpu"
+
+
+EMBEDDING_DEVICE = _resolve_device("EMBEDDING_DEVICE")
+RERANKER_DEVICE = _resolve_device("RERANKER_DEVICE")
 
 # 重排精度。实测（bge-reranker-v2-m3 + RTX 4060，30 对候选、正文平均 316 字符）：
 #   fp32 / max_length=512 → 37.5 ms/对
@@ -416,25 +433,37 @@ class KnowledgeBase:
                 ) from exc
 
             model_kwargs = {}
-            if self._use_fp16():
+            target_device = RERANKER_DEVICE
+            if self._use_fp16() and target_device.startswith("cuda"):
                 import torch  # 只在真要 fp16 时才 import，保持模块导入轻量
                 model_kwargs["torch_dtype"] = torch.float16
 
-            self._reranker = CrossEncoder(
-                model_name_or_path=RERANKER_MODEL_DIR,
-                max_length=512,
-                device=RERANKER_DEVICE,
-                model_kwargs=model_kwargs or None,
-            )
+            try:
+                self._reranker = CrossEncoder(
+                    model_name_or_path=RERANKER_MODEL_DIR,
+                    max_length=512,
+                    device=target_device,
+                    model_kwargs=model_kwargs or None,
+                )
+                self._reranker.predict([("预热", "预热")])
+            except Exception as exc:
+                if target_device == "cpu":
+                    raise
+                print(f"[WARN] 重排模型加载到 {target_device} 失败（{type(exc).__name__}: {exc}），回落 CPU")
+                target_device = "cpu"
+                model_kwargs = {}
+                self._reranker = CrossEncoder(
+                    model_name_or_path=RERANKER_MODEL_DIR,
+                    max_length=512,
+                    device="cpu",
+                )
+                self._reranker.predict([("预热", "预热")])
+
             print(
                 f"[INFO] 重排模型已加载：{RERANKER_MODEL_DIR}"
-                f"（device={RERANKER_DEVICE}, "
+                f"（device={target_device}, "
                 f"dtype={'float16' if model_kwargs else 'float32'}）"
             )
-            # 预热一次：首次前向含 CUDA kernel 编译 / 显存分配，实测冷启动 32ms/对、
-            # 预热后 10.6ms/对（3 倍差距）。放在加载路径里，让**第一次真实查询**不为
-            # 一次性初始化买单——与 `get_vector_store()` 在计时前先触发的口径一致。
-            self._reranker.predict([("预热", "预热")])
         return self._reranker
 
     @staticmethod

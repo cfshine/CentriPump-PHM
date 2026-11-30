@@ -1,0 +1,85 @@
+/*
+ * CentriPump-PHM 工业级中性主题 Token（克制灰阶 + 钢蓝主色 + 警示红）
+ * 仅保留浅色 / 深色双态，移除多色调色板与花哨配色
+ */
+
+:root,
+:root[data-theme="light"] {
+  --font-sans: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  color-scheme: light;
+
+  --canvas: #f5f6f8;
+  --surface: #ffffff;
+  --ink: #1b1f24;
+  --muted: #656d76;
+  --accent: #2b547e;
+  --accent-soft: #e6eef6;
+  --coral: #c93b2b;
+  --input: #eceef2;
+  --line: rgba(27, 31, 36, 0.11);
+  --glass: rgba(245, 246, 248, 0.90);
+  --shadow: 0 12px 36px rgba(27, 31, 36, 0.09);
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
+
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas: #121417;
+  --surface: #1b1f24;
+  --ink: #e6e8eb;
+  --muted: #98a1ab;
+  --accent: #6ba3d6;
+  --accent-soft: #22303e;
+  --coral: #e56455;
+  --input: #232830;
+  --line: rgba(255, 255, 255, 0.10);
+  --glass: rgba(18, 20, 23, 0.92);
+  --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+/* 三态外观模式切换（浅色 / 深色 / 跟随系统） */
+.appearance-modes {
+  display: flex;
+  gap: 3px;
+  border: 1px solid var(--line);
+  padding: 4px;
+  border-radius: 30px;
+}
+
+.appearance-modes > button {
+  flex: 1;
+  padding: 8px 6px;
+  border-radius: 24px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.appearance-modes > button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.app-shell,
+.brand-mark,
+.nav-tab,
+.nav-tab::before {
+  transition: none;
+}
